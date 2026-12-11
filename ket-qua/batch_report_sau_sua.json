@@ -258,7 +258,7 @@
     "evidence": {
       "Car": {
         "peer_point_xy_offset_m": [
-          -0.12367744445800799,
+          -0.06449291915893607,
           -0.022043519299477364
         ]
       }
@@ -448,7 +448,7 @@
           0.011554605102539028
         ],
         "n_near_car": 17,
-        "opposite_yaw_fraction": 0.4117647058823529,
+        "opposite_yaw_fraction": 0.17647058823529413,
         "box_flag_rates": {
           "E2": 0.39473684210526316,
           "E3": 0.0,
@@ -485,49 +485,34 @@
   },
   {
     "lot": "lo4",
-    "flag": true,
-    "type": "L-SIZE",
-    "evidence": {
-      "Car": {
-        "peer_median_size_m": [
-          4.0383,
-          1.7367,
-          1.4955500000000002
-        ],
-        "size_ratios": [
-          0.8765569670405865,
-          0.8558185063626418,
-          0.8519273845742368
-        ],
-        "peer_within_table_4_3": 0.574468085106383
-      }
-    },
-    "rule": "batch_rule_size",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {},
     "class_metrics": {
       "Car": {
         "n": 135,
         "median_size_m": [
-          3.5398,
-          1.4863,
-          1.2741
+          4.0708,
+          1.739,
+          1.4907
         ],
-        "within_table_4_3": 0.0,
-        "median_base_m": -1.6988499999999997,
+        "within_table_4_3": 0.5703703703703704,
+        "median_base_m": -1.6989,
         "reference_base_m": -1.74,
-        "n_ground": 128,
-        "median_base_minus_ground_m": 0.09124023065567022,
-        "n_point_centers": 107,
-        "median_point_distance_m": 0.8807065798454801,
+        "n_ground": 127,
+        "median_base_minus_ground_m": 0.09222757511138902,
+        "n_point_centers": 124,
+        "median_point_distance_m": 1.0514066166440805,
         "median_point_xy_offset_m": [
-          -0.12367744445800799,
-          -0.07839538421630898
+          -0.05248401621580133,
+          -0.12277066135406489
         ],
         "n_near_car": 0,
         "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.26666666666666666,
-          "E3": 0.35555555555555557,
-          "E6": 0.06666666666666667
+          "E2": 0.28888888888888886,
+          "E3": 0.007407407407407408,
+          "E6": 0.022222222222222223
         }
       },
       "Cyclist": {
@@ -681,15 +666,7 @@
     "flag": true,
     "type": "L-Z",
     "evidence": {
-      "median_base_car": -1.2297,
-      "Car": {
-        "peer_base_minus_ground_m": 0.07913370018005361
-      },
-      "median_base_cyclist": -0.88985,
-      "Cyclist": {
-        "peer_base_minus_ground_m": 0.11612130718231206
-      },
-      "median_base_pedestrian": -0.8521,
+      "median_base_pedestrian": -1.3020999999999998,
       "Pedestrian": {
         "peer_base_minus_ground_m": 0.12519989795684827
       }
@@ -704,22 +681,22 @@
           1.4955500000000002
         ],
         "within_table_4_3": 0.53125,
-        "median_base_m": -1.2297,
+        "median_base_m": -1.6797,
         "reference_base_m": -1.74,
         "n_ground": 117,
-        "median_base_minus_ground_m": 0.5178470535278321,
-        "n_point_centers": 108,
-        "median_point_distance_m": 1.0352586752609567,
+        "median_base_minus_ground_m": 0.06784705352783194,
+        "n_point_centers": 113,
+        "median_point_distance_m": 0.9977612407485902,
         "median_point_xy_offset_m": [
-          -0.26494681415557797,
-          -0.09259017181396478
+          -0.2727656837463379,
+          -0.1018331409454345
         ],
         "n_near_car": 0,
         "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.7109375,
+          "E2": 0.2734375,
           "E3": 0.0,
-          "E6": 0.0625
+          "E6": 0.0546875
         }
       },
       "Cyclist": {
@@ -730,20 +707,20 @@
           1.7488
         ],
         "within_table_4_3": 0.9661016949152542,
-        "median_base_m": -0.88985,
+        "median_base_m": -1.33985,
         "reference_base_m": -1.56,
         "n_ground": 56,
-        "median_base_minus_ground_m": 0.5546686242103577,
-        "n_point_centers": 54,
-        "median_point_distance_m": 0.3087189340650238,
+        "median_base_minus_ground_m": 0.10466862421035761,
+        "n_point_centers": 55,
+        "median_point_distance_m": 0.13650387508716552,
         "median_point_xy_offset_m": [
-          -0.0015823588371277064,
-          0.015349205017090028
+          -0.004944260096549996,
+          -0.0002395782470703267
         ],
         "n_near_car": 27,
         "opposite_yaw_fraction": 0.37037037037037035,
         "box_flag_rates": {
-          "E2": 0.6779661016949152,
+          "E2": 0.576271186440678,
           "E3": 0.0,
           "E6": 0.0
         }
@@ -756,15 +733,15 @@
           1.7075
         ],
         "within_table_4_3": 0.4,
-        "median_base_m": -0.8521,
+        "median_base_m": -1.3020999999999998,
         "reference_base_m": -1.46,
         "n_ground": 5,
-        "median_base_minus_ground_m": 0.8731547676086426,
+        "median_base_minus_ground_m": 0.4231547676086427,
         "n_point_centers": 3,
-        "median_point_distance_m": 0.23956991567991417,
+        "median_point_distance_m": 0.2199406122295141,
         "median_point_xy_offset_m": [
           -0.1177365142822282,
-          0.03753706970214843
+          0.05632109069824054
         ],
         "n_near_car": 0,
         "opposite_yaw_fraction": null,
