@@ -6,22 +6,22 @@ MSSV `2A202603045` · Vai `P3` · Nhóm BFTS
 
 Tôi phụ trách CVAT, nhật ký audit và nhật ký sửa, đồng thời theo dõi ngân sách 40 lượt mở box của nhóm. Theo [TEAM.md](../../TEAM.md), tôi đọc báo cáo lo4 ở vòng 1, mở box và đánh giá phương án sửa lo3 ở vòng 2, rồi xác minh lo1–lo2 ở vòng 3. Phần QC của tôi gồm 11 box lo4 trong gói Day 25 chính thức.
 
-| Phần việc | Trạng thái |
-| --- | --- |
-| Vòng 1 · lo4 | Đã đọc báo cáo sàng lọc, mở 3 box ưu tiên và cập nhật TK-2. |
-| Vòng 2 · lo3 | Đã mở 2 box trên task P3 cục bộ và đối chiếu số liệu bản sửa P4. Ảnh camera ở task P3 chưa đủ rõ để tự xác nhận hướng; P3 chưa sửa hình học. |
-| Vòng 3 · lo1–lo2 | Đã chọn ca từ dữ liệu LiDAR. Chưa mở box; đang chờ P1/P2 xác nhận phiên bản bàn giao. |
-| QC · lo4 | Đã chấm 11/11 box trên bản pre-label chính thức ở job 19. Kết quả có trên nhánh P3 và đang chờ P1 tổng hợp vào `main`. |
-| Nhật ký và sửa | Đã ghi 5 lượt audit: 3 lo4 và 2 lo3. P3 chưa thay đổi hình học. |
+| Phần việc        | Trạng thái                                                                                                                                   |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vòng 1 · lo4     | Đã đọc báo cáo sàng lọc, mở 3 box ưu tiên và cập nhật TK-2.                                                                                  |
+| Vòng 2 · lo3     | Đã mở 2 box trên task P3 cục bộ và đối chiếu số liệu bản sửa P4. Ảnh camera ở task P3 chưa đủ rõ để tự xác nhận hướng; P3 chưa sửa hình học. |
+| Vòng 3 · lo1–lo2 | Đã chọn ca từ dữ liệu LiDAR. Chưa mở box; đang chờ P1/P2 xác nhận phiên bản bàn giao.                                                        |
+| QC · lo4         | Đã chấm 11/11 box trên bản pre-label chính thức ở job 19. Kết quả có trên nhánh P3 và đang chờ P1 tổng hợp vào `main`.                       |
+| Nhật ký và sửa   | Đã ghi 5 lượt audit: 3 lo4 và 2 lo3. P3 chưa thay đổi hình học.                                                                              |
 
 ## Audit lo4 và cập nhật TK-2
 
 Đã giải mã gói chính thức và chạy `check_setup.py --data data --counts` cho cả sáu lô. Lo4 có 6 frame và 170 cuboid. Tôi kiểm ba box trên job 19 của nhóm, tương ứng với task 58/job 61 trong phiên CVAT đã dùng. Các phép đo dưới đây dựa trên cuboid và LiDAR. Biên xe trên camera còn chờ đối chiếu.
 
-| Frame / box | Dài × rộng × cao (m) | Kết quả |
-| --- | --- | --- |
-| `s02f06/p6` | 3,423 × 1,547 × 1,333 | E3, cả ba chiều ngoài khoảng kích thước Car |
-| `s04f07/p13` | 3,580 × 1,478 × 1,313 | E3, cả ba chiều ngoài khoảng kích thước Car |
+| Frame / box  | Dài × rộng × cao (m)  | Kết quả                                                 |
+| ------------ | --------------------- | ------------------------------------------------------- |
+| `s02f06/p6`  | 3,423 × 1,547 × 1,333 | E3, cả ba chiều ngoài khoảng kích thước Car             |
+| `s04f07/p13` | 3,580 × 1,478 × 1,313 | E3, cả ba chiều ngoài khoảng kích thước Car             |
 | `s05f09/p20` | 3,657 × 1,459 × 1,534 | E3, chiều dài và chiều rộng ngoài khoảng kích thước Car |
 
 Cả ba lượt đều được ghi với `reviewer=P3` và `opened=Y`. Tôi giữ nguyên hình học của ba box và bổ sung số đo vào TK-2. [Nhật ký audit](../../ket-qua/audit_log.csv) · [TK-2](../../ket-qua/tickets/TK-2.md)
@@ -37,10 +37,10 @@ Kết quả QC lo4 nằm trên nhánh P3 từ commit `1598fe7`. Commit `1fa6da1`
 - **Lo3, job gốc 18.** Bản sàng lọc trên `main` không có cờ cấp lô. Nhật ký P4 ở commit `63952ce` ghi nhận hai ca Cyclist ngược hướng ở `s03f45/p2` và `s05f12/p4`, cùng hai ca kiểm sau sửa `s05f24/p9` và `s05f24/p30`. Tôi đối chiếu bản xuất của P4 với pre-label gốc theo frame và vị trí box. Cả hai bản có 183 box. Đúng 38 Cyclist trên 6 frame đổi yaw 180°, tâm và kích thước giữ nguyên, 145 box còn lại giữ nguyên. Đây là căn cứ để ưu tiên kiểm L-YAW dù script ban đầu không gắn cờ. Các quan sát camera trong nhật ký thuộc P4.
 - Tôi mở hai box trên bản gốc lo3 ở task 61/job 64 cục bộ và ghi vào `audit_log.csv` với `pass=2`. Ảnh cam01, cam03 và cam05 chưa đủ rõ để xác định hướng đầu xe. Cả hai dòng để trống mã lỗi và mức độ. Tôi giữ nguyên hình học.
 
-| Frame / box | `pp_id` | Dài × rộng × cao (m) | Yaw trước → sau trong bản P4 (rad) |
-| --- | --- | --- | --- |
-| `s03f45/p2` | 277 | 2,003 × 0,843 × 1,765 | 3,0297 → 6,1713 |
-| `s05f12/p4` | 739 | 1,947 × 0,582 × 1,698 | 0,1367 → 3,2783 |
+| Frame / box | `pp_id` | Dài × rộng × cao (m)  | Yaw trước → sau trong bản P4 (rad) |
+| ----------- | ------- | --------------------- | ---------------------------------- |
+| `s03f45/p2` | 277     | 2,003 × 0,843 × 1,765 | 3,0297 → 6,1713                    |
+| `s05f12/p4` | 739     | 1,947 × 0,582 × 1,698 | 0,1367 → 3,2783                    |
 
 ### Ca cần xác minh ở vòng 3
 
@@ -64,3 +64,9 @@ Theo kết quả nhập do P3 cung cấp, CVAT cục bộ có task 59 (lo1, 220 
 1. **Lỗi cả lô và lỗi từng box.** Lỗi từng box có bằng chứng ở một đối tượng. Dấu hiệu L-SIZE ở lo4 lặp trên sáu frame, với 0/135 box Car đạt cả ba khoảng kích thước trong Bảng 4.3. Một ca tôi đã mở là `s02f06/p6`, có kích thước 3,423 × 1,547 × 1,333 m.
 2. **Giữ hay hoàn tác phép sửa.** Ở lo3, bản P4 giữ 183 box và xoay 38 Cyclist thêm 180°. Ví dụ, yaw của `s03f45/p2` đổi từ 3,0297 lên 6,1713 rad. Tôi sẽ giữ phép sửa nếu kiểm trên bản cuối cho thấy đầu box khớp đầu xe ở ít nhất hai box khác. Nếu phép xoay làm box quay sai hướng, cần hoàn tác và ghi lý do. Hai lượt tôi đã mở trên bản gốc chưa đủ rõ để tự xác nhận hướng.
 3. **Khi chỉ còn 7 box đủ điều kiện QC.** Kiểm đủ 7 box, chọn Hold và ghi lý do thiếu mẫu vào `qc_shortfall` trong `diagnosis.json`. Giữ Hold đến khi nộp.
+
+## Việc còn chờ trước khi bàn giao
+
+- **Lo3:** Giữ hai lượt đã mở trong nhật ký. Chỉ bổ sung mã lỗi khi có góc nhìn đủ rõ để xác định hướng xe. Nếu P1 cần tôi xác minh bản sửa, cần đúng job hoặc tệp cuối nhóm đã chốt.
+- **Lo1–lo2:** Sau khi P1/P2 xác nhận phiên bản và số lượt còn lại, kiểm trực tiếp các ca đã chọn và ghi kết quả vào nhật ký.
+- **Slide 4:** Sau hai lượt ở lo3, vẫn để trống kết luận về hướng xe vì ảnh chưa đủ rõ. Chưa có ví dụ cá nhân về một quyết định đã thay đổi sau khi mở box để gửi P5.
