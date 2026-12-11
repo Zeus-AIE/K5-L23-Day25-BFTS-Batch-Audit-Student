@@ -6,203 +6,478 @@
     "evidence": {},
     "class_metrics": {
       "Car": {
-        "n": 55,
+        "n": 141,
         "median_size_m": [
-          4.2915,
-          1.7632,
-          1.4959
+          4.0383,
+          1.728,
+          1.4882
         ],
-        "within_table_4_3": 0.7272727272727273,
-        "median_base_m": -1.61075,
+        "within_table_4_3": 0.574468085106383,
+        "median_base_m": -1.6269,
         "reference_base_m": -1.74,
-        "n_ground": 48,
-        "median_base_minus_ground_m": 0.15836038351058968,
-        "n_point_centers": 54,
-        "median_point_distance_m": 1.045712910780513,
+        "n_ground": 131,
+        "median_base_minus_ground_m": 0.06759149665832509,
+        "n_point_centers": 103,
+        "median_point_distance_m": 0.864814585132255,
         "median_point_xy_offset_m": [
-          -0.18387991504669188,
-          -0.06355597629547116
+          -0.1584206848144536,
+          0.05302382659912119
         ],
         "n_near_car": 0,
         "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.2545454545454545,
-          "E3": 0.0,
-          "E6": 0.0
+          "E2": 0.3546099290780142,
+          "E3": 0.0070921985815602835,
+          "E6": 0.0851063829787234
         }
       },
       "Cyclist": {
-        "n": 4,
+        "n": 69,
         "median_size_m": [
-          1.8407,
-          0.6439,
-          1.7607
+          1.8896,
+          0.6954,
+          1.7532
         ],
-        "within_table_4_3": 0.75,
-        "median_base_m": -1.520475,
+        "within_table_4_3": 0.927536231884058,
+        "median_base_m": -1.18295,
         "reference_base_m": -1.56,
-        "n_ground": 4,
-        "median_base_minus_ground_m": 0.3813675941467285,
-        "n_point_centers": 3,
-        "median_point_distance_m": 0.2709299627841313,
+        "n_ground": 67,
+        "median_base_minus_ground_m": 0.20891248397827145,
+        "n_point_centers": 58,
+        "median_point_distance_m": 0.3664323020215359,
         "median_point_xy_offset_m": [
-          0.0005836822509763806,
-          -0.05751209106445332
+          -0.17281239318847774,
+          0.2166875762939462
         ],
-        "n_near_car": 1,
-        "opposite_yaw_fraction": 0.0,
+        "n_near_car": 35,
+        "opposite_yaw_fraction": 0.2571428571428571,
         "box_flag_rates": {
-          "E2": 0.75,
+          "E2": 0.5072463768115942,
           "E3": 0.0,
-          "E6": 0.0
+          "E6": 0.057971014492753624
         }
       },
       "Pedestrian": {
-        "n": 1,
+        "n": 9,
         "median_size_m": [
-          0.8381,
-          0.7445,
-          1.7307
+          0.8786,
+          0.8151,
+          1.7239
         ],
-        "within_table_4_3": 1.0,
-        "median_base_m": -2.16725,
+        "within_table_4_3": 0.6666666666666666,
+        "median_base_m": -1.13995,
         "reference_base_m": -1.46,
-        "n_ground": 0,
-        "median_base_minus_ground_m": null,
-        "n_point_centers": 0,
-        "median_point_distance_m": null,
-        "median_point_xy_offset_m": null,
+        "n_ground": 9,
+        "median_base_minus_ground_m": 0.12519989795684827,
+        "n_point_centers": 3,
+        "median_point_distance_m": 0.3600411079583511,
+        "median_point_xy_offset_m": [
+          -0.09237316436767529,
+          0.18394431457519467
+        ],
         "n_near_car": 0,
         "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.0,
-          "E3": 0.0,
-          "E6": 0.0
+          "E2": 0.5555555555555556,
+          "E3": 0.1111111111111111,
+          "E6": 0.2222222222222222
         }
       }
     }
   },
   {
     "lot": "lo2",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {},
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "Cyclist": {
+        "peer_median_size_m": [
+          1.88785,
+          0.6954,
+          1.7532
+        ],
+        "size_ratios": [
+          1.0311995126731466,
+          1.1256830601092895,
+          0.8418605977640885
+        ],
+        "peer_within_table_4_3": 0.9661016949152542
+      },
+      "Pedestrian": {
+        "peer_median_size_m": [
+          0.879,
+          0.7722,
+          1.7433
+        ],
+        "size_ratios": [
+          0.8188850967007963,
+          0.91012691012691,
+          0.9551999082200424
+        ],
+        "peer_within_table_4_3": 0.6
+      }
+    },
+    "rule": "batch_rule_size",
     "class_metrics": {
       "Car": {
-        "n": 43,
+        "n": 61,
         "median_size_m": [
-          4.3489,
-          1.7635,
-          1.5
+          4.3863,
+          1.8267,
+          1.559
         ],
-        "within_table_4_3": 0.7906976744186046,
-        "median_base_m": -1.7145000000000001,
+        "within_table_4_3": 0.5081967213114754,
+        "median_base_m": -1.75265,
         "reference_base_m": -1.74,
-        "n_ground": 40,
-        "median_base_minus_ground_m": 0.12599735431671144,
-        "n_point_centers": 41,
-        "median_point_distance_m": 1.1119184688485395,
+        "n_ground": 55,
+        "median_base_minus_ground_m": 0.07913370018005361,
+        "n_point_centers": 53,
+        "median_point_distance_m": 1.1870848466163593,
         "median_point_xy_offset_m": [
-          -0.06923624305725096,
-          0.22872187499999797
+          -0.46083016700744617,
+          -0.07369013366699306
         ],
         "n_near_car": 0,
         "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.2558139534883721,
+          "E2": 0.11475409836065574,
+          "E3": 0.01639344262295082,
+          "E6": 0.0
+        }
+      },
+      "Truck": {
+        "n": 8,
+        "median_size_m": [
+          4.81115,
+          1.9291,
+          1.9567999999999999
+        ],
+        "within_table_4_3": 1.0,
+        "median_base_m": -1.6654749999999998,
+        "reference_base_m": -1.65,
+        "n_ground": 6,
+        "median_base_minus_ground_m": -0.08030852108001718,
+        "n_point_centers": 8,
+        "median_point_distance_m": 0.816771666241555,
+        "median_point_xy_offset_m": [
+          -0.004947160008549709,
+          0.23299911881685265
+        ],
+        "n_near_car": 0,
+        "opposite_yaw_fraction": null,
+        "box_flag_rates": {
+          "E2": 0.125,
           "E3": 0.0,
           "E6": 0.0
         }
       },
-      "Cyclist": {
-        "n": 9,
+      "Bus": {
+        "n": 2,
         "median_size_m": [
-          1.8896,
-          0.6656,
-          1.7489
+          9.35635,
+          2.9343,
+          3.0391000000000004
+        ],
+        "within_table_4_3": 0.5,
+        "median_base_m": -1.3993000000000002,
+        "reference_base_m": -1.73,
+        "n_ground": 2,
+        "median_base_minus_ground_m": 0.1329791337966918,
+        "n_point_centers": 2,
+        "median_point_distance_m": 2.076062599732358,
+        "median_point_xy_offset_m": [
+          0.8987930625915537,
+          0.4399869338989255
+        ],
+        "n_near_car": 0,
+        "opposite_yaw_fraction": null,
+        "box_flag_rates": {
+          "E2": 0.0,
+          "E3": 0.5,
+          "E6": 0.0
+        }
+      },
+      "Cyclist": {
+        "n": 30,
+        "median_size_m": [
+          1.94675,
+          0.7827999999999999,
+          1.47595
+        ],
+        "within_table_4_3": 0.5333333333333333,
+        "median_base_m": -1.4419749999999998,
+        "reference_base_m": -1.56,
+        "n_ground": 28,
+        "median_base_minus_ground_m": 0.11612130718231206,
+        "n_point_centers": 25,
+        "median_point_distance_m": 0.20828486489417053,
+        "median_point_xy_offset_m": [
+          -0.08463124999999927,
+          0.009058807373047983
+        ],
+        "n_near_car": 3,
+        "opposite_yaw_fraction": 0.0,
+        "box_flag_rates": {
+          "E2": 0.16666666666666666,
+          "E3": 0.26666666666666666,
+          "E6": 0.0
+        }
+      },
+      "Pedestrian": {
+        "n": 13,
+        "median_size_m": [
+          0.7198,
+          0.7028,
+          1.6652
         ],
         "within_table_4_3": 1.0,
-        "median_base_m": -1.59375,
-        "reference_base_m": -1.56,
-        "n_ground": 9,
-        "median_base_minus_ground_m": 0.019126918029785056,
-        "n_point_centers": 9,
-        "median_point_distance_m": 0.21113006797355738,
+        "median_base_m": -1.4068,
+        "reference_base_m": -1.46,
+        "n_ground": 13,
+        "median_base_minus_ground_m": 0.16861745872497558,
+        "n_point_centers": 8,
+        "median_point_distance_m": 0.13831575706691018,
         "median_point_xy_offset_m": [
-          -0.04901535491943321,
-          0.013811165738105785
+          -0.012255892944336821,
+          0.005162270355224763
         ],
-        "n_near_car": 2,
-        "opposite_yaw_fraction": 0.5,
+        "n_near_car": 0,
+        "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.2222222222222222,
+          "E2": 0.15384615384615385,
+          "E3": 0.0,
+          "E6": 0.07692307692307693
+        }
+      }
+    }
+  },
+  {
+    "lot": "lo2",
+    "flag": true,
+    "type": "L-XY",
+    "evidence": {
+      "Car": {
+        "peer_point_xy_offset_m": [
+          -0.12367744445800799,
+          -0.022043519299477364
+        ]
+      }
+    },
+    "rule": "batch_rule_xy",
+    "class_metrics": {
+      "Car": {
+        "n": 61,
+        "median_size_m": [
+          4.3863,
+          1.8267,
+          1.559
+        ],
+        "within_table_4_3": 0.5081967213114754,
+        "median_base_m": -1.75265,
+        "reference_base_m": -1.74,
+        "n_ground": 55,
+        "median_base_minus_ground_m": 0.07913370018005361,
+        "n_point_centers": 53,
+        "median_point_distance_m": 1.1870848466163593,
+        "median_point_xy_offset_m": [
+          -0.46083016700744617,
+          -0.07369013366699306
+        ],
+        "n_near_car": 0,
+        "opposite_yaw_fraction": null,
+        "box_flag_rates": {
+          "E2": 0.11475409836065574,
+          "E3": 0.01639344262295082,
+          "E6": 0.0
+        }
+      },
+      "Truck": {
+        "n": 8,
+        "median_size_m": [
+          4.81115,
+          1.9291,
+          1.9567999999999999
+        ],
+        "within_table_4_3": 1.0,
+        "median_base_m": -1.6654749999999998,
+        "reference_base_m": -1.65,
+        "n_ground": 6,
+        "median_base_minus_ground_m": -0.08030852108001718,
+        "n_point_centers": 8,
+        "median_point_distance_m": 0.816771666241555,
+        "median_point_xy_offset_m": [
+          -0.004947160008549709,
+          0.23299911881685265
+        ],
+        "n_near_car": 0,
+        "opposite_yaw_fraction": null,
+        "box_flag_rates": {
+          "E2": 0.125,
           "E3": 0.0,
           "E6": 0.0
+        }
+      },
+      "Bus": {
+        "n": 2,
+        "median_size_m": [
+          9.35635,
+          2.9343,
+          3.0391000000000004
+        ],
+        "within_table_4_3": 0.5,
+        "median_base_m": -1.3993000000000002,
+        "reference_base_m": -1.73,
+        "n_ground": 2,
+        "median_base_minus_ground_m": 0.1329791337966918,
+        "n_point_centers": 2,
+        "median_point_distance_m": 2.076062599732358,
+        "median_point_xy_offset_m": [
+          0.8987930625915537,
+          0.4399869338989255
+        ],
+        "n_near_car": 0,
+        "opposite_yaw_fraction": null,
+        "box_flag_rates": {
+          "E2": 0.0,
+          "E3": 0.5,
+          "E6": 0.0
+        }
+      },
+      "Cyclist": {
+        "n": 30,
+        "median_size_m": [
+          1.94675,
+          0.7827999999999999,
+          1.47595
+        ],
+        "within_table_4_3": 0.5333333333333333,
+        "median_base_m": -1.4419749999999998,
+        "reference_base_m": -1.56,
+        "n_ground": 28,
+        "median_base_minus_ground_m": 0.11612130718231206,
+        "n_point_centers": 25,
+        "median_point_distance_m": 0.20828486489417053,
+        "median_point_xy_offset_m": [
+          -0.08463124999999927,
+          0.009058807373047983
+        ],
+        "n_near_car": 3,
+        "opposite_yaw_fraction": 0.0,
+        "box_flag_rates": {
+          "E2": 0.16666666666666666,
+          "E3": 0.26666666666666666,
+          "E6": 0.0
+        }
+      },
+      "Pedestrian": {
+        "n": 13,
+        "median_size_m": [
+          0.7198,
+          0.7028,
+          1.6652
+        ],
+        "within_table_4_3": 1.0,
+        "median_base_m": -1.4068,
+        "reference_base_m": -1.46,
+        "n_ground": 13,
+        "median_base_minus_ground_m": 0.16861745872497558,
+        "n_point_centers": 8,
+        "median_point_distance_m": 0.13831575706691018,
+        "median_point_xy_offset_m": [
+          -0.012255892944336821,
+          0.005162270355224763
+        ],
+        "n_near_car": 0,
+        "opposite_yaw_fraction": null,
+        "box_flag_rates": {
+          "E2": 0.15384615384615385,
+          "E3": 0.0,
+          "E6": 0.07692307692307693
         }
       }
     }
   },
   {
     "lot": "lo3",
-    "flag": true,
-    "type": "L-Z",
-    "evidence": {
-      "median_base_cyclist": -2.2472,
-      "Cyclist": {
-        "peer_base_minus_ground_m": 0.03618936653137195
-      }
-    },
-    "rule": "batch_rule_base",
+    "flag": false,
+    "type": "L-NONE",
+    "evidence": {},
     "class_metrics": {
       "Car": {
-        "n": 58,
+        "n": 138,
         "median_size_m": [
-          4.1775,
-          1.7868,
-          1.52095
+          4.0191,
+          1.7367,
+          1.49535
         ],
-        "within_table_4_3": 0.6724137931034483,
-        "median_base_m": -1.653925,
+        "within_table_4_3": 0.6086956521739131,
+        "median_base_m": -1.71925,
         "reference_base_m": -1.74,
-        "n_ground": 55,
-        "median_base_minus_ground_m": 0.13843260478973374,
-        "n_point_centers": 56,
-        "median_point_distance_m": 1.1160073431378201,
+        "n_ground": 130,
+        "median_base_minus_ground_m": 0.04915732269287121,
+        "n_point_centers": 116,
+        "median_point_distance_m": 1.0578027082315749,
         "median_point_xy_offset_m": [
-          -0.06178293833136561,
-          0.08573893128037482
+          -0.06449291915893607,
+          -0.022043519299477364
         ],
         "n_near_car": 0,
         "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.22413793103448276,
+          "E2": 0.21739130434782608,
+          "E3": 0.007246376811594203,
+          "E6": 0.028985507246376812
+        }
+      },
+      "Cyclist": {
+        "n": 38,
+        "median_size_m": [
+          1.88785,
+          0.7099500000000001,
+          1.7414999999999998
+        ],
+        "within_table_4_3": 0.9736842105263158,
+        "median_base_m": -1.54595,
+        "reference_base_m": -1.56,
+        "n_ground": 37,
+        "median_base_minus_ground_m": 0.064513627243042,
+        "n_point_centers": 37,
+        "median_point_distance_m": 0.16357827319464718,
+        "median_point_xy_offset_m": [
+          0.0014669006347673985,
+          0.011554605102539028
+        ],
+        "n_near_car": 17,
+        "opposite_yaw_fraction": 0.4117647058823529,
+        "box_flag_rates": {
+          "E2": 0.39473684210526316,
           "E3": 0.0,
           "E6": 0.0
         }
       },
-      "Cyclist": {
-        "n": 9,
+      "Pedestrian": {
+        "n": 7,
         "median_size_m": [
-          1.9402,
-          0.6302,
-          1.7389
+          0.879,
+          0.7803,
+          1.7832
         ],
-        "within_table_4_3": 0.8888888888888888,
-        "median_base_m": -2.2472,
-        "reference_base_m": -1.56,
-        "n_ground": 9,
-        "median_base_minus_ground_m": -0.3174602867126466,
-        "n_point_centers": 9,
-        "median_point_distance_m": 0.19227046717159055,
+        "within_table_4_3": 0.7142857142857143,
+        "median_base_m": -1.7304,
+        "reference_base_m": -1.46,
+        "n_ground": 7,
+        "median_base_minus_ground_m": 0.004827409362793134,
+        "n_point_centers": 4,
+        "median_point_distance_m": 0.15209882909478376,
         "median_point_xy_offset_m": [
-          -0.01893988647460887,
-          0.0075018424987793875
+          0.007577278900146478,
+          -0.02667255401611257
         ],
-        "n_near_car": 3,
-        "opposite_yaw_fraction": 0.0,
+        "n_near_car": 0,
+        "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.7777777777777778,
-          "E3": 0.0,
+          "E2": 0.2857142857142857,
+          "E3": 0.14285714285714285,
           "E6": 0.0
         }
       }
@@ -210,59 +485,100 @@
   },
   {
     "lot": "lo4",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {},
+    "flag": true,
+    "type": "L-SIZE",
+    "evidence": {
+      "Car": {
+        "peer_median_size_m": [
+          4.0383,
+          1.7367,
+          1.4955500000000002
+        ],
+        "size_ratios": [
+          0.8765569670405865,
+          0.8558185063626418,
+          0.8519273845742368
+        ],
+        "peer_within_table_4_3": 0.574468085106383
+      }
+    },
+    "rule": "batch_rule_size",
     "class_metrics": {
       "Car": {
-        "n": 72,
+        "n": 135,
         "median_size_m": [
-          4.2829999999999995,
-          1.7883,
-          1.4886
+          3.5398,
+          1.4863,
+          1.2741
         ],
-        "within_table_4_3": 0.6805555555555556,
-        "median_base_m": -1.7049,
+        "within_table_4_3": 0.0,
+        "median_base_m": -1.6988499999999997,
         "reference_base_m": -1.74,
-        "n_ground": 64,
-        "median_base_minus_ground_m": 0.11457971782684317,
-        "n_point_centers": 71,
-        "median_point_distance_m": 0.9039111479031601,
+        "n_ground": 128,
+        "median_base_minus_ground_m": 0.09124023065567022,
+        "n_point_centers": 107,
+        "median_point_distance_m": 0.8807065798454801,
         "median_point_xy_offset_m": [
-          -0.1651723476409912,
-          0.24812712402343706
+          -0.12367744445800799,
+          -0.07839538421630898
         ],
         "n_near_car": 0,
         "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.09722222222222222,
-          "E3": 0.013888888888888888,
-          "E6": 0.0
+          "E2": 0.26666666666666666,
+          "E3": 0.35555555555555557,
+          "E6": 0.06666666666666667
         }
       },
       "Cyclist": {
-        "n": 8,
+        "n": 30,
         "median_size_m": [
-          1.9419499999999998,
-          0.633,
-          1.72465
+          1.9013,
+          0.6845,
+          1.7688000000000001
         ],
-        "within_table_4_3": 1.0,
-        "median_base_m": -1.5578,
+        "within_table_4_3": 0.9666666666666667,
+        "median_base_m": -1.1388500000000001,
         "reference_base_m": -1.56,
-        "n_ground": 8,
-        "median_base_minus_ground_m": -0.15173483400344856,
-        "n_point_centers": 8,
-        "median_point_distance_m": 0.1364225725260565,
+        "n_ground": 30,
+        "median_base_minus_ground_m": 0.212536392402649,
+        "n_point_centers": 29,
+        "median_point_distance_m": 0.2299080882069273,
         "median_point_xy_offset_m": [
-          0.054270555877685034,
-          -0.01042905340194733
+          -0.004983866882324328,
+          0.04041773071289079
         ],
-        "n_near_car": 2,
-        "opposite_yaw_fraction": 0.5,
+        "n_near_car": 15,
+        "opposite_yaw_fraction": 0.2,
         "box_flag_rates": {
-          "E2": 0.25,
+          "E2": 0.4666666666666667,
           "E3": 0.0,
+          "E6": 0.0
+        }
+      },
+      "Pedestrian": {
+        "n": 5,
+        "median_size_m": [
+          0.8408,
+          0.7574,
+          1.7433
+        ],
+        "within_table_4_3": 0.6,
+        "median_base_m": -1.5667,
+        "reference_base_m": -1.46,
+        "n_ground": 5,
+        "median_base_minus_ground_m": 0.01925168590545656,
+        "n_point_centers": 2,
+        "median_point_distance_m": 0.2305747130308728,
+        "median_point_xy_offset_m": [
+          -0.1074721405982969,
+          -0.1027293579101567
+        ],
+        "n_near_car": 0,
+        "opposite_yaw_fraction": null,
+        "box_flag_rates": {
+          "E2": 0.4,
+          "E3": 0.2,
           "E6": 0.0
         }
       }
@@ -270,59 +586,91 @@
   },
   {
     "lot": "lo5",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {},
+    "flag": true,
+    "type": "L-Z",
+    "evidence": {
+      "median_base_pedestrian": -1.33325,
+      "Pedestrian": {
+        "peer_base_minus_ground_m": 0.12519989795684827
+      }
+    },
+    "rule": "batch_rule_base",
     "class_metrics": {
       "Car": {
-        "n": 62,
+        "n": 123,
         "median_size_m": [
-          4.32805,
-          1.78555,
-          1.50075
+          4.1162,
+          1.741,
+          1.5037
         ],
-        "within_table_4_3": 0.7096774193548387,
-        "median_base_m": -1.636975,
+        "within_table_4_3": 0.6910569105691057,
+        "median_base_m": -1.6196,
         "reference_base_m": -1.74,
-        "n_ground": 57,
-        "median_base_minus_ground_m": 0.11869325256347674,
-        "n_point_centers": 61,
-        "median_point_distance_m": 1.1149998110222197,
+        "n_ground": 114,
+        "median_base_minus_ground_m": 0.1432956600189208,
+        "n_point_centers": 99,
+        "median_point_distance_m": 0.9515994824728794,
         "median_point_xy_offset_m": [
-          -0.1413721070289612,
-          0.030365460205078243
+          -0.012821279907226923,
+          0.004404059600830124
         ],
         "n_near_car": 0,
         "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.1774193548387097,
+          "E2": 0.2926829268292683,
+          "E3": 0.0,
+          "E6": 0.08130081300813008
+        }
+      },
+      "Cyclist": {
+        "n": 49,
+        "median_size_m": [
+          1.886,
+          0.6978,
+          1.7609
+        ],
+        "within_table_4_3": 0.9387755102040817,
+        "median_base_m": -1.5827499999999999,
+        "reference_base_m": -1.56,
+        "n_ground": 49,
+        "median_base_minus_ground_m": 0.026459508895873896,
+        "n_point_centers": 47,
+        "median_point_distance_m": 0.18281910888969363,
+        "median_point_xy_offset_m": [
+          0.0016840896606442612,
+          0.020516873168945793
+        ],
+        "n_near_car": 23,
+        "opposite_yaw_fraction": 0.13043478260869565,
+        "box_flag_rates": {
+          "E2": 0.3673469387755102,
           "E3": 0.0,
           "E6": 0.0
         }
       },
-      "Cyclist": {
-        "n": 7,
+      "Pedestrian": {
+        "n": 10,
         "median_size_m": [
-          1.9009,
-          0.6221,
-          1.713
+          0.98245,
+          0.7165,
+          1.758
         ],
-        "within_table_4_3": 0.7142857142857143,
-        "median_base_m": -1.7631000000000001,
-        "reference_base_m": -1.56,
-        "n_ground": 6,
-        "median_base_minus_ground_m": 0.05325181503295884,
-        "n_point_centers": 6,
-        "median_point_distance_m": 0.14272810946069855,
+        "within_table_4_3": 0.2,
+        "median_base_m": -1.33325,
+        "reference_base_m": -1.46,
+        "n_ground": 10,
+        "median_base_minus_ground_m": 0.49401978864669793,
+        "n_point_centers": 7,
+        "median_point_distance_m": 0.117022453956606,
         "median_point_xy_offset_m": [
-          0.007398617553709741,
-          0.09804497375488275
+          -0.024680203247070764,
+          -0.0005186660766600681
         ],
         "n_near_car": 0,
         "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.2857142857142857,
-          "E3": 0.0,
+          "E2": 0.7,
+          "E3": 0.3,
           "E6": 0.0
         }
       }
@@ -333,61 +681,95 @@
     "flag": true,
     "type": "L-Z",
     "evidence": {
-      "median_base_cyclist": -1.49105,
+      "median_base_car": -1.2297,
+      "Car": {
+        "peer_base_minus_ground_m": 0.07913370018005361
+      },
+      "median_base_cyclist": -0.88985,
       "Cyclist": {
-        "peer_base_minus_ground_m": -0.06630395798683175
+        "peer_base_minus_ground_m": 0.11612130718231206
+      },
+      "median_base_pedestrian": -0.8521,
+      "Pedestrian": {
+        "peer_base_minus_ground_m": 0.12519989795684827
       }
     },
     "rule": "batch_rule_base",
     "class_metrics": {
       "Car": {
-        "n": 42,
+        "n": 128,
         "median_size_m": [
-          4.2047,
-          1.78175,
-          1.4981
+          3.99245,
+          1.7213,
+          1.4955500000000002
         ],
-        "within_table_4_3": 0.7142857142857143,
-        "median_base_m": -1.615425,
+        "within_table_4_3": 0.53125,
+        "median_base_m": -1.2297,
         "reference_base_m": -1.74,
-        "n_ground": 38,
-        "median_base_minus_ground_m": 0.15796454410552974,
-        "n_point_centers": 41,
-        "median_point_distance_m": 1.1666119219090587,
+        "n_ground": 117,
+        "median_base_minus_ground_m": 0.5178470535278321,
+        "n_point_centers": 108,
+        "median_point_distance_m": 1.0352586752609567,
         "median_point_xy_offset_m": [
-          0.0917979663848878,
-          -0.06091388397216768
+          -0.26494681415557797,
+          -0.09259017181396478
         ],
         "n_near_car": 0,
         "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.21428571428571427,
+          "E2": 0.7109375,
           "E3": 0.0,
-          "E6": 0.023809523809523808
+          "E6": 0.0625
         }
       },
       "Cyclist": {
+        "n": 59,
+        "median_size_m": [
+          1.8653,
+          0.6647,
+          1.7488
+        ],
+        "within_table_4_3": 0.9661016949152542,
+        "median_base_m": -0.88985,
+        "reference_base_m": -1.56,
+        "n_ground": 56,
+        "median_base_minus_ground_m": 0.5546686242103577,
+        "n_point_centers": 54,
+        "median_point_distance_m": 0.3087189340650238,
+        "median_point_xy_offset_m": [
+          -0.0015823588371277064,
+          0.015349205017090028
+        ],
+        "n_near_car": 27,
+        "opposite_yaw_fraction": 0.37037037037037035,
+        "box_flag_rates": {
+          "E2": 0.6779661016949152,
+          "E3": 0.0,
+          "E6": 0.0
+        }
+      },
+      "Pedestrian": {
         "n": 5,
         "median_size_m": [
-          1.9894,
-          0.6986,
-          1.7554
+          0.9532,
+          0.7722,
+          1.7075
         ],
-        "within_table_4_3": 1.0,
-        "median_base_m": -1.49105,
-        "reference_base_m": -1.56,
+        "within_table_4_3": 0.4,
+        "median_base_m": -0.8521,
+        "reference_base_m": -1.46,
         "n_ground": 5,
-        "median_base_minus_ground_m": 0.2666688014984131,
-        "n_point_centers": 5,
-        "median_point_distance_m": 0.2532843871927216,
+        "median_base_minus_ground_m": 0.8731547676086426,
+        "n_point_centers": 3,
+        "median_point_distance_m": 0.23956991567991417,
         "median_point_xy_offset_m": [
-          0.05138127441406226,
-          0.05070363159179614
+          -0.1177365142822282,
+          0.03753706970214843
         ],
         "n_near_car": 0,
         "opposite_yaw_fraction": null,
         "box_flag_rates": {
-          "E2": 0.4,
+          "E2": 0.8,
           "E3": 0.0,
           "E6": 0.0
         }

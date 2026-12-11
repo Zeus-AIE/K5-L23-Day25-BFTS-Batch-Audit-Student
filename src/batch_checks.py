@@ -189,8 +189,12 @@ def batch_rule_size(lot, ctx):
             continue
         reference = [statistics.median(p["median_size_m"][i] for p in peers) for i in range(3)]
         ratios = [value / ref for value, ref in zip(row["median_size_m"], reference)]
-        if any(abs(ratio - 1) >= 0.15 for ratio in ratios):
-            evidence[cls] = {"peer_median_size_m": reference, "size_ratios": ratios}
+        peer_coverage = statistics.median(p["within_table_4_3"] for p in peers)
+        coherent_scale = sum(ratio <= 0.9 for ratio in ratios) >= 2 or sum(ratio >= 1.1 for ratio in ratios) >= 2
+        out_of_range = row["within_table_4_3"] <= 0.1 and peer_coverage >= 0.5
+        if any(abs(ratio - 1) >= 0.15 for ratio in ratios) or (coherent_scale and out_of_range):
+            evidence[cls] = {"peer_median_size_m": reference, "size_ratios": ratios,
+                             "peer_within_table_4_3": peer_coverage}
     return {"flag": bool(evidence), "type": "L-SIZE", "evidence": evidence}
 
 

@@ -1,2 +1,1 @@
 lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
-lo4,s05f44/p3,Car,x/y/l/w,40.312947/19.437060/3.766573/1.877006,"Khớp box 4147 Day 24 v1; chiều dài ban đầu thiếu 0,714 m",1,IoU 0.7931; E3; l=3.0525,IoU 1.0000; l=3.766573,So bằng số với Day 24 v1; tất cả box khác giữ nguyên
