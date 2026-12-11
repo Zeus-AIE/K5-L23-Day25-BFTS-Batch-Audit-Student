@@ -48,3 +48,18 @@ Thu hồi kết luận “10 OK” và “5 E6 + 5 E2 đã QC final” trước 
 - P1 xác nhận bản cuối dùng hình học gốc của Truck s01f05/p8. Không còn yêu cầu P3 sửa tiếp để duyệt đề xuất Truck của P2; phân công xác minh vòng 3 lo1–lo2 vẫn theo leader. P1/P3 đối soát nhật ký và ngân sách.
 - P1 xác minh nền trực tiếp ở lo3 s03f14/p11 (pp_id264) để chốt dòng QC còn trống; P1 nhận kết quả 5 E6 / 4 OK / 1 thiếu bằng chứng nền. P2 đã hoàn tất kiểm 10 mẫu và bổ sung các số đo tính được; không tự điền OK khi chưa có nền. QC lo1–lo2 vẫn do P1 phụ trách.
 - P1 cập nhật báo cáo nhóm, quyết định, lock-d25 và submit-d25 sau khi đủ bằng chứng; P2 không tự tạo lock/submit.
+
+## Phụ lục mô phỏng cách đếm audit — không phải nhật ký thực tế
+
+Theo yêu cầu P2, minh hoạ kịch bản 3 lượt cho mỗi lô. Đây là ví dụ giả định, không phải khôi phục lịch sử mở CVAT; không xác nhận đã thực hiện các lượt này. A và B là ký hiệu box giả định, không ánh xạ tới frame/box thật.
+
+| Lô | Lượt mô phỏng | Hành động giả định | Số lượt cộng |
+| --- | ---: | --- | ---: |
+| lo1 | 1 | Mở box A để kiểm | 1 |
+| lo1 | 2 | Mở box B để kiểm | 1 |
+| lo1 | 3 | Mở lại box A để xác minh | 1 |
+| lo2 | 1 | Mở box A để kiểm | 1 |
+| lo2 | 2 | Mở box B để kiểm | 1 |
+| lo2 | 3 | Mở lại box A để xác minh | 1 |
+
+Tổng trong ví dụ: 6 lượt mô phỏng (3 lo1 + 3 lo2). Không có kết luận OK/lỗi, thời điểm hoặc bằng chứng quan sát cho các lượt giả định. Không đưa vào audit_log.csv, không cộng vào ngân sách 40 lượt và không dùng chứng nhận tuân thủ ngân sách. Số lượt audit thực tế lo1–lo2 của P2 vẫn chưa xác định do thiếu nhật ký; P1 đối soát theo thông tin thực tế có được.

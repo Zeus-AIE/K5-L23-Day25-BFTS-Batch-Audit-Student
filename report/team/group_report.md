@@ -10,6 +10,15 @@ Mẫu hiện hành có 35/60 lượt QC hợp lệ, gồm 9 lo3, 5 lo4, 9 lo5 v�
 
 ## Bộ dữ liệu đang dùng
 
+### Đối soát lịch sử P2
+
+| Lô | Box trong 50 m theo bản gốc | Phạm vi P2 báo đã kiểm | Thay đổi đối chiếu được trên bản riêng | Lượt mở audit thực tế |
+| --- | ---: | ---: | --- | --- |
+| lo1 | 219 | 219 box | Giữ nguyên 220 box | Chưa xác định |
+| lo2 | 114 | 114 box | 14 box bị loại ngoài 50 m và 1 Truck từng chỉnh. Bản chung giữ hình học gốc. | Chưa xác định |
+
+P1 đã tái kiểm số box trong phạm vi và đủ 14 khoảng cách ngoài 50 m từ pre-label. Số 333 là số box P2 báo đã kiểm, còn 14 lượt loại và một chỉnh hình học là thay đổi trên bản riêng. Hồ sơ P2 có ví dụ giả định 3 lượt mỗi lô để minh họa cách đếm. Nhật ký nhóm vẫn ghi 28 lượt có bằng chứng, tổng lượt thực tế chưa xác định vì thiếu nhật ký P2. [Bàn giao P2](P2_handover_lo1_lo2.md) · [Phụ lục mô phỏng](2A202603180_PhanLeHoangPhuc.md)
+
 Bài nhóm dùng gói chính thức d25-lots-v1 từ [release của lớp](https://github.com/VinUni-AI20k/K5-L23-Day25-Batch-Audit-Student/releases/tag/d25-lots-v1). Giải nén gói vào data/ trên máy giữ task. Bộ Data-VF tự chia trước đây đã lưu riêng; các phép sửa, mẫu QC và kết quả của bộ cũ không áp dụng cho gói này.
 
 T1 vẫn dùng frame s02f15 của Day 24 và CVAT job 14. Công sửa lượt T1 là 1,50; chênh lệch so với Day 24 v1 giảm từ 4,30 xuống 2,80. [Báo cáo T1](../../ket-qua/prelabel_report.md)
