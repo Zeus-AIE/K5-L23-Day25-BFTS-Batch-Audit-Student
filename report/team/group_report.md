@@ -35,11 +35,20 @@ Các job dưới đây ở http://127.0.0.1:8088 trên máy đang giữ đủ s�
 
 Đã thử nhân 1,16 ba chiều Car lo4 và giữ đáy, làm cờ E3 giảm 49 → 2. Thử dz −0,44 m trên lo6 làm cờ E2 giảm 135 → 71 nhưng cờ L-Z còn ở mức lô. Hai tệp thử nằm trong local/official-trial/. Sáu tệp đang kiểm vẫn là pre-label của gói chính thức. Báo cáo sau sửa chạy trên phiên bản đang kiểm lại cho kết quả 516 cờ.
 
+Đã chạy lại hai phép thử từ nhánh P5 trên gói chính thức. Tổng số cờ giảm từ 516 xuống 403. Hai job thử ở CVAT dùng để kiểm trước–sau, còn mẫu QC hiện hành dùng các job gốc 16–21.
+
+| Bản thử P5 | Job đối chiếu | Tham số | Kết quả khi chạy lại |
+| --- | ---: | --- | --- |
+| lo4 Car | 22 | Nhân dài/rộng/cao với 1,15/1,17/1,17, giữ đáy | E3 toàn lô 49 → 2; tỷ lệ Car đạt Bảng 4.3 từ 0% lên 57% |
+| lo6 | 23 | dz −0,45 m trên toàn lô | E2 135 → 73; đáy trừ nền trung vị Car +0,518 → +0,068 m; Pedestrian còn +0,423 m và cờ cấp lô vẫn bật |
+
+Kiểm mỗi bản thử trên ít nhất hai box khác trước khi chọn tệp cuối. Chỉ rút lại QC khi nhóm chốt bản nào được giữ.
+
 [Script và cờ](../../ket-qua/script_note.md) · [Báo cáo lỗi và ticket](../../ket-qua/model_defect_report.md) · [Bảng quyết định nháp](../../ket-qua/decision.md)
 
 ## Việc đang chờ
 
 - Ghi kết quả mở audit và lý do giữ hoặc loại phép sửa. Ngân sách hiện hành 40 lượt.
 - Chấm 60 box trên phiên bản nhóm chốt. Nếu chọn bản đã sửa, rút mẫu lại từ tệp cuối với seed BFTS.
-- Các nhánh day25/P2-review đến P5-review được giữ nguyên. Khi cập nhật báo cáo cá nhân, thay các ID và kết luận phụ thuộc bộ cũ bằng quan sát trên các job 16–21.
+- Các nhánh day25/P2-review đến P5-review được giữ nguyên. P5 đã có phân tích định lượng trên gói chính thức. Khi cập nhật báo cáo cá nhân, thay bằng chứng còn phụ thuộc bộ cũ bằng quan sát trên các job 16–21 hoặc 22–23 theo phạm vi kiểm.
 - Chốt diagnosis, báo cáo cá nhân và slide sau khi có kết quả kiểm và phản biện.
