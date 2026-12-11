@@ -70,6 +70,8 @@ Hai phép dịch thử giữ nguyên công sửa theo Day 24 v1. Kết hợp v�
 
 Trong 60 box QC, 28 box ghép được và trong dung sai, 19 box ghép được nhưng vượt ít nhất một ngưỡng sửa, 13 box không có cặp đạt ngưỡng IoU. [Đối chiếu theo từng box](qc_day24_reference.md) dùng để ưu tiên kiểm và giữ nguyên phần chấm trong `qc.csv` cho người xem CVAT điền.
 
+Đã chạy lại [báo cáo trên phiên bản đang kiểm](../../ket-qua/batch_report_sau_sua.json). Sáu lô còn dùng pre-label gốc, nên kết quả giống báo cáo ban đầu. Nhật ký ghi 0 lượt mở và còn 40 lượt. [Bảng quyết định nháp](../../ket-qua/decision.md) tổng hợp cờ và số mẫu từng lô, chờ chẩn đoán và kết quả QC thực tế.
+
 ## Bàn giao cho nhóm
 
 | Vai | Việc có thể tiếp tục |
@@ -95,3 +97,13 @@ Mỗi người làm lô theo lịch trong [TEAM.md](../../TEAM.md), ghi mã vai 
 | --- | --- |
 | lo3 | s01f32/p7 (−0,945 m), s05f00/p15 (+0,688 m), s04f05/p14 (−0,455 m) |
 | lo6 | s03f34/p4 (+0,900 m), s05f54/p1 (+0,743 m), s02f06/p11 (+0,267 m) |
+
+## Dàn ý năm slide phản biện
+
+| Slide | Nội dung đã chuẩn bị | Cần bổ sung sau kiểm |
+| --- | --- | --- |
+| 1 · Lô và số liệu | 375 box trong 6 lô, 86 cờ box, hai cờ L-Z ở lo3 và lo6. | Lô được xác nhận và số box chứng minh. |
+| 2 · Ngân sách | Kế hoạch 18 lượt điều tra, 12 lượt xác minh, 10 dự phòng. | Số đã mở theo lô và lý do đổi phân bổ nếu có. |
+| 3 · Cảnh báo | Hai tín hiệu L-Z và ba ticket, kèm bảng 60 box đối chiếu Day 24 v1. | Cờ đúng, cờ nhầm, trường hợp script bỏ sót. |
+| 4 · Quyết định | Phép thử lo3 và lo6 không giảm công sửa đối chiếu. | Quyết định từng lô, nguyên nhân có bằng chứng, điều người kiểm bỏ sót và lý do giữ hoặc đổi quyết định. |
+| 5 · Bài học | Ở lo6, trung vị có dấu gần 0 hơn sau dịch nhưng trung vị độ lệch tuyệt đối tăng từ 0,267 lên 0,410 m. | Ví dụ từ lượt kiểm thực tế hoặc phản biện. |
