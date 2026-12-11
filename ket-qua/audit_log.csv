@@ -1,6 +1,29 @@
 lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
-lo4,s02f06,p6,Car,pre,P3,Y,E3,chinh,official_lo4_job19_task58_job61,N,"L/W/H=3.423/1.547/1.333 m; ca ba chieu ngoai Bang 4.3 Car; CVAT internal task58/job61 map toi lo4/job19 nhom; khong sua."
-lo4,s04f07,p13,Car,pre,P3,Y,E3,chinh,official_lo4_job19_task58_job61,N,"L/W/H=3.580/1.478/1.313 m; ca ba chieu ngoai Bang 4.3 Car; CVAT internal task58/job61 map toi lo4/job19 nhom; khong sua."
-lo4,s05f09,p20,Car,pre,P3,Y,E3,chinh,official_lo4_job19_task58_job61,N,"L/W/H=3.657/1.459/1.534 m; dai va rong ngoai Bang 4.3 Car; CVAT internal task58/job61 map toi lo4/job19 nhom; khong sua."
+lo4,s02f06,p6,Car,pre,P3,Y,E3,chinh,official_lo4_job19_task58_job61,N,L/W/H=3.423/1.547/1.333 m; ca ba chieu ngoai Bang 4.3 Car; CVAT internal task58/job61 map toi lo4/job19 nhom; khong sua.
+lo4,s04f07,p13,Car,pre,P3,Y,E3,chinh,official_lo4_job19_task58_job61,N,L/W/H=3.580/1.478/1.313 m; ca ba chieu ngoai Bang 4.3 Car; CVAT internal task58/job61 map toi lo4/job19 nhom; khong sua.
+lo4,s05f09,p20,Car,pre,P3,Y,E3,chinh,official_lo4_job19_task58_job61,N,L/W/H=3.657/1.459/1.534 m; dai va rong ngoai Bang 4.3 Car; CVAT internal task58/job61 map toi lo4/job19 nhom; khong sua.
 lo3,s03f45,p2,Cyclist,2,P3,Y,,,local_task61_job64,N,"pp_id=277; L/W/H=2.003/0.843/1.765 m; inspected task D25-BFTS-P3-lo3 (not official job18); visible cam01/cam03/cam05 did not clearly establish head/tail, so no error/OK assigned and no geometry changed."
 lo3,s05f12,p4,Cyclist,2,P3,Y,,,local_task61_job64,N,"pp_id=739; L/W/H=1.947/0.582/1.698 m; inspected task D25-BFTS-P3-lo3 (not official job18); visible cam01/cam03/cam05 did not clearly establish head/tail, so no error/OK assigned and no geometry changed."
+lo5,s01f18,p21,Pedestrian,1,P4,Y,E6,nang,box,N,"Camera cam01+Side/Front: thân cây trên dải phân cách cao (base-gnd +0,74m); bác bỏ cờ L-Z lo5"
+lo5,s01f40,p29,Pedestrian,1,P4,Y,E6,nang,box,N,"Camera cam07+Side/Front: thân cây trên dải phân cách (base-gnd +0,45m); bác bỏ cờ L-Z lo5"
+lo5,s02f33,p18,Pedestrian,1,P4,Y,E6,nang,box,N,"Camera cam05+Side/Front: thân cây sau lan can (base-gnd +1,06m); xác nhận lo5:L-Z là cờ nhầm"
+lo4,s02f06,p12,Car,2,P4,Y,E3,nang,lot,Y,"LiDAR Side/Front: box Car gốc 3,35x1,62x1,17m cắt nóc và thân xe; xác nhận L-SIZE Car"
+lo4,s03f52,p31,Car,2,P4,Y,E3,nang,lot,Y,"Camera cam09+LiDAR: Audi trắng 3,73x1,63x1,23m bị cắt gương và nóc; xác nhận L-SIZE Car"
+lo4,s04f27,p7,Car,2,P4,Y,OK,,lot,Y,"Kiểm lại sau sửa scale 1,15/1,17/1,17+keep-base: cam05+LiDAR sedan đen ôm kín nóc và đầu-đuôi"
+lo4,s04f27,p10,Car,2,P4,Y,OK,,lot,Y,"Kiểm lại sau sửa scale 1,15/1,17/1,17+keep-base: cam01+LiDAR sedan đỏ ôm kín thân xe"
+lo3,s03f45,p2,Cyclist,3,P4,Y,E1,nang,lot,Y,Camera cam08: xe máy đi sang trái nhưng mặt trước box ở đuôi phải (ngược 180 độ); xác nhận L-YAW
+lo3,s05f12,p4,Cyclist,3,P4,Y,E1,nang,lot,Y,Camera cam06: xe đạp đi sang trái nhưng mặt trước box ở đuôi phải (ngược 180 độ); xác nhận L-YAW
+lo3,s01f33,p22,Car,3,P4,Y,OK,,box,N,Camera cam01: Peugeot trắng đúng hướng mũi xe và kích thước; xác nhận L-YAW chỉ xảy ra trên Cyclist
+lo3,s05f24,p9,Cyclist,3,P4,Y,OK,,lot,Y,"Kiểm lại sau sửa dyaw=+pi: cam08 xe máy điện xanh đi trái, mặt trước box khớp đúng đầu xe"
+lo3,s05f24,p30,Cyclist,3,P4,Y,OK,,lot,Y,"Kiểm lại sau sửa dyaw=+pi: cam08 xe máy nâu đi phải, mặt trước box khớp đúng đầu xe"
+lo6,s01f43,p5,Cyclist,2,P4,Y,E2,nang,lot,Y,"Camera cam07+Side/Front: xe máy bay cao +0,36m trên mặt đường; xác nhận L-Z toàn lô"
+lo6,s04f47,p5,Car,3,P4,Y,OK,,lot,Y,"Kiểm lại sau sửa dz=-0,45m: cam01+Side/Front Hyundai đỏ hạ sát mặt đường (+0,49->+0,04m)"
+lo6,s02f34,p29,Car,3,P4,Y,OK,,lot,Y,"Kiểm lại sau sửa dz=-0,45m: cam01+Side/Front SUV đen hạ sát mặt đường (+0,80->+0,35m) ôm kín thân xe"
+lo6,s01f43,p1,Pedestrian,3,P5,Y,E2,chinh,box,N,"P5: bản thử chỉnh tay riêng, chưa chọn cho tệp chung. Job 36: hạ z -0.40->-0.70, chỉnh cao 1.57->2.07 để sát nền"
+lo6,s01f43,p3,Car,3,P5,Y,E3,nhe,box,N,"P5: bản thử chỉnh tay riêng, chưa chọn cho tệp chung. Job 36: xác minh sau dz -0.45, chỉnh biên xe lwh 4.32/1.77/1.55->4.03/1.85/1.52"
+lo6,s01f43,p7,Cyclist,3,P5,Y,E2,chinh,box,N,"P5: bản thử chỉnh tay riêng, chưa chọn cho tệp chung. Job 36: hạ z -0.40->-0.68, chỉnh lwh 1.67/0.66/1.67->1.80/0.78/2.08"
+lo6,s01f43,p9,Car,3,P5,Y,E6,chinh,box,N,"P5: bản thử chỉnh tay riêng, chưa chọn cho tệp chung. Job 36: xóa box ma/lỗi trên s01f43 (cùng 14 box lỗi lẻ khác trong frame)"
+lo4,s02f06,p1,Car,3,P5,Y,E3,chinh,box,N,"P5: bản thử chỉnh tay riêng, chưa chọn cho tệp chung. Job 37: xóa box Car lỗi ở rìa xa 44.7m trên s02f06 (cùng 15 box lỗi lẻ khác)"
+lo4,s02f06,p2,Car,3,P5,Y,E2,nang,box,N,"P5: bản thử chỉnh tay riêng, chưa chọn cho tệp chung. Job 37: hạ z +0.18->-0.63 và chỉnh lwh 4.50/1.78/1.52->4.60/1.90/1.66"
+lo4,s02f06,p14,Cyclist,3,P5,Y,E3,nhe,box,N,"P5: bản thử chỉnh tay riêng, chưa chọn cho tệp chung. Job 37: chỉnh gọn biên Cyclist lwh 2.00/0.70/1.83->1.62/0.70/1.49"
+lo4,s02f06,p30,Pedestrian,3,P5,Y,E2,chinh,box,N,"P5: bản thử chỉnh tay riêng, chưa chọn cho tệp chung. Job 37: hạ z -0.21->-0.81 và chỉnh lwh 0.93/0.69/1.74->0.75/0.72/1.64"

@@ -1,14 +1,13 @@
-﻿# TK-2 · Kích thước Car đồng loạt nhỏ ở lo4
+# TK-2 · Lỗi thu nhỏ kích thước Car cả lô (L-SIZE) ở lo4
 
 - **Mã:** TK-2
-- **Lô:** lo4 chính thức, job 19
-- **Mức đề xuất:** chinh
-- **Trạng thái:** P3 đã kiểm ba ví dụ trên job lo4 số 19 của nhóm; CVAT hiện hiển thị bằng task 58/job 61.
-- **Kiểu:** E3, dấu hiệu L-SIZE
-- **Hiện tượng:** 0/135 box Car phù hợp cả ba chiều theo Bảng 4.3. Trung vị dài × rộng × cao là 3,540 × 1,486 × 1,274 m.
-- **Bằng chứng:** Cỡ nhỏ lặp trên 6 frame. P3 mở ba ví dụ trên job nhóm 19 (CVAT task 58/job 61): p6 = 3,423 × 1,547 × 1,333 m; p13 = 3,580 × 1,478 × 1,313 m; p20 = 3,657 × 1,459 × 1,534 m. Các số đo đều ngoài Bảng 4.3 Car; chưa dùng camera để xác nhận biên.
-- **Ví dụ:** s02f06/p6 dài 3,423 m; s04f07/p13 dài 3,580 m; s05f09/p20 dài 3,657 m.
-- **Tác động:** Kích thước nhỏ có thể bỏ phần đầu, đuôi và chiều cao của xe.
-- **Đề nghị:** Đối chiếu kích thước thật và kiểm đáy trước khi áp dụng cùng hệ số cho cả class.
-- **Đã làm:** Thử nhân 1,16 cho ba chiều Car và giữ đáy. Cờ E3 lô giảm 49 → 2, tỷ lệ Car trong Bảng 4.3 tăng từ 0% lên khoảng 53%.
-- **Trạng thái sửa của P3:** Không chỉnh hình học; chưa có số đo trước–sau hoặc kiểm lại sau sửa. Giữ nguyên việc chọn bản cuối và rút lại QC cho P1.
+- **Lô:** lo4
+- **Mức:** nang
+- **Trạng thái:** đã sửa và xác minh trực quan (`ket-qua/lo4_fixed.json`)
+- **Kiểu:** L-SIZE (E3 hàng loạt trên class Car)
+- **Hiện tượng:** Toàn bộ 135 box `Car` của `lo4` bị co nhỏ khoảng `0,85×` theo cả 3 chiều: trung vị `3,54 × 1,49 × 1,27 m` so với các lô đối chiếu (`4,04 × 1,73 × 1,50 m`), khiến `0/135 (0,0%)` box nằm trong Bảng 4.3 và `48/135 (35,6%)` bị gắn cờ E3. `Cyclist` (`1,90 × 0,68 × 1,77 m`, `96,7%` đạt Bảng 4.3) không bị ảnh hưởng.
+- **Ví dụ:** `s02f06/p12` (`3,35 × 1,62 × 1,17 m`, cắt nóc xe trên Side/Front), `s03f52/p31` (`3,73 × 1,63 × 1,23 m`, Audi trắng bị cắt gương và nóc trên `cam09`), `s04f27/p7` (`3,92 × 1,57 × 1,23 m`), `s04f27/p10` (`3,66 × 1,48 × 1,23 m`).
+- **Bằng chứng:** `ket-qua/batch_report.json`, `ket-qua/batch_report_sau_sua.json`, `ket-qua/audit_log.csv`, `ket-qua/fix_log.csv` và đối chiếu BEV/Side/Front + chiếu 3D lên camera (`cam09`, `cam05`, `cam01`) bởi `P4`.
+- **Tác động:** Cắt cụt nóc, gương và đầu–đuôi trên toàn bộ 135 Car của `lo4`, làm giảm mạnh điểm LiDAR trong box (`17.763` điểm; 9 Car bị cờ E6).
+- **Đề nghị:** Kiểm tra bước hậu xử lý/scale kích thước riêng class `Car` khi sinh pre-label cho `lo4`. `P4` đã bổ sung điều kiện sụp đổ Bảng 4.3 vào `batch_rule_size` của `src/batch_checks.py` để bắt tự động lỗi này.
+- **Đã làm:** `P4` áp `python scripts/fix_lot.py data/lo4/prelabel.json --out ket-qua/lo4_fixed.json --class Car --scale-l 1.15 --scale-w 1.17 --scale-h 1.17 --keep-base` (135 box). Sau sửa: kích thước trung vị Car đạt `4,07 × 1,74 × 1,49 m`, tỷ lệ trong Bảng 4.3 tăng `0,0% → 57,0%`, E3 giảm `35,6% → 0,7%` (còn 1 box), E6 giảm `6,7% → 2,2%`, tổng điểm trong box tăng `17.763 → >39.300`. Kiểm lại trực quan trên `s04f27/p7` (`cam05`) và `s04f27/p10` (`cam01`) xác nhận box ôm kín thân xe và giữ đúng mặt đường.
