@@ -21,6 +21,27 @@ Kiểm tra lại ngày 11/12/2026: nhánh P3 đã chứa commit mới nhất c�
 | QC · lo4 | Chưa chấm 12 dòng: `s01f54/p8`, `s03f07/p7`, `s04f16/p7`, `s04f16/p8`, `s04f16/p9`, `s04f16/p16`, `s05f03/p2`, `s05f03/p6`, `s05f03/p7`, `s05f03/p17`, `s05f44/p5`, `s05f44/p7`. Cần kiểm đúng bản job 15; không dùng kết quả ghép tự động để ghi `OK`. |
 | Nhật ký | Không thêm dòng audit/fix vì không có thao tác mở hoặc sửa nào do P3 thực hiện. `fix_log.csv` hiện có bản ghi sửa `lo4/s05f44/p3` đã tồn tại trong repo, không phải thao tác của P3 trong phiên này. |
 
+### Đối chiếu 12 box QC lo4 với Day 24 v1
+
+Đọc trực tiếp năm snapshot `r2_L1_K2.csv` đến `r2_L5_K2.csv` của BFTS và so với `lo4_fixed.json`. Dùng phép ghép một–một của `scripts/prelabel.py` trên cùng frame, trong bán kính 50 m, với BEV IoU ≥ 0,50. Kết quả có 4 box trong dung sai, 6 box vượt dung sai và 2 box chưa ghép được. Đây là số liệu đối chiếu nhãn để xếp thứ tự mở box. QC chính thức cần kiểm trên job 15.
+
+| Frame/box | ID Day 24 | BEV IoU | Đối chiếu hình học |
+| --- | --- | ---: | --- |
+| `s01f54/p8` | 4043 | 1,0000 | Trong dung sai |
+| `s03f07/p7` | 63 | 1,0000 | Chiều cao thấp hơn 0,508 m |
+| `s04f16/p7` | 2549 | 0,8895 | Chiều cao thấp hơn 0,424 m |
+| `s04f16/p8` | 2550 | 0,8353 | Chiều dài lớn hơn 0,553 m |
+| `s04f16/p9` | 2551 | 0,8683 | Trong dung sai |
+| `s04f16/p16` | — | Tối đa 0,1691 | TK-2. Cần kiểm biên xe và che khuất |
+| `s05f03/p2` | 2582 | 0,8503 | Chiều dài lớn hơn 0,253 m |
+| `s05f03/p6` | 2586 | 0,7704 | Lệch yaw 178,6° và chênh cả ba kích thước |
+| `s05f03/p7` | 2587 | 0,8395 | Chiều rộng nhỏ hơn 0,203 m |
+| `s05f03/p17` | — | 0,0000 | Cần kiểm có Cyclist thật hay không |
+| `s05f44/p5` | 4149 | 1,0000 | Trong dung sai |
+| `s05f44/p7` | 4151 | 1,0000 | Trong dung sai |
+
+Kiểm riêng box đã sửa `s05f44/p3` ngoài mẫu QC: khớp nhãn 4147 với BEV IoU 1,0000. Hai box đối chứng cùng frame `p5` và `p7` đều trong dung sai Day 24. Ba kết quả này là kiểm số học trên bản đã sửa và còn chờ kiểm trực quan.
+
 ### Cần tiếp tục khi có quyền truy cập máy CVAT
 
 Mở job 15 trên máy chạy CVAT và đối chiếu trực quan 12 box QC lo4, cùng các box audit ở các vòng được phân công. Với mỗi box audit thực sự mở, ghi đúng một dòng `reviewer=P3`, `opened=Y` trong `audit_log.csv`. Chỉ ghi lỗi hoặc OK sau khi xem bằng chứng. Nếu có thay đổi hình học, ghi phép sửa và số đo trước–sau vào `fix_log.csv`, kiểm lại ít nhất hai box khác, rồi báo P1 để thống nhất phiên bản và rút lại QC nếu cần.
