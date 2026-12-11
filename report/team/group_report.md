@@ -1,8 +1,75 @@
 
 # Báo cáo nhóm · Day 25
 
-- Mã nhóm và level
-- Phân công trong [TEAM.md](../../TEAM.md)
-- Bảng 6 batch: chẩn đoán ban đầu, phép sửa giữ lại, kết quả QC, quyết định
-- Dẫn chứng trong [thư mục bài nộp](../../ket-qua/)
-- Kết luận sau phản biện và điều nhóm bỏ sót
+Nhóm BFTS · lớp 23A. [Phân công và lịch đổi vòng](../../TEAM.md)
+
+## Chuẩn bị
+
+- T1 chọn frame `s02f15`. So với Day 24 v1, pre-label có 7 box giữ, 5 box sửa, 6 box xóa, công sửa 4,30. [Số đo và việc còn lại của T1](../../ket-qua/prelabel_report.md)
+- T2 dành 18 lượt điều tra, 12 lượt xác minh và 10 lượt dự phòng. [Kế hoạch kiểm định](../../ket-qua/audit_plan.md)
+- T3 dùng 375 box PointPillars của Day 24 trên 30 frame Data-VF, chia xen kẽ sáu lô theo tên frame, mỗi lô năm frame. Nhóm dùng bộ tự chọn này cho Day 25. Kết quả ban đầu có 86 cờ box, gồm 83 E2, 2 E3 và 1 E6. [Báo cáo ban đầu](../../ket-qua/batch_report.json)
+
+## Kết quả sàng lọc và thử phép sửa trên Data-VF
+
+| Lô | Box | Cảnh báo ban đầu | Sửa thử Cyclist | Trung vị đáy trừ nền trước → sau (m) | Mẫu QC sơ bộ |
+| --- | ---: | --- | --- | --- | ---: |
+| lo1 | 60 | Không có cờ cấp lô | — | — | 9 |
+| lo2 | 52 | Không có cờ cấp lô | — | — | 10 |
+| lo3 | 67 | L-Z, 9 Cyclist đo được nền | 9 box, dz +0,354 m | −0,317 → +0,037 | 9 |
+| lo4 | 80 | Không có cờ cấp lô | — | — | 12 |
+| lo5 | 69 | Không có cờ cấp lô | — | — | 10 |
+| lo6 | 47 | L-Z, 5 Cyclist đo được nền | 5 box, dz −0,333 m | +0,267 → −0,066 | 10 |
+
+Hai cờ L-Z biến mất sau phép sửa thử. Dấu hiệu này dựa trên chính chỉ số dùng để chọn tham số. Cần xem Side/Front, kiểm mặt đất quanh Cyclist và xem lại ít nhất hai box khác trước khi giữ phép sửa. Mẫu QC rút bằng seed BFTS trên pre-label ban đầu và chưa được chấm. Các phép sửa thử được giữ trong `local/`.
+
+Danh sách mở ưu tiên trong `local/lo3-lo6-kiem-tra.csv` chọn tối đa ba frame khác nhau mỗi lô. Lo3 có chênh đáy–nền trái dấu giữa `s01f32/p7` (−0,945 m) và `s05f00/p15` (+0,688 m). Lo6 cũng có box lệch trái dấu, như `s05f54/p1` (+0,743 m) và `s02f06/p16` (−0,169 m). Cần kiểm hiện tượng này trước khi áp dụng cùng một mức dịch cho cả class.
+
+Đối chiếu từng box với cùng mức nền ước lượng, số liệu lưu tại `local/t4-thu-dz.csv`:
+
+| Lô | Trung vị độ lệch tuyệt đối trước → sau (m) | Box xấu đi | Tổng điểm LiDAR trong box trước → sau |
+| --- | --- | ---: | --- |
+| lo3 | 0,455 → 0,107 | 3/9 | 1.339 → 1.222 |
+| lo6 | 0,267 → 0,410 | 1/5 | 803 → 771 |
+
+Lo6 hoàn tác phép dịch thử vì trung vị độ lệch tuyệt đối tăng và `s02f06/p16` vượt 0,30 m sau dịch. Lo3 giữ phép dịch ở bản thử vì `s05f00/p15` lệch tuyệt đối tăng từ 0,688 m lên 1,042 m. Cả hai task CVAT vẫn dùng pre-label gốc để xác minh từng box.
+
+## Hồ sơ Day 25
+
+Đã đóng gói đủ sáu lô trong `data/` và nhập vào CVAT 2.84.0 bằng SDK. Đã kiểm tra số frame và cuboid tại máy chủ.
+
+| Lô | Task CVAT | Job | Frame | Cuboid |
+| --- | ---: | ---: | ---: | ---: |
+| lo1 | 8 | 8 | 5 | 60 |
+| lo2 | 9 | 9 | 5 | 52 |
+| lo3 | 10 | 10 | 5 | 67 |
+| lo4 | 11 | 11 | 5 | 80 |
+| lo5 | 12 | 12 | 5 | 69 |
+| lo6 | 13 | 13 | 5 | 47 |
+
+Tiếp theo xác minh trong CVAT, lập phiếu lỗi theo frame/box, chấm QC trên tệp cuối, ghi quyết định và chuẩn bị phần phản biện.
+
+## Bàn giao cho nhóm
+
+| Vai | Việc có thể tiếp tục |
+| --- | --- |
+| P1 | T1 trên s02f15. Sau khi các lô chốt tệp cuối, rút lại QC bằng seed BFTS và chia người chấm. |
+| P2 | Đọc báo cáo theo vòng trong TEAM.md, kiểm giả thuyết và ghi số liệu cho từng lô. |
+| P3 | Điều phối task trên máy giữ lô và gom `audit_log.csv` cùng `fix_log.csv`. |
+| P4 | Kiểm lo3/lo6, chỉ đưa phép sửa đã xác minh vào bài nộp, rồi chạy lại báo cáo trên sáu lô. |
+| P5 | Hoàn thiện bảng lỗi model và viết ít nhất ba ticket có bằng chứng sau khi kiểm box. |
+
+Mỗi người làm lô theo lịch trong [TEAM.md](../../TEAM.md), ghi mã vai và số liệu ngay khi kiểm. Các ID task/job ở trên thuộc máy đang giữ bộ sáu lô. Dùng máy giữ task hoặc nhận gói lô qua kênh riêng của nhóm để nhập trên máy được giao. Git chỉ có mã nguồn, nhật ký và số liệu nhãn.
+
+| Lô | Frame Data-VF |
+| --- | --- |
+| lo1 | s01f03, s02f15, s03f38, s04f50, s05f38 |
+| lo2 | s01f29, s02f24, s03f52, s04f59, s05f39 |
+| lo3 | s01f32, s03f05, s04f05, s05f00, s05f43 |
+| lo4 | s01f54, s03f07, s04f16, s05f03, s05f44 |
+| lo5 | s01f55, s03f25, s04f18, s05f07, s05f50 |
+| lo6 | s02f06, s03f34, s04f33, s05f17, s05f54 |
+
+| Kiểm trước | Box theo số đo đáy trừ nền |
+| --- | --- |
+| lo3 | s01f32/p7 (−0,945 m), s05f00/p15 (+0,688 m), s04f05/p14 (−0,455 m) |
+| lo6 | s03f34/p4 (+0,900 m), s05f54/p1 (+0,743 m), s02f06/p11 (+0,267 m) |
