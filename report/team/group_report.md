@@ -52,7 +52,7 @@ T5 đã có ba phiếu chờ xác minh về đáy Cyclist lo3, chiều dài Car 
 
 T6 có [mẫu QC 60 box](../../ket-qua/qc.csv) với seed BFTS và mã băm của pre-label hiện tại. Chỉ điền kết quả sau khi kiểm box. Nếu chốt bất kỳ tệp đã sửa nào, rút lại mẫu từ tệp cuối trước khi chấm.
 
-[Kiểm tự động trên CVAT](qc_cvat_automated.md) đã ghép đủ 60/60 box mẫu với cuboid thật trên máy chủ. Có 18 box cần ưu tiên kiểm, gồm 17 cờ E2 và một cờ E3. Bảng có ID shape CVAT, số điểm LiDAR và độ lệch đáy–nền theo từng box.
+[Kiểm tự động trên CVAT](qc_cvat_automated.md) đã ghép đủ 60/60 box mẫu ban đầu với cuboid thật trên máy chủ. Có 18 box cần ưu tiên kiểm, gồm 17 cờ E2 và một cờ E3. Bảng ghi ID shape của phiên bản gốc; sau khi sửa lo4, mẫu đã được rút lại trên tệp mới.
 
 ### Đối chiếu nhãn Day 24 v1
 
@@ -72,7 +72,7 @@ Hai phép dịch thử giữ nguyên công sửa theo Day 24 v1. Kết hợp v�
 
 Trong 60 box QC, 28 box ghép được và trong dung sai, 19 box ghép được nhưng vượt ít nhất một ngưỡng sửa, 13 box không có cặp đạt ngưỡng IoU. [Đối chiếu theo từng box](qc_day24_reference.md) dùng để ưu tiên kiểm và giữ nguyên phần chấm trong `qc.csv` cho người xem CVAT điền.
 
-Đã chạy lại [báo cáo trên phiên bản đang kiểm](../../ket-qua/batch_report_sau_sua.json). Sáu lô còn dùng pre-label gốc, nên kết quả giống báo cáo ban đầu. Nhật ký ghi 0 lượt mở và còn 40 lượt. [Bảng quyết định nháp](../../ket-qua/decision.md) tổng hợp cờ và số mẫu từng lô, chờ chẩn đoán và kết quả QC thực tế.
+Đã xác nhận và sửa riêng `lo4/s05f44/p3` bằng đối chiếu với nhãn Day 24 v1. Box Car ngắn hơn 0,714 m trước sửa; BEV IoU với box đã kiểm tăng từ 0,7931 lên 1,0000. Các box khác giữ nguyên. [Báo cáo chạy lại](../../ket-qua/batch_report_sau_sua.json) còn 85 cờ box và giữ hai cờ cấp lô ở lo3, lo6. Mẫu mới dùng `lo4_fixed.json`; job 11 vẫn là bản gốc. Nhật ký ghi 0 lượt mở và còn 40 lượt. [Bảng quyết định nháp](../../ket-qua/decision.md) chờ chẩn đoán và kết quả QC thực tế.
 
 ## Bàn giao cho nhóm
 
