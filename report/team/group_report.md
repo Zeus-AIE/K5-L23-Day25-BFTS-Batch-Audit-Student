@@ -2,7 +2,7 @@
 
 ## Trạng thái tích hợp
 
-Lượt xem bổ sung dùng ảnh camera chiếu cuboid từ tệp lô qua calibration, có AI hỗ trợ theo yêu cầu P1. Đã ghi 10 ca E6 có vật tĩnh rõ trong vùng box: 6 ở lo1, 1 ở lo2 và 3 ở lo4. Mẫu hiện có 60/60 lượt chấm. Sáu ca cuối dùng nhận định có ghi giới hạn bằng chứng ngay trong qc.csv. Đây là lượt QC, không cộng vào nhật ký audit. Ảnh đối chiếu lưu cục bộ.
+Lượt xem bổ sung dùng ảnh camera chiếu cuboid từ tệp lô qua calibration, có hỗ trợ tự động. Đã ghi 10 ca E6 có vật tĩnh rõ trong vùng box: 6 ở lo1, 1 ở lo2 và 3 ở lo4. Mẫu hiện có 60/60 lượt chấm. Sáu ca cuối dùng nhận định có ghi giới hạn bằng chứng ngay trong qc.csv. Đây là lượt QC, không cộng vào nhật ký audit. Ảnh đối chiếu lưu cục bộ.
 
 Đã nhập 28 lượt audit từ P3, P4 và P5, 12 lượt chưa được ghi trong mức 40. Số lượt thực tế chưa xác minh vì P2 thiếu nhật ký lo1–lo2. Dùng ba phép sửa P4 đã có lượt kiểm trước–sau và đã tái kiểm thay đổi trên tệp: lo3 xoay 38 Cyclist 180°, lo4 co giãn 135 Car giữ đáy và lo6 hạ 192 box 0,45 m. Báo cáo chạy lại cho 403 cờ box, giảm từ 516.
 
@@ -77,9 +77,9 @@ Kiểm mỗi bản thử trên ít nhất hai box khác trước khi chọn tệ
 
 Điểm phân biệt là các class còn lại. Bản dịch toàn lô hạ Cyclist ở `s03f57` từ +0,952 xuống +0,502 m, nhưng đẩy Pedestrian ở `s04f47/p10` từ −0,032 xuống −0,482 m. P4 xác minh box Pedestrian này là box ma trên trụ lan can, và Cyclist thật ở `s01f43/p5` cũng cần hạ. Bản dịch toàn lô được chọn cho mẫu QC hiện hành.
 
-[Script và cờ](../../ket-qua/script_note.md) · [Báo cáo lỗi và ticket](../../ket-qua/model_defect_report.md) · [Bảng quyết định nháp](../../ket-qua/decision.md)
+[Script và cờ](../../ket-qua/script_note.md) · [Báo cáo lỗi và ticket](../../ket-qua/model_defect_report.md) · [Bảng quyết định](../../ket-qua/decision.md)
 
-## Việc đang chờ
+## Đối chiếu bổ sung
 
 ### P1 tiếp quản phần P3
 
@@ -98,7 +98,8 @@ Kiểm độ nhạy của ước lượng nền trên 6 mẫu lo4 chưa chấm. 
 
 Kết quả các ca sau lượt đối chiếu cuối được ghi trong qc.csv, kèm căn cứ và giới hạn quan sát.
 
-- Ghi kết quả mở audit và lý do giữ hoặc loại phép sửa. Ngân sách hiện hành 40 lượt.
-- Đã chấm 60 box trên phiên bản nhóm chốt với seed BFTS.
-- Các nhánh day25/P2-review đến P5-review được giữ nguyên. P5 đã có phân tích định lượng trên gói chính thức. Khi cập nhật báo cáo cá nhân, thay bằng chứng còn phụ thuộc bộ cũ bằng quan sát trên các job 16–21 hoặc 22–23 theo phạm vi kiểm.
-- Đã ghi diagnosis ban đầu. Cập nhật slide bằng số liệu cuối và bổ sung kết quả phản biện khi có.
+## Kết quả chốt hồ sơ
+
+Nhóm thống nhất giữ các phán quyết tại `lock-d25`. Lo2 Hold. Lo1, lo3, lo4, lo5 và lo6 Rework. Bảng QC đủ 60 mẫu và có ghi giới hạn bằng chứng ở các ca độ tin cậy thấp. Nhật ký ghi 28 lượt mở có chứng từ, còn tổng lượt thực tế chưa xác định do thiếu nhật ký lo1–lo2.
+
+Điểm nhóm từng bỏ sót là Car lo4 cùng nhỏ ở nhiều chiều dù độ lệch từng chiều chưa chạm ngưỡng 15%. Nhóm kiểm lại bằng Bảng 4.3 trên sáu frame và đối chiếu ảnh chiếu trước–sau trên các box khác. Phép co giãn làm tỷ lệ đạt kích thước tăng từ 0% lên 57%, nhưng QC vẫn phát hiện 4/11 box ma. [Slide tổng kết](../../ket-qua/present.pdf)
