@@ -2,7 +2,7 @@
 
 ## Trạng thái tích hợp
 
-Lượt xem bổ sung dùng ảnh camera chiếu cuboid từ tệp lô qua calibration, có AI hỗ trợ theo yêu cầu P1. Đã ghi 10 ca E6 có vật tĩnh rõ trong vùng box: 6 ở lo1, 1 ở lo2 và 3 ở lo4. Mẫu hiện có 46/60 lượt chấm, còn 4 lo1, 7 lo2, 1 lo3 và 2 lo4. Các ca còn lại cần góc rõ hơn để phân biệt vật bị che, sai biên và sai nền. Đây là lượt QC, không cộng vào nhật ký audit. Ảnh đối chiếu lưu cục bộ.
+Lượt xem bổ sung dùng ảnh camera chiếu cuboid từ tệp lô qua calibration, có AI hỗ trợ theo yêu cầu P1. Đã ghi 10 ca E6 có vật tĩnh rõ trong vùng box: 6 ở lo1, 1 ở lo2 và 3 ở lo4. Mẫu hiện có 54/60 lượt chấm, còn 3 lo1, 1 lo2, 1 lo3 và 1 lo4. Các ca còn lại cần góc rõ hơn để phân biệt vật bị che, sai biên và sai nền. Đây là lượt QC, không cộng vào nhật ký audit. Ảnh đối chiếu lưu cục bộ.
 
 Đã nhập 28 lượt audit từ P3, P4 và P5, 12 lượt chưa được ghi trong mức 40. Số lượt thực tế chưa xác minh vì P2 thiếu nhật ký lo1–lo2. Dùng ba phép sửa P4 đã có lượt kiểm trước–sau và đã tái kiểm thay đổi trên tệp: lo3 xoay 38 Cyclist 180°, lo4 co giãn 135 Car giữ đáy và lo6 hạ 192 box 0,45 m. Báo cáo chạy lại cho 403 cờ box, giảm từ 516.
 
