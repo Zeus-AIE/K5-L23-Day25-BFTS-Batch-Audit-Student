@@ -10,8 +10,8 @@ Tôi phụ trách CVAT, nhật ký audit và nhật ký sửa, đồng thời th
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Vòng 1 · lo4     | Đã đọc báo cáo sàng lọc, mở 3 box ưu tiên và cập nhật TK-2.                                                                                  |
 | Vòng 2 · lo3     | Đã mở 2 box trên task P3 cục bộ và đối chiếu số liệu bản sửa P4. Ảnh camera ở task P3 chưa đủ rõ để tự xác nhận hướng; P3 chưa sửa hình học. |
-| Vòng 3 · lo1–lo2 | P1 đã xác nhận dùng bản gốc job 16–17. Chưa mở box vì CVAT dùng chung không kết nối, CVAT cục bộ trả 503 ở trang job. |
-| QC · lo4         | Đã chấm 11/11 box trên bản gốc job 19. Đã nhập bản sửa vào task 62 cục bộ. Mẫu hiện hành còn 0/11 dòng được chấm. |
+| Vòng 3 · lo1–lo2 | Đã nhận bàn giao P2 và đối chiếu định lượng ca Truck ở lo2. Còn chờ bản xuất job 47 và xác nhận ngân sách để kiểm trực tiếp. |
+| QC · lo4         | Đã chấm 11/11 box trên bản gốc job 19. Bản sửa trên task 62/job 65 đã chấm 2/11 box: `s03f52/p33` và `s03f52/p36` (E3, nhẹ). |
 | Nhật ký và sửa   | Đã ghi 5 lượt audit: 3 lo4 và 2 lo3. P3 chưa thay đổi hình học.                                                                              |
 
 ## Audit lo4 và cập nhật TK-2
@@ -28,9 +28,15 @@ Cả ba lượt đều được ghi với `reviewer=P3` và `opened=Y`. Tôi gi�
 
 ## QC lo4 và bàn giao
 
-Tôi chấm đủ 11 dòng có mã băm khớp với bản lo4 gốc của gói chính thức. Kết quả gồm **9 E3** (8 Car và 1 Cyclist), **1 E2** (Pedestrian) và **1 OK** (Cyclist). Với box chỉ có 0–1 điểm LiDAR, tôi giữ ghi chú về mật độ điểm và để ngỏ khả năng E6. [Mẫu QC](../../ket-qua/qc.csv)
+Đã đối chiếu bản xuất CVAT task 62/job 65 với `ket-qua/lo4_fixed.json`. Cả 170 cuboid trên 6 frame khớp theo frame, `pp_id`, class, tâm, kích thước và yaw. Mã băm ở 11 dòng QC khớp với tệp chuẩn dùng để rút mẫu. JSON xuất từ CVAT có cách biểu diễn thuộc tính khác nên có mã băm riêng.
 
-`main` tại `7f78faa` có 31/60 kết quả QC hợp lệ của nhóm và 0/11 ở lo4. Đã kiểm bằng `labkit/qc_contract.py`: 11/11 mẫu khớp frame, thứ tự box, class và mã băm chuẩn hóa của `ket-qua/lo4_fixed.json` (`ccf9e14f6bfa142a7d9995b43ac1dbf5d80381f47ada3ce7ee0cf4b9b34cf732`). Cả 11 nằm trong bán kính 50 m, thuộc quần thể 170 box đủ điều kiện. Job nhóm là 22 (mở từ danh sách Jobs trên máy chung ở cổng 8088). Bản sửa đã được nhập vào task 62 cục bộ theo nhật ký P3. Dùng `pp_id` dưới đây khi ID shape khác trên máy cục bộ. [Bảng định vị mẫu hiện hành](qc_cvat_official.md)
+Đã đối chiếu thêm ZIP Datumaro của job 65. Gói chứa `annotations/default.json` với 170 cuboid trên 6 frame. Tâm và kích thước chênh tối đa 0,005 m, yaw chênh tối đa 0,005 rad do mức làm tròn khi xuất. Định danh và class khớp đủ 170/170 với tệp chuẩn. Gói chứa annotation, còn việc kiểm vật thật và mặt nền cần dùng LiDAR hoặc các góc CVAT.
+
+Ảnh CVAT job 65 xác nhận `s03f52/p33` là cuboid Car có `pp_id=296`. Ghi E3 mức nhẹ vì chiều dài 3,7303 m và chiều rộng 1,6744 m thấp hơn cận Bảng 4.3. Có 6 điểm trong box, chưa đủ bằng chứng để kết luận E6. Ảnh tiếp theo xác nhận `s03f52/p36` là cuboid Cyclist có `pp_id=22`. Ghi E3 mức nhẹ vì chiều rộng 0,4755 m thấp hơn cận 0,500 m. Còn 9 dòng chờ kiểm. Hai ca `s03f52/p18` và `s05f09/p12` có đáy trừ nền ước lượng lần lượt −0,3781 m và +0,3235 m, cần xem mặt nền thực tế trước khi chấm.
+
+Trên bản gốc job 19, tôi đã chấm 11/11 box, gồm 9 E3, 1 E2 và 1 OK. Trên bản sửa job 65, mẫu hiện hành ghi **2/11 box đã chấm, cả hai là E3 nhẹ**. Chín dòng còn lại có ghi chú định vị hoặc số đo, với `reviewer`, `code` và `level` để trống. [Mẫu QC hiện hành](../../ket-qua/qc.csv)
+
+Đã kiểm bằng `labkit/qc_contract.py`: 11/11 mẫu khớp frame, thứ tự box, class và mã băm chuẩn hóa của `ket-qua/lo4_fixed.json` (`ccf9e14f6bfa142a7d9995b43ac1dbf5d80381f47ada3ce7ee0cf4b9b34cf732`). Cả 11 nằm trong bán kính 50 m, thuộc quần thể 170 box đủ điều kiện. Máy nhóm dùng job 22 ở cổng 8088. Máy cục bộ dùng task 62/job 65 và định vị bằng `pp_id`. [Bảng định vị mẫu hiện hành](qc_cvat_official.md)
 
 ### Đối chiếu 11 box trên tệp sửa
 
@@ -48,9 +54,9 @@ Tôi chấm đủ 11 dòng có mã băm khớp với bản lo4 gốc của gói 
 | `s05f09/p12` | Car | 2299 | 39 | 4,2200 × 1,7217 × 1,4481 | — |
 | `s05f09/p13` | Car | 2300 | 674 | 4,6336 × 1,7878 × 1,4301 | — |
 
-Bảy trong tám Car mẫu nằm trong cả ba khoảng của Bảng 4.3 sau co giãn. Xem trước `s03f52/p33` để kiểm biên đồng thời xác nhận có vật thật hay không. Bản gốc ghi 1 điểm trong box này và 0 điểm ở `s05f09/p12`, nên cần xem lại cả hai trên hình học mới. Ở `s03f52/p36`, rộng 0,4755 m vẫn dưới ngưỡng 0,50 m của Cyclist. Ở `s03f52/p18`, bản gốc ghi đáy thấp hơn nền ước lượng 0,379 m. Hai class này nằm ngoài phạm vi co giãn của bản sửa. Cần xem Side/Front ở vị trí đặt chân và xem LiDAR/camera để xác minh biên và vật thật. Theo báo cáo toàn lô, tỷ lệ Car đạt cả ba khoảng tăng từ 0/135 lên 77/135. [Báo cáo sau sửa](../../ket-qua/batch_report_sau_sua.json)
+Bảy trong tám Car của mẫu nằm trong cả ba khoảng Bảng 4.3 sau co giãn. Trên toàn lô, số Car đạt cả ba khoảng tăng từ 0/135 lên 77/135. Với ca `s03f52/p18`, ảnh cam09 xác nhận đúng `pp_id=486` nhưng chiếc xe phía trước che khu vực đáy box. Cần xem mặt nền trong Side/Front để xác minh độ lệch −0,378 m. Ca `s05f09/p12` có 26 điểm trong box và đáy cao hơn nền ước lượng 0,324 m, cũng cần kiểm mặt đường thực tế. [Báo cáo sau sửa](../../ket-qua/batch_report_sau_sua.json)
 
-Đây là phép đo và danh sách định vị trước khi chấm. Sau khi xem trực tiếp, ghi `reviewer=P3`, `code`, `level` và `note` vào 11 dòng hiện hành. Với `OK`, để trống `level`. P1 dùng kết quả vòng này để chốt lo4.
+Ghi chú của các box chưa chấm dùng để định vị và chọn góc xem. Chênh lệch giữa trung vị điểm LiDAR và tâm box cần được đối chiếu với biên vật thật trước khi kết luận E7. Kết quả QC trên bản sửa sẽ được bàn giao P1 để chốt lo4.
 
 ## Đối chiếu vòng 2 và vòng 3
 
@@ -71,9 +77,11 @@ P2 đã bàn giao vòng 2 tại commit `13c1504`. SHA-256 của hai tệp gốc 
 
 **Truck `lo2/s01f05/p8`.** Theo bàn giao, tâm xyz đổi từ −18,0897 / 12,4222 / −0,3010 m sang −17,6031 / 12,5525 / −0,4279 m, chiều dài từ 5,6913 lên 6,0857 m. Cần xem biên xe và đáy trên cùng frame ở hai phiên bản. Kiểm thêm hai Car đối chứng `s01f05/p6` và `s01f44/p29` sau khi P1 xác nhận ngân sách. Chưa ghi kết quả trực quan hoặc đề nghị giữ phép sửa.
 
-Nhật ký `main` ghi 28/40 lượt. P2 đã bỏ 10 dòng audit ghi trùng QC lo3. Báo cáo P2 nói đã kiểm 333 box trong phạm vi ở lo1–lo2 nhưng thiếu nhật ký từng lượt. Chưa xác nhận được số lượt thực tế còn lại. P1/P2/P3 cần đối soát trước khi mở thêm. P2 cũng đã thu hồi các mã QC lo3 cũ trong `13c1504`, còn `main` vẫn có 10 kết quả đã gộp trước đó. P1 cần đối chiếu và chốt cách xử lý các dòng này.
+Đối chiếu định lượng với LiDAR gốc: dựng xấp xỉ hộp đứng từ thông số P2 bàn giao và giữ yaw, bỏ qua roll/pitch nhỏ của bản chỉnh. Tâm dịch 0,519 m, điểm trong hộp tăng từ 648 lên 998. Đáy giảm từ −1,720 xuống −1,847 m. Sai lệch đáy–nền ước lượng giảm từ −0,289 xuống −0,013 m, nhưng vòng lấy mẫu nền thay đổi theo tâm và kích thước hộp. Các số này giúp chọn mặt cần xem. Còn chờ bản xuất 3D job 47 và kiểm trực quan trước khi đề xuất giữ bản sửa.
 
-CVAT dùng chung tại `127.0.0.1:8088/jobs` từ phiên này báo `ERR_CONNECTION_REFUSED`. Trong phiên kiểm trước, CVAT cá nhân `localhost:8080` tải được trang task nhưng job 63 (task 60) chỉ hiện “Connecting...” và trả 503; task cục bộ 58 là bản lo4 gốc, chưa xác minh khớp `ket-qua/lo4_fixed.json`. Vì vậy chưa xem được box nào trên bản lo4 sửa hoặc lo1–lo2, và không ghi thêm lượt audit/QC. Khi CVAT hoạt động, bắt đầu QC job 22 tại `s02f27/p15` (shape 2189), rồi chỉ chấm sau khi xác nhận box trên đúng phiên bản sửa.
+Nhật ký `main` ghi 28/40 lượt. P2 đã bỏ 10 dòng audit ghi trùng QC lo3. Báo cáo P2 nói đã kiểm 333 box trong phạm vi ở lo1–lo2 nhưng thiếu nhật ký từng lượt. P1/P2/P3 cần đối soát trước khi mở thêm. Commit `d76a5c1` trên `main` đã thu hồi 10 mã QC lo3 chưa xác minh và giữ bản 183 box của P4 đang dùng trên job 25. Theo commit này, nhóm có 21/60 lượt QC và hai lượt P3 trên lo4 bản sửa đang được lưu trong workspace P3.
+
+Trong lần thử truy cập vòng 3, CVAT máy chung ở cổng 8088 từ chối kết nối từ máy P3. Job 63 trên task 60 cục bộ từng báo 503 và chứa lo2 gốc. P3 chưa ghi lượt mở nào cho lo1–lo2. Kết quả QC lo4 lấy riêng từ bản sửa job 65 như ghi ở trên.
 
 Bổ sung từ P1 ở commit `adfe905`: độ lệch chiếu theo hướng từ cảm biến đến Car lo2 có trung vị −1,084 m trên 53 box đủ điểm, cùng dấu ở cả sáu frame dù độ lệch theo trục x đổi dấu. Cần kiểm mặt xe hướng về cảm biến trước khi kết luận L-XY. Bản đối chiếu của P1 cũng lệch về cảm biến ở lo1 (−0,706 m) và lo3 (−0,908 m). Ưu tiên hai box P1 nêu cho lượt kiểm L-XY `s01f05/p6` và `s01f44/p29`. Số đo từ tệp gốc trong báo cáo P3 cho thấy hai box có tâm x/y lần lượt là −31,760/33,065 m và 8,479/2,766 m, chứa 21 và 958 điểm. Đây là thông tin để định vị. Khi có bàn giao vòng 2 và đủ hai lượt audit, xem hai ca này trước để phân biệt dịch tâm thật với LiDAR chủ yếu thu mặt gần cảm biến. Nếu ngân sách nhóm chỉ còn hai lượt, dùng cả hai ở lo2 và ghi lo1 chờ thêm bằng chứng.
 
@@ -95,5 +103,5 @@ Theo kết quả nhập do P3 cung cấp, CVAT cục bộ có task 59 (lo1, 220 
 
 - **Lo3:** Giữ hai lượt đã mở trong nhật ký. Chỉ bổ sung mã lỗi khi có góc nhìn đủ rõ để xác định hướng xe. Nếu P1 cần tôi xác minh bản sửa, cần đúng job hoặc tệp cuối nhóm đã chốt.
 - **Lo1–lo2:** Đã nhận bàn giao P2. Cần bản lo2 đã sửa hoặc quyền xem task 48/job 47 trên máy P2, cùng xác nhận ngân sách audit. Kiểm Truck `s01f05/p8` và hai box đối chứng trước khi P1 chốt tệp cuối.
-- **QC lo4:** Chấm 11 dòng hiện hành trên job 22 của máy nhóm hoặc task 62/job 65 cục bộ. P3 đã xác nhận tên task `D25-BFTS-P3-QC-FINAL-lo4` và job 65 qua SDK đã đăng nhập. Bắt đầu ở `s02f27/p15`: dùng `pp_id=143` trên job 65 hoặc shape 2189 trên job 22. Kết quả job 19 thuộc bản gốc.
+- **QC lo4:** Đã chấm 2/11 dòng trên bản sửa. Ưu tiên xem đáy và nền của `s03f52/p18` (`pp_id=486`) và `s05f09/p12` (`pp_id=39`). Bảy box còn lại cần kiểm độ khớp với vật thật: `s02f27/p15` (143), `s03f52/p16` (203), `s03f52/p20` (917), `s03f52/p37` (677), `s04f07/p5` (89), `s04f07/p20` (238) và `s05f09/p13` (674). Các số trong ngoặc là `pp_id` trên task 62/job 65 cục bộ. Trên máy nhóm, dùng job 22 và [bảng định vị mẫu](qc_cvat_official.md).
 - **Slide 4:** Sau hai lượt ở lo3, vẫn để trống kết luận về hướng xe vì ảnh chưa đủ rõ. Chưa có ví dụ cá nhân về một quyết định đã thay đổi sau khi mở box để gửi P5.
