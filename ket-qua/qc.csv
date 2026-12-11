@@ -27,17 +27,17 @@ lo3,s04f59,p5,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a
 lo3,s04f59,p14,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
 lo3,s05f24,p1,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
 lo3,s05f24,p22,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo4,s02f27,p15,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s03f52,p16,Cyclist,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s03f52,p18,Pedestrian,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s03f52,p20,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s03f52,p33,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s03f52,p36,Cyclist,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s03f52,p37,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s04f07,p5,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s04f07,p20,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s05f09,p12,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s05f09,p13,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
+lo4,s02f27,p15,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,E3,chinh,"Kich thuoc 3.358x1.486x1.279 m; ca ba chieu ngoai Bang 4.3 Car; 37 diem LiDAR trong box; ban sao task58/job61, chua xac minh job19."
+lo4,s03f52,p16,Cyclist,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,OK,,"Kich thuoc 1.969x0.721x1.840 m trong Bang 4.3 Cyclist; 93 diem; khong ghi nhan loi khi xem ban sao task58/job61, chua xac minh job19."
+lo4,s03f52,p18,Pedestrian,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,E2,chinh,"Day box lech duoi uoc tinh nen cuc bo 0.379 m (>0.3 m); 20 diem trong box; ban sao task58/job61, chua xac minh job19."
+lo4,s03f52,p20,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,E3,chinh,"Kich thuoc 3.621x1.501x1.265 m; ca ba chieu ngoai Bang 4.3 Car; 24 diem LiDAR trong box; ban sao task58/job61, chua xac minh job19."
+lo4,s03f52,p33,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,E3,chinh,"Kich thuoc 3.244x1.431x1.251 m; ca ba chieu ngoai Bang 4.3 Car; chi 1 diem LiDAR, khong ket luan E6; ban sao task58/job61, chua xac minh job19."
+lo4,s03f52,p36,Cyclist,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,E3,nhe,"Rong 0.476 m, thap hon can duoi Bang 4.3 Cyclist 0.024 m; dai va cao trong khoang; ban sao task58/job61, chua xac minh job19."
+lo4,s03f52,p37,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,E3,chinh,"Kich thuoc 3.591x1.492x1.272 m; ca ba chieu ngoai Bang 4.3 Car; 32 diem LiDAR trong box; ban sao task58/job61, chua xac minh job19."
+lo4,s04f07,p5,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,E3,chinh,"Kich thuoc 3.676x1.487x1.221 m; ca ba chieu ngoai Bang 4.3 Car; 48 diem LiDAR trong box; ban sao task58/job61, chua xac minh job19."
+lo4,s04f07,p20,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,E3,chinh,"Kich thuoc 3.858x1.556x1.372 m; ca ba chieu ngoai Bang 4.3 Car; 323 diem, do lech tam diem la tin hieu can xem them; ban sao task58/job61, chua xac minh job19."
+lo4,s05f09,p12,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,E3,chinh,"Kich thuoc 3.670x1.472x1.238 m; ca ba chieu ngoai Bang 4.3 Car; 0 diem LiDAR, khong ket luan E6; ban sao task58/job61, chua xac minh job19."
+lo4,s05f09,p13,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,E3,chinh,"Kich thuoc 4.029x1.528x1.222 m; rong va cao ngoai Bang 4.3 Car; 398 diem LiDAR trong box; ban sao task58/job61, chua xac minh job19."
 lo5,s01f18,p6,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
 lo5,s01f40,p18,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
 lo5,s01f40,p38,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,

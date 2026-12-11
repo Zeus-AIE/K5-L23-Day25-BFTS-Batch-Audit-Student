@@ -1,1 +1,4 @@
 lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo4,s02f06,p6,Car,pre,P3,Y,E3,chinh,local_task58_job61_replica,N,"L/W/H=3.423/1.547/1.333 m; ca ba chieu ngoai Bang 4.3 Car; khong sua; khong phai job 19."
+lo4,s04f07,p13,Car,pre,P3,Y,E3,chinh,local_task58_job61_replica,N,"L/W/H=3.580/1.478/1.313 m; ca ba chieu ngoai Bang 4.3 Car; khong sua; khong phai job 19."
+lo4,s05f09,p20,Car,pre,P3,Y,E3,chinh,local_task58_job61_replica,N,"L/W/H=3.657/1.459/1.534 m; dai va rong ngoai Bang 4.3 Car; khong sua; khong phai job 19."
