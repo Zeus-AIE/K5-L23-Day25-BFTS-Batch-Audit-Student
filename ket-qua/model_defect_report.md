@@ -1,47 +1,82 @@
-# T5 · Sàng lọc lỗi model BFTS
+# Báo cáo lỗi model · BFTS · Gói chính thức
 
-Bảng ghi cờ tự động theo lô, class và khoảng cách. Các ca ở cuối báo cáo đang chờ xác minh trong CVAT.
+## 1. Tóm tắt
 
-| Lô | Class | Khoảng cách (m) | Box | E2 | E3 | E6 |
+Script đo 1060 box trong 50 m và ghi 516 cờ box. Cờ cấp lô ở lo2, lo4, lo5 và lo6 đang chờ xác minh. Hai phép sửa thử lo4/lo6 nằm cục bộ.
+
+## 2. Cờ theo lô, class và khoảng cách
+
+| Lô | Class | Dải (m) | Box | E2 | E3 | E6 |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| lo1 | Car | 0–15 | 13 | 5 | 0 | 0 |
-| lo1 | Car | 15–30 | 31 | 8 | 0 | 0 |
-| lo1 | Car | 30–50 | 11 | 1 | 0 | 0 |
-| lo1 | Cyclist | 0–15 | 1 | 1 | 0 | 0 |
-| lo1 | Cyclist | 15–30 | 1 | 1 | 0 | 0 |
-| lo1 | Cyclist | 30–50 | 2 | 1 | 0 | 0 |
-| lo1 | Pedestrian | 30–50 | 1 | 0 | 0 | 0 |
-| lo2 | Car | 0–15 | 14 | 2 | 0 | 0 |
-| lo2 | Car | 15–30 | 13 | 5 | 0 | 0 |
-| lo2 | Car | 30–50 | 16 | 4 | 0 | 0 |
-| lo2 | Cyclist | 0–15 | 2 | 1 | 0 | 0 |
-| lo2 | Cyclist | 15–30 | 6 | 1 | 0 | 0 |
-| lo2 | Cyclist | 30–50 | 1 | 0 | 0 | 0 |
-| lo3 | Car | 0–15 | 17 | 3 | 0 | 0 |
-| lo3 | Car | 15–30 | 19 | 7 | 0 | 0 |
-| lo3 | Car | 30–50 | 22 | 3 | 0 | 0 |
-| lo3 | Cyclist | 0–15 | 1 | 1 | 0 | 0 |
-| lo3 | Cyclist | 15–30 | 4 | 3 | 0 | 0 |
-| lo3 | Cyclist | 30–50 | 4 | 3 | 0 | 0 |
-| lo4 | Car | 0–15 | 23 | 1 | 0 | 0 |
-| lo4 | Car | 15–30 | 29 | 3 | 1 | 0 |
-| lo4 | Car | 30–50 | 20 | 3 | 1 | 0 |
-| lo4 | Cyclist | 0–15 | 2 | 0 | 0 | 0 |
-| lo4 | Cyclist | 15–30 | 2 | 0 | 0 | 0 |
-| lo4 | Cyclist | 30–50 | 4 | 2 | 0 | 0 |
-| lo5 | Car | 0–15 | 19 | 3 | 0 | 0 |
-| lo5 | Car | 15–30 | 26 | 3 | 0 | 0 |
-| lo5 | Car | 30–50 | 17 | 5 | 0 | 0 |
-| lo5 | Cyclist | 0–15 | 1 | 0 | 0 | 0 |
-| lo5 | Cyclist | 15–30 | 3 | 1 | 0 | 0 |
-| lo5 | Cyclist | 30–50 | 3 | 1 | 0 | 0 |
-| lo6 | Car | 0–15 | 7 | 1 | 0 | 0 |
-| lo6 | Car | 15–30 | 19 | 7 | 0 | 1 |
-| lo6 | Car | 30–50 | 16 | 1 | 0 | 0 |
-| lo6 | Cyclist | 0–15 | 2 | 1 | 0 | 0 |
-| lo6 | Cyclist | 15–30 | 1 | 1 | 0 | 0 |
-| lo6 | Cyclist | 30–50 | 2 | 0 | 0 | 0 |
+| lo1 | Car | 0–15 | 29 | 9 | 0 | 2 |
+| lo1 | Car | 15–30 | 55 | 18 | 1 | 6 |
+| lo1 | Car | 30–50 | 57 | 23 | 0 | 4 |
+| lo1 | Cyclist | 0–15 | 9 | 7 | 0 | 0 |
+| lo1 | Cyclist | 15–30 | 35 | 21 | 0 | 2 |
+| lo1 | Cyclist | 30–50 | 25 | 7 | 0 | 2 |
+| lo1 | Pedestrian | 0–15 | 1 | 0 | 0 | 0 |
+| lo1 | Pedestrian | 15–30 | 3 | 2 | 1 | 1 |
+| lo1 | Pedestrian | 30–50 | 5 | 3 | 0 | 1 |
+| lo2 | Bus | 30–50 | 2 | 0 | 1 | 0 |
+| lo2 | Car | 0–15 | 17 | 1 | 0 | 0 |
+| lo2 | Car | 15–30 | 17 | 3 | 0 | 0 |
+| lo2 | Car | 30–50 | 27 | 3 | 1 | 0 |
+| lo2 | Cyclist | 0–15 | 3 | 0 | 0 | 0 |
+| lo2 | Cyclist | 15–30 | 16 | 4 | 4 | 0 |
+| lo2 | Cyclist | 30–50 | 11 | 1 | 4 | 0 |
+| lo2 | Pedestrian | 0–15 | 3 | 1 | 0 | 0 |
+| lo2 | Pedestrian | 15–30 | 5 | 0 | 0 | 0 |
+| lo2 | Pedestrian | 30–50 | 5 | 1 | 0 | 1 |
+| lo2 | Truck | 0–15 | 3 | 0 | 0 | 0 |
+| lo2 | Truck | 15–30 | 3 | 1 | 0 | 0 |
+| lo2 | Truck | 30–50 | 2 | 0 | 0 | 0 |
+| lo3 | Car | 0–15 | 31 | 3 | 1 | 0 |
+| lo3 | Car | 15–30 | 43 | 5 | 0 | 2 |
+| lo3 | Car | 30–50 | 64 | 22 | 0 | 2 |
+| lo3 | Cyclist | 0–15 | 9 | 4 | 0 | 0 |
+| lo3 | Cyclist | 15–30 | 15 | 5 | 0 | 0 |
+| lo3 | Cyclist | 30–50 | 14 | 6 | 0 | 0 |
+| lo3 | Pedestrian | 15–30 | 3 | 1 | 0 | 0 |
+| lo3 | Pedestrian | 30–50 | 4 | 1 | 1 | 0 |
+| lo4 | Car | 0–15 | 28 | 10 | 15 | 0 |
+| lo4 | Car | 15–30 | 51 | 14 | 18 | 4 |
+| lo4 | Car | 30–50 | 56 | 12 | 15 | 5 |
+| lo4 | Cyclist | 0–15 | 4 | 3 | 0 | 0 |
+| lo4 | Cyclist | 15–30 | 16 | 10 | 0 | 0 |
+| lo4 | Cyclist | 30–50 | 10 | 1 | 0 | 0 |
+| lo4 | Pedestrian | 15–30 | 2 | 0 | 0 | 0 |
+| lo4 | Pedestrian | 30–50 | 3 | 2 | 1 | 0 |
+| lo5 | Car | 0–15 | 29 | 8 | 0 | 0 |
+| lo5 | Car | 15–30 | 36 | 13 | 0 | 8 |
+| lo5 | Car | 30–50 | 58 | 15 | 0 | 2 |
+| lo5 | Cyclist | 0–15 | 4 | 3 | 0 | 0 |
+| lo5 | Cyclist | 15–30 | 24 | 9 | 0 | 0 |
+| lo5 | Cyclist | 30–50 | 21 | 6 | 0 | 0 |
+| lo5 | Pedestrian | 0–15 | 2 | 2 | 1 | 0 |
+| lo5 | Pedestrian | 15–30 | 6 | 3 | 1 | 0 |
+| lo5 | Pedestrian | 30–50 | 2 | 2 | 1 | 0 |
+| lo6 | Car | 0–15 | 32 | 29 | 0 | 1 |
+| lo6 | Car | 15–30 | 51 | 32 | 0 | 3 |
+| lo6 | Car | 30–50 | 45 | 30 | 0 | 4 |
+| lo6 | Cyclist | 0–15 | 9 | 9 | 0 | 0 |
+| lo6 | Cyclist | 15–30 | 31 | 25 | 0 | 0 |
+| lo6 | Cyclist | 30–50 | 19 | 6 | 0 | 0 |
+| lo6 | Pedestrian | 15–30 | 3 | 2 | 0 | 0 |
+| lo6 | Pedestrian | 30–50 | 2 | 2 | 0 | 0 |
 
-Day 24 ghi nhận nền LiDAR có thể dính bó vỉa hoặc cây. Bảng 4.3 cũng có thể bỏ sót sai kích thước của từng vật. Khi kiểm E2, so đáy với nền thật bằng Side/Front. Khi kiểm E3, đo biên vật bằng LiDAR và camera. Với E6, kiểm vật ở xa, vật bị che và box ma trước khi ghi nguyên nhân.
+## 3. Nguyên nhân gốc đang kiểm
 
-Phiếu chờ kiểm trong CVAT: [TK-1 · đáy Cyclist](tickets/TK-1.md), [TK-2 · chiều dài Car](tickets/TK-2.md), [TK-3 · Car ít điểm](tickets/TK-3.md).
+| Lô | Dấu hiệu | Việc xác minh |
+| --- | --- | --- |
+| lo2 | Cờ cỡ Cyclist/Pedestrian và lệch tâm Car | Kiểm loại vật, độ phủ LiDAR và biên box trong camera ở các frame khác nhau |
+| lo4 | Car cùng nhỏ ở nhiều chiều | Kiểm biên thật và nền trước khi chấp nhận co giãn |
+| lo5 | Cờ đáy Pedestrian nhưng các frame lệch hai dấu | Xem nền và vật bị che ở từng frame |
+| lo6 | Đáy cao ở nhiều class | Xác minh Side/Front và độ ổn định theo frame |
+
+## 4. So với Day 24
+
+Day 24 cho thấy ước lượng nền có thể dính bó vỉa hoặc tán cây. Luật E3 chỉ khớp 1/20 lỗi kích thước đã ghi nhận vì sai biên từng vật có thể vẫn nằm trong dải của Bảng 4.3. Ở Day 25, dùng cờ để chọn ca xem và số liệu theo frame để kiểm dấu hiệu lặp.
+
+## 5. Chưa xem
+
+Chờ kiểm trực quan để phân biệt lỗi model, lỗi lặp cả lô và cảnh báo nhầm. Xem [TK-1](tickets/TK-1.md), [TK-2](tickets/TK-2.md) và [TK-3](tickets/TK-3.md).

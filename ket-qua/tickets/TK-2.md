@@ -1,13 +1,13 @@
-# TK-2 · Hai box Car ngắn ở lo4
+﻿# TK-2 · Kích thước Car đồng loạt nhỏ ở lo4
 
 - **Mã:** TK-2
-- **Lô:** lo4
+- **Lô:** lo4 chính thức, job 19
 - **Mức đề xuất:** chinh
-- **Trạng thái:** xác nhận một box bằng đối chiếu Day 24 v1; một box chờ xác minh
-- **Kiểu:** E3
-- **Hiện tượng:** 2/72 box Car có chiều dài dưới cận dưới 3,23 m sau dung sai của luật sàng lọc.
-- **Ví dụ:** `s04f16/p16` dài 3,224 m, ở 18,35 m và có 160 điểm trong box. `s05f44/p3` dài 3,053 m, ở 44,64 m và có 57 điểm trong box.
-- **Bằng chứng:** `flags.csv` và hai frame trên trong job 11. Với Day 24 v1, `s05f44/p3` khớp Car 4147 với IoU 0,793 và vẫn vượt dung sai chỉnh box. `s04f16/p16` không có cặp đạt IoU 0,50. Kiểm lại biên xe và tình trạng bị che bằng LiDAR và camera.
-- **Tác động:** Nếu biên thực vượt box, hai nhãn Car có thể cắt mất đầu hoặc đuôi xe.
-- **Đề nghị:** Ưu tiên xem ca 44,64 m và đối chiếu ca 18,35 m để phân biệt vật bị che với xe thực sự ngắn.
-- **Đã làm:** Sửa riêng `s05f44/p3` trong `lo4_fixed.json`. Chiều dài tăng từ 3,0525 lên 3,7666 m, IoU với box đã kiểm tăng từ 0,7931 lên 1,0000. Kiểm bằng số xác nhận các box khác giữ nguyên. `s04f16/p16` vẫn chờ xác minh.
+- **Trạng thái:** chờ xác minh
+- **Kiểu:** E3, dấu hiệu L-SIZE
+- **Hiện tượng:** 0/135 box Car phù hợp cả ba chiều theo Bảng 4.3. Trung vị dài × rộng × cao là 3,540 × 1,486 × 1,274 m.
+- **Bằng chứng:** Cỡ nhỏ lặp trên 6 frame. Kiểm biên xe và tình trạng bị che trong CVAT.
+- **Ví dụ:** s02f06/p6 dài 3,423 m; s04f07/p13 dài 3,580 m; s05f09/p20 dài 3,657 m.
+- **Tác động:** Kích thước nhỏ có thể bỏ phần đầu, đuôi và chiều cao của xe.
+- **Đề nghị:** Đối chiếu kích thước thật và kiểm đáy trước khi áp dụng cùng hệ số cho cả class.
+- **Đã làm:** Thử nhân 1,16 cho ba chiều Car và giữ đáy. Cờ E3 lô giảm 49 → 2, tỷ lệ Car trong Bảng 4.3 tăng từ 0% lên khoảng 53%.

@@ -1,6 +1,7 @@
-# Ghi chú script · BFTS
+﻿# Ghi chú script · BFTS · Gói d25-lots-v1
 
-- Cờ L-Z dùng trung vị đáy trừ nền, L-SIZE dùng tỷ số trung vị từng chiều, L-XY dùng vectơ lệch tâm cụm điểm, L-YAW dùng Cyclist đối chiếu Car. Ngưỡng và cỡ mẫu ghi trong kế hoạch. JSON giữ thống kê cả lô có và chưa có cờ.
-- Chạy trên sáu lô Data-VF được 86 cờ box. Hai cờ L-Z cấp lô ở Cyclist của lo3 và lo6 đang chờ xác minh trong CVAT. Ở Day 24 vòng 1, E7 khớp 0/207 cờ vì LiDAR có thể quét dày một mặt xe. Nền E2 có thể rơi trên bó vỉa hoặc tán cây. Xác minh bằng BEV, Side/Front và nhiều frame.
-- Day 24 vòng 1, E3 khớp 1/20 lỗi có thể đối chiếu. Bảng 4.3 có thể bỏ sót sai kích thước của từng vật. Camera cần để kiểm đầu–đuôi, vật bị che, class và vật chưa có box.
-- Trung vị lô đối chiếu có thể bỏ sót vấn đề chung của model. Dùng chỉ số tuyệt đối và bằng chứng CVAT để đối chiếu trước khi kết luận.
+- Báo cáo chính thức đo 1.060 box trong 50 m. Có 516 cờ box gồm 400 E2, 66 E3 và 50 E6. Cờ cấp lô gồm L-SIZE/L-XY ở lo2, L-SIZE ở lo4 và L-Z ở lo5/lo6.
+- Ngưỡng kích thước từng chiều ban đầu bỏ sót Car lo4. Cả ba trung vị đều nhỏ, và 0/135 box đạt đồng thời các khoảng dài, rộng, cao của Bảng 4.3. Thêm tiêu chí tỷ lệ đạt bảng và hai chiều lệch cùng dấu, ghi trong kế hoạch.
+- Cảnh báo L-XY ở lo2 có độ lệch trục x đổi dấu theo frame. Cờ L-Z Pedestrian ở lo5 cũng có độ lệch trái dấu. Cả hai có thể do độ phủ điểm, nền hoặc khác biệt cảnh, cần kiểm trực quan trước khi áp dụng phép dịch.
+- L-YAW cần đủ cặp Cyclist–Car trong 8 m. Lo2 chỉ có ba cặp, dưới ngưỡng. Cần camera để phân biệt quay đầu, đi ngược chiều hợp lệ và lỗi yaw.
+- E6 sàng lọc theo mật độ điểm. E5, chi tiết che khuất và vật thật ở vùng LiDAR thưa cần xác minh qua ảnh. Day 24 từng cho thấy nền có thể dính tán cây và tâm điểm có thể lệch về phía cảm biến.
