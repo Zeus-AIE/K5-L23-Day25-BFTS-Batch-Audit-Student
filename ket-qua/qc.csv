@@ -1,22 +1,22 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
-lo1,s01f29,p28,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s03f21,p26,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s03f49,p8,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s03f49,p17,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s03f49,p27,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s03f49,p44,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s04f15,p19,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s05f39,p8,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s05f39,p13,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo1,s05f39,p42,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,
-lo2,s01f05,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f05,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p7,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p27,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p30,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s02f22,p8,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p15,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p21,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
+lo1,s01f29,p28,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,"Đối chiếu tự động: job 16, shape 1077, 34 điểm, đáy–nền +0,007 m, cờ —. Chờ kiểm trực quan."
+lo1,s03f21,p26,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,"Đối chiếu tự động: job 16, shape 1153, 64 điểm, đáy–nền +0,197 m, cờ —. Chờ kiểm trực quan."
+lo1,s03f49,p8,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,"Đối chiếu tự động: job 16, shape 1165, 10 điểm, đáy–nền +0,030 m, cờ —. Chờ kiểm trực quan."
+lo1,s03f49,p17,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,"Đối chiếu tự động: job 16, shape 1174, 13 điểm, đáy–nền — m, cờ —. Chờ kiểm trực quan."
+lo1,s03f49,p27,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,"Đối chiếu tự động: job 16, shape 1184, 187 điểm, đáy–nền +0,744 m, cờ E2. Chờ kiểm trực quan."
+lo1,s03f49,p44,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,"Đối chiếu tự động: job 16, shape 1201, 31 điểm, đáy–nền +0,162 m, cờ —. Chờ kiểm trực quan."
+lo1,s04f15,p19,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,"Đối chiếu tự động: job 16, shape 1220, 11 điểm, đáy–nền -0,667 m, cờ E2. Chờ kiểm trực quan."
+lo1,s05f39,p8,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,"Đối chiếu tự động: job 16, shape 1234, 41 điểm, đáy–nền -0,186 m, cờ —. Chờ kiểm trực quan."
+lo1,s05f39,p13,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,"Đối chiếu tự động: job 16, shape 1239, 39 điểm, đáy–nền +0,741 m, cờ E2. Chờ kiểm trực quan."
+lo1,s05f39,p42,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,,,,"Đối chiếu tự động: job 16, shape 1268, 82 điểm, đáy–nền -0,630 m, cờ E2. Chờ kiểm trực quan."
+lo2,s01f05,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,"Đối chiếu tự động: job 17, shape 1271, 162 điểm, đáy–nền +0,016 m, cờ —. Chờ kiểm trực quan."
+lo2,s01f05,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,"Đối chiếu tự động: job 17, shape 1272, 23 điểm, đáy–nền +0,759 m, cờ E2, E3. Chờ kiểm trực quan."
+lo2,s01f44,p7,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,"Đối chiếu tự động: job 17, shape 1300, 94 điểm, đáy–nền -0,060 m, cờ —. Chờ kiểm trực quan."
+lo2,s01f44,p27,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,"Đối chiếu tự động: job 17, shape 1320, 5 điểm, đáy–nền — m, cờ —. Chờ kiểm trực quan."
+lo2,s01f44,p30,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,"Đối chiếu tự động: job 17, shape 1323, 782 điểm, đáy–nền +0,079 m, cờ —. Chờ kiểm trực quan."
+lo2,s02f22,p8,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,"Đối chiếu tự động: job 17, shape 1335, 255 điểm, đáy–nền +0,180 m, cờ —. Chờ kiểm trực quan."
+lo2,s05f28,p15,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,"Đối chiếu tự động: job 17, shape 1395, 1301 điểm, đáy–nền -0,278 m, cờ —. Chờ kiểm trực quan."
+lo2,s05f28,p21,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,"Đối chiếu tự động: job 17, shape 1401, 17 điểm, đáy–nền -0,802 m, cờ E2. Chờ kiểm trực quan."
 lo3,s01f33,p23,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E6,nang,"Box ảo, đã xoá sau khi đối chiếu LiDAR/camera"
 lo3,s03f14,p11,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E6,nang,"Box ảo, đã xoá sau khi đối chiếu LiDAR/camera"
 lo3,s03f45,p19,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E6,nang,"Box ảo, đã xoá sau khi đối chiếu LiDAR/camera"
