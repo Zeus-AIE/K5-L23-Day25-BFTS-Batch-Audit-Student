@@ -64,6 +64,8 @@ Kiểm mỗi bản thử trên ít nhất hai box khác trước khi chọn tệ
 
 - P3 đã mở ba box ưu tiên trên job lo4 số 19 của nhóm (CVAT nội bộ hiển thị task 58/job 61): s02f06/p6 = 3,423 × 1,547 × 1,333 m; s04f07/p13 = 3,580 × 1,478 × 1,313 m; s05f09/p20 = 3,657 × 1,459 × 1,534 m. Cả ba ngoài Bảng 4.3 Car; đã ghi 3 lượt vào `audit_log.csv`, không sửa hình học.
 - P3 đã điền 11 dòng QC lo4 trên job nhóm 19 (CVAT task 58/job 61), fingerprint `6b63f749…e58f0e1`: 9 E3, 1 E2, 1 OK. Nếu nhóm chốt thay đổi hình học, P1 cần thống nhất tệp cuối và rút lại mẫu trước khi dùng kết quả QC.
+- P3 mở thêm `s03f45/p2` (`pp_id=277`) và `s05f12/p4` (`pp_id=739`) trên task cục bộ P3 lo3 61/job 64, không phải job chính thức 18. Ảnh cam01/cam03/cam05 chưa đủ rõ để kết luận hướng, nên không gán E1/OK và không sửa; hai lượt ghi rõ phạm vi cục bộ trong audit log. Đối chiếu số liệu `lo3_fixed.json` của P4: cùng 183 box, 38 Cyclist đổi yaw +π, các trường tâm/kích thước/class giữ nguyên; P3 chưa xác minh trực quan sau sửa.
+- P3 chưa thể làm vòng 3 lo1–lo2: task 59/60 trên máy P3 là bản gốc, chưa thấy `lo1_fixed.json`/`lo2_fixed.json` trên nhánh P2 để mở kiểm sau sửa. Nhật ký audit hiện thấy trên các nhánh P3/P4/P5/P2/main lần lượt là 5/15/8/0/0 (28 lượt tổng, 12 còn lại theo dữ liệu đang thấy); P1 cần hợp nhất nhật ký để xác nhận ngân sách chung trước khi mở thêm.
 - Chấm các lô còn lại trên phiên bản nhóm chốt. Nếu chọn bản đã sửa, rút mẫu lại từ tệp cuối với seed BFTS.
 - Các nhánh day25/P2-review đến P5-review được giữ nguyên. P5 đã có phân tích định lượng trên gói chính thức. Khi cập nhật báo cáo cá nhân, thay bằng chứng còn phụ thuộc bộ cũ bằng quan sát trên các job 16–21 hoặc 22–23 theo phạm vi kiểm.
 - Chốt diagnosis, báo cáo cá nhân và slide sau khi có kết quả kiểm và phản biện.

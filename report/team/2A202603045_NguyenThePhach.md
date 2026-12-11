@@ -9,10 +9,10 @@ Tôi phụ trách CVAT, nhật ký audit và nhật ký sửa, đồng thời th
 | Phần việc | Trạng thái |
 | --- | --- |
 | Vòng 1 · lo4 | Đã đọc báo cáo sàng lọc, mở 3 box ưu tiên và cập nhật TK-2. |
-| Vòng 2 · lo3 | Đã đối chiếu bản sửa của P4 với 183 box gốc. Còn chờ P3 mở box trực tiếp. |
-| Vòng 3 · lo1–lo2 | Đã sàng lọc từ LiDAR cục bộ để chọn ca. Chưa có bản sửa lo1–lo2 trong các nhánh đã kiểm, và P3 chưa xác minh trực tiếp. |
+| Vòng 2 · lo3 | Đã mở 2 box trên task P3 cục bộ và đối chiếu số liệu bản sửa P4. Ảnh camera ở task P3 chưa đủ rõ để tự xác nhận hướng; P3 chưa sửa hình học. |
+| Vòng 3 · lo1–lo2 | Đã sàng lọc LiDAR để chọn ca. Chưa thấy bản sửa lo1–lo2 từ P2; task P3 hiện chỉ chứa bản gốc nên chưa thể xác minh sau sửa. |
 | QC · lo4 | Đã chấm 11/11 box trên bản pre-label chính thức ở job 19. Kết quả có trên nhánh P3 và đang chờ P1 tổng hợp vào `main`. |
-| Nhật ký và sửa | Đã ghi 3 lượt audit. P3 chưa thay đổi hình học. |
+| Nhật ký và sửa | Đã ghi 5 lượt audit: 3 lo4 và 2 lo3. P3 chưa thay đổi hình học. |
 
 ## Audit lo4 và cập nhật TK-2
 
@@ -35,10 +35,12 @@ Nhánh P3 đã ghi kết quả audit và QC tại commit `1598fe7`. Tại thời
 ## Đối chiếu vòng 2 và vòng 3
 
 - **Lo3, job gốc 18.** Bản sàng lọc trên `main` không có cờ cấp lô. Nhật ký P4 ở commit `63952ce` ghi nhận hai ca Cyclist ngược hướng ở `s03f45/p2` và `s05f12/p4`, cùng hai ca kiểm sau sửa `s05f24/p9` và `s05f24/p30`. Tôi đối chiếu bản xuất của P4 với pre-label gốc theo frame và vị trí box. Cả hai bản có 183 box. Đúng 38 Cyclist trên 6 frame đổi yaw 180°, tâm và kích thước giữ nguyên, 145 box còn lại giữ nguyên. Đây là căn cứ để ưu tiên kiểm L-YAW dù script ban đầu không gắn cờ. Các quan sát camera trong nhật ký thuộc P4.
+- Trên task P3 cục bộ lo3 (task 61/job 64), tôi mở `s03f45/p2` (`pp_id=277`) và `s05f12/p4` (`pp_id=739`), ghi 2 lượt ở `audit_log.csv` với `pass=2`. Kích thước lần lượt là 2.003×0.843×1.765 m và 1.947×0.582×1.698 m. Ảnh cam01/cam03/cam05 trong task này không đủ rõ để tự nhận diện hướng đầu–đuôi; tôi không gán E1/OK, không chỉnh hình học và ghi rõ đây là task cục bộ, không phải job chính thức 18.
+- Đối chiếu `lo3_fixed.json` trên nhánh P4 cho đúng hai `pp_id`: yaw 3.0297→6.1713 và 0.1367→3.2783 rad (mỗi box +π). So sánh toàn tệp cho thấy 183 box trước/sau, đúng 38 thay đổi yaw đều là Cyclist, không có thay đổi class/tâm/kích thước. Đây là đối chiếu số liệu tệp, không thay cho xác minh trực quan sau sửa; các lượt kiểm camera sau sửa do P4 ghi.
 - **Lo1, job 16.** Chọn `s03f21/p9` và `s05f39/p21` để kiểm riêng từng box Car. Đáy cao hơn nền ước lượng lần lượt 2,044 m và 1,719 m, với 0 và 55 điểm trong box. Cần xem Side/Front và bối cảnh trước khi chốt mã lỗi.
 - **Lo2, job 17.** Trung vị độ lệch theo trục x giữa điểm LiDAR trong box và tâm box Car là +0,658 m ở `s01f05` và −0,941 m ở `s01f44`. Chọn hai frame trái dấu để kiểm cờ L-XY trước khi cân nhắc dịch đồng loạt. Ca `s01f05/p5` là Cyclist có đáy cao hơn nền ước lượng 1,144 m và 12 điểm trong box, cần kiểm riêng.
 
-Kiểm tra lại kết nối ngày 11/12/2026: CVAT tại `http://localhost:8080` đã phản hồi, nhưng API các job 15–19, 22, 37 và 61 trả HTTP 401 khi chưa đăng nhập. Cổng 8088 vẫn từ chối kết nối. Cần phiên có quyền xem job 18 để kiểm lo3 và job 16–17 để xác minh lo1–lo2. Tôi chưa thêm lượt mở audit cho ba lô trên. Sau khi fetch, các nhật ký trên nhánh P3, P4 và P5 lần lượt ghi 3, 15 và 8 lượt. Tổng 26 lượt đã thấy trên ba nhánh là số đối chiếu tạm thời trước khi P1 gom toàn bộ nhật ký.
+Ngày 11/12/2026 tôi đăng nhập CVAT tại `http://localhost:8080` và truy cập task cục bộ P3: task 59 (lo1), 60 (lo2), 61 (lo3) và 58 (lo4). Task 61/job 64 chứa bản gốc lo3, không phải job chính thức 18; cổng nhóm 8088 hiện không kết nối được. Vì vậy, 2 lượt mới chỉ ghi là kiểm trên task cục bộ, không nhận là xác minh job 18. Các nhánh hiện thấy có P3 5 lượt, P4 15 lượt, P5 8 lượt, P2 0 và main 0: tổng 28/40, còn 12 lượt theo dữ liệu nhánh hiện thấy; P1 cần hợp nhất nhật ký để xác nhận ngân sách chung trước khi mở thêm.
 
 Nhánh P5 ở commit `3aca39c` còn có một bản lo4 khác từ job 37. Nhật ký P5 ghi đã chỉnh 3 box và xóa 16 box ở `s02f06` sau bước co giãn. Kết quả QC 11 box của tôi gắn với bản gốc job 19. Nếu nhóm chọn bản job 22 hoặc job 37, cần lấy lại mẫu trên đúng tệp được chốt.
 
@@ -46,13 +48,13 @@ Job 15 được ghi trong hồ sơ của bộ Data-VF tự chia trước khi nh�
 
 ## Task kiểm cục bộ
 
-Theo kết quả nhập do P3 cung cấp, CVAT cục bộ đã tạo task 59 (lo1, 220 cuboid), task 60 (lo2, 145 cuboid) và task 61 (lo3, 183 cuboid). Số lượng khớp với tệp gốc, mỗi lô có sáu frame. Đây là ID task của bản gốc trên máy P3. Phiên kiểm API vẫn trả HTTP 401, nên chưa có lượt audit mới từ các task này.
+Theo kết quả nhập do P3 cung cấp, CVAT cục bộ có task 59 (lo1, 220 cuboid), task 60 (lo2, 145 cuboid) và task 61/job 64 (lo3, 183 cuboid). Mỗi lô có sáu frame; task 59–61 là bản gốc P3 cục bộ, không thay thế job nhóm chính thức.
 
-Trên task 61, ưu tiên `s03f45/p2` (`pp_id=277`) và `s05f12/p4` (`pp_id=739`). Trên task 59, ưu tiên `s03f21/p9` (`pp_id=766`) và `s05f39/p21` (`pp_id=901`). Các box lo2 không có `pp_id`; tìm `s01f05/p2` theo tâm x/y ≈ −28,444/12,576 m và `s01f44/p7` theo tâm x/y ≈ 22,587/3,089 m.
+Trên task 61, đã mở `s03f45/p2` (`pp_id=277`) và `s05f12/p4` (`pp_id=739`); quan sát ảnh chưa đủ xác nhận hướng nên không gán mã lỗi. Trên task 59, các ứng viên sàng lọc là `s03f21/p9` (`pp_id=766`) và `s05f39/p21` (`pp_id=901`). Các box lo2 không có `pp_id`; tìm `s01f05/p2` theo tâm x/y ≈ −28,444/12,576 m và `s01f44/p7` theo tâm x/y ≈ 22,587/3,089 m. Tuy nhiên task 59/60 hiện chỉ là bản gốc; P2 chưa đưa bản sửa lo1/lo2 lên nhánh nên P3 chưa có phiên bản sau sửa để xác minh vòng 3.
 
 ## Exit ticket
 
 
 1. **Lỗi cả lô và lỗi từng box.** Lỗi từng box có bằng chứng ở một đối tượng. Dấu hiệu L-SIZE ở lo4 lặp trên sáu frame, với 0/135 box Car đạt cả ba khoảng kích thước trong Bảng 4.3. Một ca tôi đã mở là `s02f06/p6`, có kích thước 3,423 × 1,547 × 1,333 m.
-2. **Giữ hay hoàn tác phép sửa.** Phép thử của P5 ở job 22 giảm số cờ E3 từ 49 xuống 2 và tăng tỷ lệ Car đạt Bảng 4.3 từ 0% lên 57%. Tôi chưa xác minh bản thử. Trước khi giữ phép sửa, cần so job 19 với job 22, kiểm biên và đáy trên LiDAR/Side/Front của ít nhất hai box khác ở hai frame. Nếu box ôm vật kém hơn sau sửa, cần hoàn tác và ghi lý do. [Báo cáo nhóm](group_report.md)
+2. **Giữ hay hoàn tác phép sửa.** Tệp P4 lo3 giữ 183 box, đổi yaw +π cho 38 Cyclist và không đổi tâm/kích thước; hai box P3 mở có yaw 3.0297→6.1713 và 0.1367→3.2783 rad. Tuy vậy ảnh trên task P3 không đủ rõ để tôi xác nhận hướng và tôi chưa kiểm trực quan tệp sau sửa. Trước khi chốt cần dựa vào các lượt camera sau sửa do P4 ghi và mở lại ít nhất hai box khác trên phiên bản cuối.
 3. **Khi chỉ còn 7 box đủ điều kiện QC.** Kiểm đủ 7 box, chọn Hold và ghi lý do thiếu mẫu vào `qc_shortfall` trong `diagnosis.json`. Giữ Hold đến khi nộp.
