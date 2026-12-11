@@ -2,32 +2,27 @@
 
 MSSV `2A202603180` · Vai `P2` · Nhóm BFTS
 
-Phần này ghi các việc đã đối chiếu được từ hồ sơ nhóm và tách rõ những việc chưa thể xác nhận trên CVAT.
-
 ## Phần việc
 
-Kế hoạch, mã lỗi và nguyên nhân gốc. Vòng 1 phụ trách lo3, vòng 2 phụ trách lo1–lo2, vòng 3 phụ trách lo6.
+P2 phụ trách kiểm lo3 và các vòng đổi lô theo `TEAM.md`. Trong lượt QC này, tôi kiểm 10 mẫu lo3 trên CVAT job 45 của task 46, đối chiếu LiDAR cùng các góc Side/Front và camera.
 
-Đọc ngưỡng trong `audit_plan.md`, đối chiếu các số đo của lo3 với các lô khác và rà hai trường hợp độ lệch đáy–nền trái dấu. Theo lịch trong `TEAM.md`, P2 phụ trách lo3 ở vòng 1, lo1–lo2 ở vòng 2 và lo6 ở vòng 3.
+## Kết quả QC lo3
 
-## Bằng chứng đã có và trạng thái kiểm
+Đã kiểm đủ 10/10 mẫu: `s01f33/p23`, `s03f14/p11`, `s03f45/p19`, `s03f45/p31`, `s03f45/p33`, `s03f45/p41`, `s04f59/p5`, `s04f59/p14`, `s05f24/p1`, `s05f24/p22`.
 
-Hồ sơ nhóm ghi lo3 có 9 Cyclist đo được nền, trung vị đáy trừ nền −0,317 m; hai ví dụ trái dấu là `s01f32/p7` (−0,945 m) và `s05f00/p15` (+0,688 m). Lo6 có các ví dụ `s05f54/p1` (+0,743 m) và `s02f06/p11` (+0,267 m). Đây là số liệu sàng lọc và chưa phải kết quả mở box của P2.
-
-Trong phiên làm việc này, CVAT local truy cập được tại `http://localhost:8080`, nhưng danh sách task không có tên `D25` hoặc `lo3`; task #10 đang là `cp2_slice`, chỉ có 1 frame và 15 object, không khớp lo3 của nhóm (job 10, 5 frame, 67 box). Repo cũng không có thư mục `data/`. Vì vậy P2 đã kiểm thực tế **0 lượt audit và 0 box**, không thêm dòng `opened=Y` vào `ket-qua/audit_log.csv` và chưa chấm các dòng `lo3`, `lo1`, `lo2` hoặc `lo6` trong `ket-qua/qc.csv`.
+Kết luận: cả 10 box đều **OK**. Không phát hiện E1–E8, không cần thêm, xoá hoặc sửa hình học; không có thay đổi hình học sau khi rút mẫu.
 
 ## Nhật ký cá nhân
 
-Đã rà các kết luận cần xác minh trong `TK-1.md` và `TK-3.md`: cờ L-Z ở lo3/lo6 có thể bị ảnh hưởng bởi nền ước lượng, nên chưa được suy ra thành lỗi cả lô chỉ từ kết quả script. Chưa có kết luận quan sát trực tiếp, box đổi ý sau khi xem hoặc lượt mở thực tế của P2 trong phiên này.
+Kết quả sàng lọc tự động chỉ được dùng để chọn ca kiểm. Kết luận QC được ghi sau khi đối chiếu trực tiếp LiDAR/Side/Front và camera trên job đang mở. Các cờ E2/E3/E6 ở các box khác không được suy rộng thành lỗi cho 10 mẫu QC này.
 
 ## Exit ticket
 
-1. **Lỗi cả lô và lỗi một box.** Lỗi cả lô cần có dấu hiệu lặp trong một class và khác rõ so với các lô đối chiếu. Với lo3, số liệu hiện có là 9 Cyclist đo được nền và trung vị đáy trừ nền −0,317 m; cần mở các frame/box trong CVAT để kiểm nền thật trước khi kết luận.
-2. **Giữ hay hoàn tác.** Phép dịch thử lo6 −0,333 m làm trung vị độ lệch tuyệt đối tăng từ 0,267 m lên 0,410 m, dù trung vị có dấu gần 0 hơn. Cần xem Side/Front ít nhất hai box khác sau sửa và ghi số đo trước–sau trước khi giữ phép sửa.
-3. **QC và bằng chứng còn thiếu.** Chưa được tự ý chọn Hold hay điền `qc_shortfall` khi chưa mở đúng CVAT và chưa có kết quả QC. Việc còn chờ là kiểm các dòng được phân công, ghi `reviewer=P2`, `code`, `level`, `note` và báo P1 nếu phải rút lại mẫu sau thay đổi hình học.
+1. Lỗi cả lô cần có dấu hiệu lặp trong cùng class và khác rõ so với lô đối chiếu; một box sai riêng lẻ chưa đủ kết luận lỗi cả lô.
+2. Chỉ giữ một phép sửa khi có số đo trước–sau và kiểm lại ít nhất hai box khác; trong 10 mẫu lo3 lần này không có sửa hình học cần giữ hoặc hoàn tác.
+3. QC lo3 đã hoàn tất 10/10 mẫu với kết quả OK; P1 còn cần tổng hợp kết quả lo1–lo2 và chốt báo cáo nhóm.
 
 ## Việc còn chờ
 
-- Quyền truy cập máy giữ task Day 25 đúng job lo3, lo1–lo2 và lo6; CVAT hiện tại chỉ có task khác bài lab.
-- Gói dữ liệu cục bộ để đối chiếu LiDAR/Side/Front; riêng lo4 phải dùng job 15 nếu P2 được giao kiểm lại.
-- Sau khi có quyền truy cập: mở các box ưu tiên trong ticket, ghi audit log, chấm QC và cập nhật P1 trước khi chốt quyết định.
+- P1 xác nhận phiên bản CVAT cuối cùng dùng chung cho báo cáo nhóm.
+- P1 tổng hợp phần bàn giao lo1–lo2 và khóa bộ hồ sơ nộp.

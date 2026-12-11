@@ -35,4 +35,6 @@ Nghi lỗi cả lô thì mở thêm tối đa 3 box để kiểm. Xem Side/Front
 
 ## 5. Thay đổi sau khóa
 
-Chưa có. Phân bổ ban đầu chờ số đếm của sáu lô.
+Kế hoạch ban đầu lập trước khi có số đếm của gói chính thức.
+
+- Thay đổi 11:09 (GMT+7) ngày 11/12: chuyển sang gói chính thức d25-lots-v1. Giữ ngân sách 40 lượt. L-SIZE thêm điều kiện có ít nhất hai chiều lệch cùng chiều từ 10%, tỷ lệ trong Bảng 4.3 không quá 10% và trung vị của các lô đối chiếu ít nhất 50%. Nhánh 15% vẫn giữ. Lý do là ngưỡng từng chiều bỏ sót Car lo4 dù 0/135 box nằm đồng thời trong cả ba khoảng.
