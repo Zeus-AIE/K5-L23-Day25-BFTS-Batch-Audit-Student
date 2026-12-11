@@ -52,6 +52,16 @@ T5 đã có ba phiếu chờ xác minh về đáy Cyclist lo3, chiều dài Car 
 
 T6 có [mẫu QC 60 box](../../ket-qua/qc.csv) với seed BFTS và mã băm của pre-label hiện tại. Chỉ điền kết quả sau khi kiểm box. Nếu chốt bất kỳ tệp đã sửa nào, rút lại mẫu từ tệp cuối trước khi chấm.
 
+Phân bổ QC theo người giữ task hiện tại. Mỗi người lọc `qc.csv` theo lô của mình và chỉ điền reviewer, code, level sau khi kiểm box.
+
+| Người giữ task | Lô | Job CVAT | Số box QC |
+| --- | --- | --- | ---: |
+| P1 | lo1, lo2 | 8, 9 | 19 |
+| P2 | lo3 | 10 | 9 |
+| P3 | lo4 bản sửa | 15 | 12 |
+| P4 | lo5 | 12 | 10 |
+| P5 | lo6 | 13 | 10 |
+
 [Kiểm tự động trên CVAT](qc_cvat_automated.md) đã ghép đủ 60/60 box mẫu ban đầu với cuboid thật trên máy chủ. Có 18 box cần ưu tiên kiểm, gồm 17 cờ E2 và một cờ E3. Bảng ghi ID shape của phiên bản gốc; sau khi sửa lo4, mẫu đã được rút lại trên tệp mới.
 
 ### Đối chiếu nhãn Day 24 v1
