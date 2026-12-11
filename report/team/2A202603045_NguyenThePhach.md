@@ -11,7 +11,7 @@ Tôi phụ trách CVAT, nhật ký audit và nhật ký sửa, đồng thời th
 | Vòng 1 · lo4     | Đã đọc báo cáo sàng lọc, mở 3 box ưu tiên và cập nhật TK-2.                                                                                  |
 | Vòng 2 · lo3     | Đã mở 2 box trên task P3 cục bộ và đối chiếu số liệu bản sửa P4. Ảnh camera ở task P3 chưa đủ rõ để tự xác nhận hướng; P3 chưa sửa hình học. |
 | Vòng 3 · lo1–lo2 | Đã nhận bàn giao P2 và đối chiếu định lượng ca Truck ở lo2. Còn chờ bản xuất job 47 và xác nhận ngân sách để kiểm trực tiếp. |
-| QC · lo4         | Đã chấm 11/11 box trên bản gốc job 19. Bản sửa trên task 62/job 65 đã chấm 2/11 box: `s03f52/p33` và `s03f52/p36` (E3, nhẹ). |
+| QC · lo4         | Đã chấm 11/11 box trên bản gốc job 19. Bản sửa trên task 62/job 65 đã chấm 5/11 box: 2 OK, 2 E3 nhẹ và 1 E2 chính. |
 | Nhật ký và sửa   | Đã ghi 5 lượt audit: 3 lo4 và 2 lo3. P3 chưa thay đổi hình học.                                                                              |
 
 ## Audit lo4 và cập nhật TK-2
@@ -32,9 +32,9 @@ Cả ba lượt đều được ghi với `reviewer=P3` và `opened=Y`. Tôi gi�
 
 Đã đối chiếu thêm ZIP Datumaro của job 65. Gói chứa `annotations/default.json` với 170 cuboid trên 6 frame. Tâm và kích thước chênh tối đa 0,005 m, yaw chênh tối đa 0,005 rad do mức làm tròn khi xuất. Định danh và class khớp đủ 170/170 với tệp chuẩn. Gói chứa annotation, còn việc kiểm vật thật và mặt nền cần dùng LiDAR hoặc các góc CVAT.
 
-Ảnh CVAT job 65 xác nhận `s03f52/p33` là cuboid Car có `pp_id=296`. Ghi E3 mức nhẹ vì chiều dài 3,7303 m và chiều rộng 1,6744 m thấp hơn cận Bảng 4.3. Có 6 điểm trong box, chưa đủ bằng chứng để kết luận E6. Ảnh tiếp theo xác nhận `s03f52/p36` là cuboid Cyclist có `pp_id=22`. Ghi E3 mức nhẹ vì chiều rộng 0,4755 m thấp hơn cận 0,500 m. Còn 9 dòng chờ kiểm. Hai ca `s03f52/p18` và `s05f09/p12` có đáy trừ nền ước lượng lần lượt −0,3781 m và +0,3235 m, cần xem mặt nền thực tế trước khi chấm.
+Ảnh CVAT job 65 xác nhận `s03f52/p33` là cuboid Car có `pp_id=296`. Ghi E3 mức nhẹ vì chiều dài 3,7303 m và chiều rộng 1,6744 m thấp hơn cận Bảng 4.3. Có 6 điểm trong box, chưa đủ bằng chứng để kết luận E6. Ảnh tiếp theo xác nhận `s03f52/p36` là cuboid Cyclist có `pp_id=22`. Ghi E3 mức nhẹ vì chiều rộng 0,4755 m thấp hơn cận 0,500 m. Với `s03f52/p18` (`pp_id=486`), Side/Front hiển thị cảnh báo đáy thấp. Phép đo LiDAR cục bộ cho đáy thấp hơn nền ước lượng 0,378 m, vượt ngưỡng 0,30 m. Ghi E2 mức chính.
 
-Trên bản gốc job 19, tôi đã chấm 11/11 box, gồm 9 E3, 1 E2 và 1 OK. Trên bản sửa job 65, mẫu hiện hành ghi **2/11 box đã chấm, cả hai là E3 nhẹ**. Chín dòng còn lại có ghi chú định vị hoặc số đo, với `reviewer`, `code` và `level` để trống. [Mẫu QC hiện hành](../../ket-qua/qc.csv)
+Trên bản gốc job 19, tôi đã chấm 11/11 box, gồm 9 E3, 1 E2 và 1 OK. Trên bản sửa job 65, mẫu hiện hành ghi **5/11 box đã chấm**, gồm 2 OK, 2 E3 nhẹ và 1 E2 chính. Hai ca OK là `s04f07/p20` và `s05f09/p13`. Các góc Top/Side/Front cho thấy hai cuboid bao cụm điểm thân xe và có đáy gần mặt đường. Sáu dòng còn lại chờ kết luận. [Mẫu QC hiện hành](../../ket-qua/qc.csv)
 
 Đã kiểm bằng `labkit/qc_contract.py`: 11/11 mẫu khớp frame, thứ tự box, class và mã băm chuẩn hóa của `ket-qua/lo4_fixed.json` (`ccf9e14f6bfa142a7d9995b43ac1dbf5d80381f47ada3ce7ee0cf4b9b34cf732`). Cả 11 nằm trong bán kính 50 m, thuộc quần thể 170 box đủ điều kiện. Máy nhóm dùng job 22 ở cổng 8088. Máy cục bộ dùng task 62/job 65 và định vị bằng `pp_id`. [Bảng định vị mẫu hiện hành](qc_cvat_official.md)
 
@@ -54,7 +54,7 @@ Trên bản gốc job 19, tôi đã chấm 11/11 box, gồm 9 E3, 1 E2 và 1 OK.
 | `s05f09/p12` | Car | 2299 | 39 | 4,2200 × 1,7217 × 1,4481 | — |
 | `s05f09/p13` | Car | 2300 | 674 | 4,6336 × 1,7878 × 1,4301 | — |
 
-Bảy trong tám Car của mẫu nằm trong cả ba khoảng Bảng 4.3 sau co giãn. Trên toàn lô, số Car đạt cả ba khoảng tăng từ 0/135 lên 77/135. Với ca `s03f52/p18`, ảnh cam09 xác nhận đúng `pp_id=486` nhưng chiếc xe phía trước che khu vực đáy box. Cần xem mặt nền trong Side/Front để xác minh độ lệch −0,378 m. Ca `s05f09/p12` có 26 điểm trong box và đáy cao hơn nền ước lượng 0,324 m, cũng cần kiểm mặt đường thực tế. [Báo cáo sau sửa](../../ket-qua/batch_report_sau_sua.json)
+Bảy trong tám Car của mẫu nằm trong cả ba khoảng Bảng 4.3 sau co giãn. Trên toàn lô, số Car đạt cả ba khoảng tăng từ 0/135 lên 77/135. Ca `s05f09/p12` có 26 điểm trong box và đáy cao hơn nền ước lượng 0,324 m, cần kiểm mặt đường thực tế. [Báo cáo sau sửa](../../ket-qua/batch_report_sau_sua.json)
 
 Ghi chú của các box chưa chấm dùng để định vị và chọn góc xem. Chênh lệch giữa trung vị điểm LiDAR và tâm box cần được đối chiếu với biên vật thật trước khi kết luận E7. Kết quả QC trên bản sửa sẽ được bàn giao P1 để chốt lo4.
 
@@ -103,5 +103,5 @@ Theo kết quả nhập do P3 cung cấp, CVAT cục bộ có task 59 (lo1, 220 
 
 - **Lo3:** Giữ hai lượt đã mở trong nhật ký. Chỉ bổ sung mã lỗi khi có góc nhìn đủ rõ để xác định hướng xe. Nếu P1 cần tôi xác minh bản sửa, cần đúng job hoặc tệp cuối nhóm đã chốt.
 - **Lo1–lo2:** Đã nhận bàn giao P2. Cần bản lo2 đã sửa hoặc quyền xem task 48/job 47 trên máy P2, cùng xác nhận ngân sách audit. Kiểm Truck `s01f05/p8` và hai box đối chứng trước khi P1 chốt tệp cuối.
-- **QC lo4:** Đã chấm 2/11 dòng trên bản sửa. Ưu tiên xem đáy và nền của `s03f52/p18` (`pp_id=486`) và `s05f09/p12` (`pp_id=39`). Bảy box còn lại cần kiểm độ khớp với vật thật: `s02f27/p15` (143), `s03f52/p16` (203), `s03f52/p20` (917), `s03f52/p37` (677), `s04f07/p5` (89), `s04f07/p20` (238) và `s05f09/p13` (674). Các số trong ngoặc là `pp_id` trên task 62/job 65 cục bộ. Trên máy nhóm, dùng job 22 và [bảng định vị mẫu](qc_cvat_official.md).
+- **QC lo4:** Đã chấm 5/11 dòng trên bản sửa. Ưu tiên xem đáy và mặt đường của `s05f09/p12` (`pp_id=39`). Năm box còn lại cần xác minh vật thật và độ khớp biên: `s02f27/p15` (143), `s03f52/p16` (203), `s03f52/p20` (917), `s03f52/p37` (677) và `s04f07/p5` (89). Các số trong ngoặc là `pp_id` trên task 62/job 65 cục bộ. Trên máy nhóm, dùng job 22 và [bảng định vị mẫu](qc_cvat_official.md).
 - **Slide 4:** Sau hai lượt ở lo3, vẫn để trống kết luận về hướng xe vì ảnh chưa đủ rõ. Chưa có ví dụ cá nhân về một quyết định đã thay đổi sau khi mở box để gửi P5.

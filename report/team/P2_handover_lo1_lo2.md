@@ -28,14 +28,16 @@ P2 xác nhận đã kiểm toàn bộ box trong bán kính XY 50 m và đánh gi
 
 Các box này bị loại theo phạm vi; không ghi E6.
 
-## Truck chỉnh tay
+## Truck chỉnh tay · đã rút đề xuất
+
+P2 rút đề xuất chỉnh Truck s01f05/p8; đề nghị nhóm dùng hình học gốc. Các số đo dưới đây ghi lại lịch sử bản local; không phải đề nghị áp dụng vào tệp final. Chưa hoàn tác trên CVAT. P1 cần kiểm tra bản cuối dùng hình học gốc trước khi chốt.
 
 Lo2 s01f05/p8, Truck:
 - Tâm xyz (m): -18.0897 / 12.4222 / -0.3010 → -17.603105 / 12.552480 / -0.427880.
 - Dài: 5.6913 → 6.085652 m; rộng/cao giữ 2.4619 / 2.8375 m.
 - Yaw (rad): 3.0187 → -3.121040, tương đương 3.162146 trong [0, 2π).
 - Roll/pitch: 0/0 → -0.021787 / +0.014975 rad.
-- P2 xác nhận chủ động chỉnh. Chưa có số đo sai lệch với vật thật để gán mã lỗi hay mức độ. P3 kiểm lại trước khi chọn bản cuối.
+- P2 xác nhận chủ động chỉnh nhưng đã rút đề xuất. Không yêu cầu P3 sửa tiếp hoặc xác minh để duyệt phép chỉnh này; không tự kết luận hình học gốc đạt từ việc rút đề xuất.
 
 ## Nguồn và khả năng tái kiểm
 
@@ -47,7 +49,7 @@ Bản snapshot XML dựng từ dữ liệu gốc và API nằm tại local/p2-co
 
 ## Bàn giao còn chờ
 
-1. P3 kiểm vòng 3, gồm Truck s01f05/p8 và ít nhất hai box khác, ghi bằng chứng thực tế.
+1. P1 xác nhận dùng hình học gốc Truck s01f05/p8. Phần xác minh vòng 3 lo1–lo2 vẫn theo phân công leader; P2 không còn đề nghị P3 duyệt hoặc sửa tiếp Truck theo bản chỉnh tay.
 2. P1/P3 đối soát ngân sách: P2 báo kiểm 333 box trong phạm vi nhưng chưa có từng lượt mở; không thể chứng nhận ngân sách 40 đã được tuân thủ.
 3. P1 chốt tệp final và rút lại QC nếu chọn hình học mới. Kết quả “P2 xác nhận đạt” không thay thế QC mẫu của P1.
 4. Lo3 cần xác minh lại phiên bản và QC; các kết luận E2 trước đây dựa riêng trên thay đổi Z đã được thu hồi trong báo cáo P2.
