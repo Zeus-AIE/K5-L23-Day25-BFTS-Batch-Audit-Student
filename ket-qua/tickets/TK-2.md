@@ -1,13 +1,13 @@
-# TK-2 · Hai box Car ngắn ở lo4
+# TK-2 · Lỗi thu nhỏ kích thước Car cả lô (L-SIZE) ở lo4
 
 - **Mã:** TK-2
-- **Lô:** lo4
-- **Mức đề xuất:** chinh
-- **Trạng thái:** xác nhận một box bằng đối chiếu Day 24 v1; một box chờ xác minh
-- **Kiểu:** E3
-- **Hiện tượng:** 2/72 box Car có chiều dài dưới cận dưới 3,23 m sau dung sai của luật sàng lọc.
-- **Ví dụ:** `s04f16/p16` dài 3,224 m, ở 18,35 m và có 160 điểm trong box. `s05f44/p3` dài 3,053 m, ở 44,64 m và có 57 điểm trong box.
-- **Bằng chứng:** `flags.csv` và hai frame trên trong job 11. Với Day 24 v1, `s05f44/p3` khớp Car 4147 với IoU 0,793 và vẫn vượt dung sai chỉnh box. `s04f16/p16` không có cặp đạt IoU 0,50. Kiểm lại biên xe và tình trạng bị che bằng LiDAR và camera.
-- **Tác động:** Nếu biên thực vượt box, hai nhãn Car có thể cắt mất đầu hoặc đuôi xe.
-- **Đề nghị:** Ưu tiên xem ca 44,64 m và đối chiếu ca 18,35 m để phân biệt vật bị che với xe thực sự ngắn.
-- **Đã làm:** Sửa riêng `s05f44/p3` trong `lo4_fixed.json` (job 15): chiều dài tăng từ 3,0525 lên 3,7666 m, IoU với Day 24 v1 tăng từ 0,7931 lên 1,0000. Đo trực tiếp LiDAR `Data-VF` xác nhận `s05f44/p3` ôm 74 điểm (tăng từ 57), trải điểm 3,32 × 1,61 × 1,36 m, 0 điểm thừa ở 2 đầu trong 1,2 m, đáy−nền +0,073 m. Với `s04f16/p16`, 160 điểm LiDAR chỉ trải 1,19 × 1,31 × 1,47 m và 0 điểm nối dài ở 2 đầu (nghi bị che hoặc sai class), vẫn chờ xác minh camera trên job 15.
+- **Batch:** lo4
+- **Mức:** nang
+- **Trạng thái:** mở (đã tạo bản sửa `lo4_fixed.json`, chờ xác minh trực quan CVAT)
+- **Kiểu:** L-SIZE (E3 hàng loạt)
+- **Hiện tượng:** Toàn bộ 135 box `Car` của `lo4` bị co nhỏ khoảng `0,85×` theo cả 3 chiều: trung vị `3,54 × 1,49 × 1,27 m` so với các lô đối chiếu (`4,04 × 1,73 × 1,50 m`), khiến **0/135 box (0%)** nằm trong Bảng 4.3 và 48/135 box (35,6%) bị gắn cờ E3. `Cyclist` (`1,90 × 0,68 × 1,77 m`, 96,7% đạt Bảng 4.3) và `Pedestrian` không bị ảnh hưởng.
+- **Bằng chứng:** `ket-qua/batch_report.json` (`lo4` Car `within_table_4_3 = 0.0`), `ket-qua/flags.csv` (48 cờ E3 trên Car `lo4`), `ket-qua/batch_report_sau_sua.json`. Lưu ý: `src/batch_checks.py` bỏ sót cờ cấp lô `lo4:L-SIZE` vì tỉ số chiều dài (`0,876`) lệch dưới 15%. Chờ xác minh trực quan biên xe trên CVAT.
+- **Ví dụ:** `s02f06/p1` (Car, 44,7 m, `3,09 × 1,36 × 1,29 m`), `s02f06/p12` (Car, 13,0 m, `3,35 × 1,62 × 1,17 m`), `s02f06/p13` (Car, 20,4 m, `3,03 × 1,42 × 1,20 m`), `s02f06/p15` (Car, 36,6 m, `3,22 × 1,46 × 1,30 m`).
+- **Tác động:** Làm hỏng toàn bộ 135 nhãn Car của `lo4`, cắt cụt biên điểm LiDAR trên thân xe (chỉ 107/135 Car ôm được ≥ 20 điểm và 9 Car bị cờ E6 ít điểm).
+- **Đề nghị:** Kiểm tra bước hậu xử lý/scale kích thước theo class `Car` khi sinh pre-label cho `lo4`, đồng thời cập nhật `batch_rule_size` để bắt lỗi khi `within_table_4_3` sụt về 0%.
+- **Đã làm:** Chạy `scripts/fix_lot.py data/lo4/prelabel.json --out ket-qua/lo4_fixed.json --class Car --scale-l 1.15 --scale-w 1.17 --scale-h 1.17 --keep-base` (135 box). Sau sửa: kích thước trung vị `4,07 × 1,74 × 1,49 m`, đạt Bảng 4.3 tăng `0% → 57,0%`, E3 giảm `35,6% → 0,7%` (còn 1 box), E6 giảm `6,7% → 2,2%`, Car ≥ 20 điểm tăng `107 → 124`, đáy giữ nguyên `−1,70 m`. Chờ mở CVAT xác minh ≥ 2 box khác.

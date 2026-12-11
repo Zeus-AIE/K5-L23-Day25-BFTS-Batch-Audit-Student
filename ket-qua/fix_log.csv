@@ -1,2 +1,3 @@
 lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
-lo4,s05f44/p3,Car,x/y/l/w,40.312947/19.437060/3.766573/1.877006,"Khớp box 4147 Day 24 v1; chiều dài ban đầu thiếu 0,714 m",1,IoU 0.7931; E3; l=3.0525,IoU 1.0000; l=3.766573,So bằng số với Day 24 v1; tất cả box khác giữ nguyên
+lo6,all,all,dz,-0.45,"Mọi class bay cao ~0,44 m so với mặt đường (Car +0,518 m vs đối chiếu +0,079 m; Cyclist +0,555 m vs +0,116 m)",192,"Car base-gnd=+0.518m E2=71.1%; Cyclist base-gnd=+0.555m dist=0.309m","Car base-gnd=+0.068m E2=27.3%; Cyclist base-gnd=+0.105m dist=0.137m","Chờ mở CVAT xác minh >=2 box khác"
+lo4,all,Car,scale-l/w/h+keep-base,1.15/1.17/1.17,"Car bị thu nhỏ ~0,85x so với các lô đối chiếu (0/135 box đạt Bảng 4.3; 48/135 cờ E3)",135,"Car lwh=3.54/1.49/1.27m table4.3=0% E3=35.6% n_pts20=107","Car lwh=4.07/1.74/1.49m table4.3=57.0% E3=0.7% n_pts20=124","Chờ mở CVAT xác minh >=2 box khác"

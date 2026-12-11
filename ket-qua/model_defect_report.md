@@ -2,74 +2,97 @@
 
 ## 1. Tóm tắt
 
-Trên 6 lô pre-label PointPillars (375 box, 30 frame Data-VF), sàng lọc tự động ban đầu (`batch_report.json`) ghi nhận **86 cờ box** (83 E2, 2 E3, 1 E6) và **2 cờ cấp lô `L-Z`** trên class Cyclist ở `lo3` (`n=9`, trung vị đáy−nền `−0,317 m`) và `lo6` (`n=5`, trung vị `+0,267 m`). Hai phép dịch thử `dz` cho `lo3` (`+0,354 m`) và `lo6` (`−0,333 m`) không làm giảm công sửa đối chiếu Day 24 v1 (`27,2` và `22,7`) và làm xấu một số box riêng lẻ nên nhóm hoàn tác, giữ bản gốc để xác minh trực quan. Riêng `lo4/s05f44/p3` (Car ngắn `3,053 m` ở `44,64 m`) đã được xác nhận qua Day 24 v1 và sửa trong `lo4_fixed.json` (job 15), đưa chiều dài lên `3,767 m` (IoU `0,7931 → 1,0000`) và giảm tổng cờ trong `batch_report_sau_sua.json` còn **85 cờ** (83 E2, 1 E3, 1 E6). Các ca còn lại và 3 phiếu lỗi đang chờ xác minh trực tiếp bằng Side/Front và camera trên CVAT.
+Trên gói chính thức `d25-lots.enc` (6 lô × 6 frame = 36 frame, tổng **1.092 box**, trong đó **1.069 box** trong bán kính 50 m), sàng lọc tự động ban đầu (`batch_report.json`) ghi nhận **516 cờ box**. Các lỗi cả lô nổi bật gồm:
+- **`lo6` (`L-Z`, toàn lô):** Cả 3 class bay cao ~`+0,44 m` (Car đáy−nền `+0,518 m` vs đối chiếu `+0,079 m`, 71,1% E2; Cyclist `+0,555 m` vs `+0,116 m`). Đã tạo bản sửa `ket-qua/lo6_fixed.json` (`--dz -0.45`, 192 box), giảm E2 Car xuống `27,3%` và lệch tâm điểm Cyclist `0,309 → 0,137 m`.
+- **`lo4` (`L-SIZE`, class `Car`):** Toàn bộ 135 Car bị thu nhỏ ~`0,85×` (`3,54 × 1,49 × 1,27 m`, **0% đạt Bảng 4.3**, 48 cờ E3) — đáng chú ý là `src/batch_checks.py` đang bỏ sót cờ cấp lô `lo4:L-SIZE`. Đã tạo bản sửa `ket-qua/lo4_fixed.json` (`--class Car --scale-l 1.15 --scale-w 1.17 --scale-h 1.17 --keep-base`, 135 box), đưa đạt Bảng 4.3 từ `0% → 57,0%`, E3 từ `35,6% → 0,7%`, tổng cờ toàn 6 lô giảm **`516 → 403`**.
+- **`lo2` (`L-XY` trên Car & `L-SIZE` trên Cyclist):** Car lệch tâm XY `[-0,461, -0,074] m`, Cyclist cao `1,48 m` (vs `1,75 m`) và có thêm class `Bus`/`Truck` — chờ `P1`/`P4` xác minh trên CVAT.
+- **`lo5` (`L-Z` chỉ trên Pedestrian `n=10`):** Car và Cyclist bình thường; cần xem CVAT trước khi quyết định để tránh false positive.
 
 ## 2. Lỗi theo class × khoảng cách × batch
 
-Nguồn số: `batch_report.json` và `flags.csv` (bản gốc 86 cờ; sau sửa `lo4/s05f44/p3`, `lo4` Car 30–50 m giảm từ `1` xuống `0` cờ E3 trong `batch_report_sau_sua.json`).
+Nguồn số: `ket-qua/batch_report.json` và `ket-qua/flags.csv` trên bộ 6 lô chính thức `d25-lots.enc` (xét box trong bán kính 50 m, trước khi sửa `lo6` và `lo4`).
 
 | Lô | Class | Khoảng cách (m) | Box | E2 | E3 | E6 |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| lo1 | Car | 0–15 | 13 | 5 | 0 | 0 |
-| lo1 | Car | 15–30 | 31 | 8 | 0 | 0 |
-| lo1 | Car | 30–50 | 11 | 1 | 0 | 0 |
-| lo1 | Cyclist | 0–15 | 1 | 1 | 0 | 0 |
-| lo1 | Cyclist | 15–30 | 1 | 1 | 0 | 0 |
-| lo1 | Cyclist | 30–50 | 2 | 1 | 0 | 0 |
-| lo1 | Pedestrian | 30–50 | 1 | 0 | 0 | 0 |
-| lo2 | Car | 0–15 | 14 | 2 | 0 | 0 |
-| lo2 | Car | 15–30 | 13 | 5 | 0 | 0 |
-| lo2 | Car | 30–50 | 16 | 4 | 0 | 0 |
-| lo2 | Cyclist | 0–15 | 2 | 1 | 0 | 0 |
-| lo2 | Cyclist | 15–30 | 6 | 1 | 0 | 0 |
-| lo2 | Cyclist | 30–50 | 1 | 0 | 0 | 0 |
-| lo3 | Car | 0–15 | 17 | 3 | 0 | 0 |
-| lo3 | Car | 15–30 | 19 | 7 | 0 | 0 |
-| lo3 | Car | 30–50 | 22 | 3 | 0 | 0 |
-| lo3 | Cyclist | 0–15 | 1 | 1 | 0 | 0 |
-| lo3 | Cyclist | 15–30 | 4 | 3 | 0 | 0 |
-| lo3 | Cyclist | 30–50 | 4 | 3 | 0 | 0 |
-| lo4 | Car | 0–15 | 23 | 1 | 0 | 0 |
-| lo4 | Car | 15–30 | 29 | 3 | 1 | 0 |
-| lo4 | Car | 30–50 | 20 | 3 | 1 | 0 |
-| lo4 | Cyclist | 0–15 | 2 | 0 | 0 | 0 |
-| lo4 | Cyclist | 15–30 | 2 | 0 | 0 | 0 |
-| lo4 | Cyclist | 30–50 | 4 | 2 | 0 | 0 |
-| lo5 | Car | 0–15 | 19 | 3 | 0 | 0 |
-| lo5 | Car | 15–30 | 26 | 3 | 0 | 0 |
-| lo5 | Car | 30–50 | 17 | 5 | 0 | 0 |
-| lo5 | Cyclist | 0–15 | 1 | 0 | 0 | 0 |
-| lo5 | Cyclist | 15–30 | 3 | 1 | 0 | 0 |
-| lo5 | Cyclist | 30–50 | 3 | 1 | 0 | 0 |
-| lo6 | Car | 0–15 | 7 | 1 | 0 | 0 |
-| lo6 | Car | 15–30 | 19 | 7 | 0 | 1 |
-| lo6 | Car | 30–50 | 16 | 1 | 0 | 0 |
-| lo6 | Cyclist | 0–15 | 2 | 1 | 0 | 0 |
-| lo6 | Cyclist | 15–30 | 1 | 1 | 0 | 0 |
-| lo6 | Cyclist | 30–50 | 2 | 0 | 0 | 0 |
+| lo1 | Car | 0–15 | 29 | 9 | 0 | 2 |
+| lo1 | Car | 15–30 | 55 | 18 | 1 | 6 |
+| lo1 | Car | 30–50 | 57 | 23 | 0 | 4 |
+| lo1 | Cyclist | 0–15 | 9 | 7 | 0 | 0 |
+| lo1 | Cyclist | 15–30 | 35 | 21 | 0 | 2 |
+| lo1 | Cyclist | 30–50 | 25 | 7 | 0 | 2 |
+| lo1 | Pedestrian | 0–15 | 1 | 0 | 0 | 0 |
+| lo1 | Pedestrian | 15–30 | 3 | 2 | 1 | 1 |
+| lo1 | Pedestrian | 30–50 | 5 | 3 | 0 | 1 |
+| lo2 | Bus | 30–50 | 2 | 0 | 1 | 0 |
+| lo2 | Car | 0–15 | 17 | 1 | 0 | 0 |
+| lo2 | Car | 15–30 | 17 | 3 | 0 | 0 |
+| lo2 | Car | 30–50 | 27 | 3 | 1 | 0 |
+| lo2 | Cyclist | 0–15 | 3 | 0 | 0 | 0 |
+| lo2 | Cyclist | 15–30 | 16 | 4 | 4 | 0 |
+| lo2 | Cyclist | 30–50 | 11 | 1 | 4 | 0 |
+| lo2 | Pedestrian | 0–15 | 3 | 1 | 0 | 0 |
+| lo2 | Pedestrian | 15–30 | 5 | 0 | 0 | 0 |
+| lo2 | Pedestrian | 30–50 | 5 | 1 | 0 | 1 |
+| lo2 | Truck | 0–15 | 3 | 0 | 0 | 0 |
+| lo2 | Truck | 15–30 | 3 | 1 | 0 | 0 |
+| lo2 | Truck | 30–50 | 2 | 0 | 0 | 0 |
+| lo3 | Car | 0–15 | 31 | 3 | 1 | 0 |
+| lo3 | Car | 15–30 | 43 | 5 | 0 | 2 |
+| lo3 | Car | 30–50 | 64 | 22 | 0 | 2 |
+| lo3 | Cyclist | 0–15 | 9 | 4 | 0 | 0 |
+| lo3 | Cyclist | 15–30 | 15 | 5 | 0 | 0 |
+| lo3 | Cyclist | 30–50 | 14 | 6 | 0 | 0 |
+| lo3 | Pedestrian | 15–30 | 3 | 1 | 0 | 0 |
+| lo3 | Pedestrian | 30–50 | 4 | 1 | 1 | 0 |
+| lo4 | Car | 0–15 | 28 | 10 | 15 | 0 |
+| lo4 | Car | 15–30 | 51 | 14 | 18 | 4 |
+| lo4 | Car | 30–50 | 56 | 12 | 15 | 5 |
+| lo4 | Cyclist | 0–15 | 4 | 3 | 0 | 0 |
+| lo4 | Cyclist | 15–30 | 16 | 10 | 0 | 0 |
+| lo4 | Cyclist | 30–50 | 10 | 1 | 0 | 0 |
+| lo4 | Pedestrian | 15–30 | 2 | 0 | 0 | 0 |
+| lo4 | Pedestrian | 30–50 | 3 | 2 | 1 | 0 |
+| lo5 | Car | 0–15 | 29 | 8 | 0 | 0 |
+| lo5 | Car | 15–30 | 36 | 13 | 0 | 8 |
+| lo5 | Car | 30–50 | 58 | 15 | 0 | 2 |
+| lo5 | Cyclist | 0–15 | 4 | 3 | 0 | 0 |
+| lo5 | Cyclist | 15–30 | 24 | 9 | 0 | 0 |
+| lo5 | Cyclist | 30–50 | 21 | 6 | 0 | 0 |
+| lo5 | Pedestrian | 0–15 | 2 | 2 | 1 | 0 |
+| lo5 | Pedestrian | 15–30 | 6 | 3 | 1 | 0 |
+| lo5 | Pedestrian | 30–50 | 2 | 2 | 1 | 0 |
+| lo6 | Car | 0–15 | 32 | 29 | 0 | 1 |
+| lo6 | Car | 15–30 | 51 | 32 | 0 | 3 |
+| lo6 | Car | 30–50 | 45 | 30 | 0 | 4 |
+| lo6 | Cyclist | 0–15 | 9 | 9 | 0 | 0 |
+| lo6 | Cyclist | 15–30 | 31 | 25 | 0 | 0 |
+| lo6 | Cyclist | 30–50 | 19 | 6 | 0 | 0 |
+| lo6 | Pedestrian | 15–30 | 3 | 2 | 0 | 0 |
+| lo6 | Pedestrian | 30–50 | 2 | 2 | 0 | 0 |
 
 ## 3. Nguyên nhân gốc
 
-*(Phân loại sơ bộ từ số liệu sàng lọc và đối chiếu Day 24 v1; sẽ chốt sau khi xác minh trực quan trên CVAT.)*
+*(Phân loại sơ bộ dựa trên số liệu gói chính thức `d25-lots.enc`; cần xác minh trực quan CVAT trước khi khóa `diagnosis.json`.)*
 
 | Batch | Nguyên nhân sơ bộ (`nhãn` / `model` / `cảm biến` / `quy trình`) | Bằng chứng |
 | --- | --- | --- |
-| `lo1` | `model` (lỗi lẻ E2) · không có cờ cấp lô (`L-NONE`) | 17/60 box có cờ E2 (14 Car, 3 Cyclist), trung vị đáy−nền Car `+0,158 m` (`n=48`); công sửa Day 24 v1 = `22,9`. Chờ audit & QC job 8. |
-| `lo2` | `model` (lỗi lẻ E2) · không có cờ cấp lô (`L-NONE`) | 13/52 box có cờ E2 (11 Car, 2 Cyclist), trung vị đáy−nền Car `+0,126 m` (`n=40`), Cyclist `+0,019 m` (`n=9`); công sửa Day 24 v1 = `21,5`. Chờ audit & QC job 9. |
-| `lo3` | `quy trình` (ước lượng nền quanh box) kết hợp `model` (dự đoán `z` Cyclist) | Cờ `L-Z` trên 9 Cyclist (7/9 E2, trung vị `−0,317 m` vs đối chiếu `+0,036 m`), nhưng trái dấu (`s01f32/p7` `−0,945 m` vs `s05f00/p15` `+0,688 m`) và dịch thử `+0,354 m` giữ nguyên công sửa `27,2` ([TK-1](tickets/TK-1.md)). Chờ kiểm Side/Front job 10. |
-| `lo4` | `model` (cắt ngắn Car ở xa/bị che) · không có cờ cấp lô (`L-NONE`) | 2 Car cờ E3 ban đầu: `s05f44/p3` (`44,64 m`, dài `3,053 m`) xác nhận thiếu `0,714 m` theo Day 24 v1 và đã sửa ở `lo4_fixed.json` (job 15); `s04f16/p16` (`18,35 m`, dài `3,224 m`, 160 điểm) chờ kiểm LiDAR + camera ([TK-2](tickets/TK-2.md)). |
-| `lo5` | `model` (lỗi lẻ E2) · không có cờ cấp lô (`L-NONE`) | 13/69 box có cờ E2 (11 Car, 2 Cyclist), trung vị đáy−nền Car `+0,119 m`, Cyclist `+0,053 m` đều trong `±0,25 m`; công sửa Day 24 v1 = `24,2`. Chờ audit & QC job 12. |
-| `lo6` | `quy trình` / `model` (cờ `L-Z` Cyclist) và `model` / `cảm biến` (`E6` ít điểm) | Cờ `L-Z` trên 5 Cyclist (`+0,267 m` vs đối chiếu `−0,066 m`) lệch trái dấu (`s03f34/p4` `+0,900 m`, `s05f54/p1` `+0,743 m`, `s02f06/p16` `−0,169 m`), thử dịch `−0,333 m` làm trung vị lệch tuyệt đối tăng `0,267 → 0,410 m`. Ngoài ra `s02f06/p14` (`22,58 m`, 3 điểm, không có cặp Day 24 v1) bị cờ E6 ([TK-3](tickets/TK-3.md)). Chờ kiểm Side/Front & camera job 13. |
+| `lo1` | `model` (lỗi lẻ tự nhiên) · `L-NONE` | Car đáy−nền `+0,068 m` (`n=131`), kích thước `4,04 × 1,73 × 1,49 m` (57,4% đạt Bảng 4.3); E2/E6 rải rác theo khoảng cách. |
+| `lo2` | `model` hoặc `cảm biến` (nghi `L-XY` Car & `L-SIZE` Cyclist) | Car `xy_offset = [-0,461, -0,074] m` (`n=53`) vs đối chiếu `[-0,124, -0,022] m`; Cyclist cao `1,476 m` (53,3% Bảng 4.3); có thêm Bus/Truck. Chờ kiểm CVAT. |
+| `lo3` | `model` (lỗi lẻ) · `L-NONE` (cần xem thêm yaw Cyclist) | Car đáy−nền `+0,049 m`, Cyclist `+0,065 m`, kích thước bình thường; `opposite_yaw_fraction = 41,2%` (`n=17`) dưới ngưỡng 60%, chờ xem camera kiểm chứng. |
+| `lo4` | `quy trình` (scale nhầm kích thước Car ~`0,85×`) · `L-SIZE` | 0/135 Car đạt Bảng 4.3 (`3,54 × 1,49 × 1,27 m`), 48 cờ E3 ([TK-2](tickets/TK-2.md)). Sau `lo4_fixed.json` (`1,15/1,17/1,17`, `--keep-base`), đạt Bảng 4.3 tăng `57,0%`, E3 giảm còn `0,7%`. Chờ xác minh CVAT. |
+| `lo5` | `model` / `quy trình` (nghi nhiễu nền trên Pedestrian `n=10` + 10 Car E6) | Car (`+0,143 m`) và Cyclist (`+0,026 m`) bình thường; chỉ 10 Pedestrian có đáy−nền `+0,494 m` và 10 Car cờ E6 ([TK-3](tickets/TK-3.md)). Chờ xem CVAT trước khi chốt. |
+| `lo6` | `quy trình` / `cảm biến` (lệch cao độ `dz ≈ +0,45 m` toàn lô) · `L-Z` | Cả Car (`+0,518 m`, 71,1% E2), Cyclist (`+0,555 m`, 67,8% E2), Pedestrian (`+0,873 m`, 80% E2) đều bay cao ([TK-1](tickets/TK-1.md)). Sau `lo6_fixed.json` (`--dz -0.45`), Car đáy−nền còn `+0,068 m`, E2 giảm `27,3%`. Chờ xác minh CVAT. |
 
 ## 4. So với Day 24
 
-1. **Ước lượng nền LiDAR bị nhiễu và lệch độ cao đáy box (E2 / dấu hiệu `L-Z`):** Ở Day 24, nhóm ghi nhận nền LiDAR quanh vật dễ dính bó vỉa, cây hoặc vật thấp cạnh bánh xe. Ở Day 25, E2 chiếm 83/86 cờ ban đầu (96,5%), đồng thời tạo ra chênh đáy−nền trái dấu trong cùng class Cyclist ở `lo3` và `lo6`. Khi so toàn bộ 375 box với Day 24 v1 (167 giữ, 114 sửa, 94 xóa, 69 thêm, tổng công sửa `154,2`), hai phép dịch thử đều không giảm công sửa, cho thấy cần kiểm Side/Front để tách nhiễu ước lượng nền khỏi lỗi thật của model.
-2. **Giới hạn của Bảng 4.3 và suy giảm chất lượng ở khoảng cách xa hoặc bị che (E3 / E6):** Ở Day 24, nhóm ghi nhận Bảng 4.3 dễ bỏ sót sai kích thước của từng xe và box ở xa/bị che thường bị cắt ngắn hoặc thiếu điểm. Trên Day 25, model cắt ngắn `lo4/s05f44/p3` (`44,64 m`) tới `0,714 m` và sinh box Car chỉ có 3 điểm LiDAR `lo6/s02f06/p14` (`22,58 m`). Điểm khác với lỗi người gán ở Day 24 là model tạo nhiều box thừa (94 xóa) và bỏ sót (69 thêm) rải đều ở cả 6 lô.
+1. **Nhiễu ước lượng nền LiDAR & sai cao độ đáy box (E2):** Ở Day 24, nhóm ghi nhận nền LiDAR quanh vật hay dính bó vỉa/cây gây sai đáy cục bộ. Trên bộ chính thức Day 25, ngay cả các lô sạch (`lo1`, `lo3`, `lo5`) vẫn có tỉ lệ cờ E2 nền từ `21,7%` đến `35,5%` ở Car và `36,7%–50,7%` ở Cyclist. Do đó không thể nhìn riêng tỉ lệ E2 mà phải so sánh trung vị `đáy − nền` với các lô đối chiếu (như `lo6` lệch `+0,439 m` đồng đều trên cả Car và Cyclist).
+2. **Suy giảm chất lượng ở khoảng cách xa/bị che và giới hạn Bảng 4.3 (E3, E6):** Ở Day 24, nhóm gặp lỗi cắt ngắn xe ở xa và box ít điểm do che khuất. Ở Day 25, tỉ lệ Car ít điểm (`E6`) xuất hiện đều ở mức `2,9%–8,5%` trên các lô sạch (`lo1`, `lo3`, `lo5`) và tăng ở khoảng cách 15–50 m; đồng thời `lo4` cho thấy lỗi co giãn kích thước có hệ thống làm `within_table_4_3` tụt xuống `0%` ngay cả ở cự ly gần 0–15 m (15/28 Car bị cờ E3).
 
 ## 5. Chưa xem
 
-- **Kiểm trực quan Side/Front trên CVAT:** chưa mở mặt đường thật dưới bánh Cyclist cho `lo3` (job 10) và `lo6` (job 13) để chốt cờ `L-Z` là lỗi thật hay nhiễu ước lượng nền.
-- **Kiểm camera trên CVAT:** chưa xác nhận đầu–đuôi (yaw E1), sai class (E4), vật bị bỏ sót (E5), biên xe `lo4/s04f16/p16` (job 15, [TK-2](tickets/TK-2.md)) và trạng thái box ma/bị che của `lo6/s02f06/p14` (job 13, [TK-3](tickets/TK-3.md)).
-- **Mẫu QC 60 box (`ket-qua/qc.csv`):** mới hoàn thành kiểm tự động ghép shape CVAT và đối chiếu Day 24 v1; chưa có reviewer chấm trực tiếp trên CVAT cho 60/60 dòng.
+- **Xác minh trực quan trên CVAT (`http://localhost:8080` chưa chạy trên máy này):**
+  - Mở Side/Front cho ≥ 2 box khác nhau sau sửa trên `lo6_fixed.json` (`s01f43/p9`, `s01f43/p5`, `s01f56/...`) và `lo4_fixed.json` (`s02f06/p12`, `s02f06/p13`, `s02f27/...`) để ghi `opened=Y` vào `audit_log.csv`.
+  - Mở camera kiểm tra đầu–đuôi (yaw E1 ở `lo3` Cyclist), phân biệt box ma với xe bị che cho các ca E6 (`lo5`, `lo6`), và kiểm vỉa hè/mặt đường dưới chân 10 Pedestrian ở `lo5`.
+- **Mẫu QC 60 box trên bộ chính thức `d25-lots.enc`:** cần `P1` rút lại `ket-qua/qc.csv` bằng `seed("BFTS")` sau khi nhóm thống nhất các tệp `_fixed.json` cuối cùng trên bộ chính thức, rồi từng thành viên chấm trực tiếp trên CVAT.
 
-Phiếu lỗi liên quan: [TK-1 · đáy Cyclist](tickets/TK-1.md), [TK-2 · chiều dài Car](tickets/TK-2.md), [TK-3 · Car ít điểm](tickets/TK-3.md).
+Phiếu lỗi liên quan: [TK-1 · L-Z toàn lô lo6](tickets/TK-1.md), [TK-2 · L-SIZE Car lo4](tickets/TK-2.md), [TK-3 · Pedestrian L-Z & Car E6 lo5](tickets/TK-3.md).
