@@ -44,7 +44,14 @@ Nhánh P5 ở commit `3aca39c` còn có một bản lo4 khác từ job 37. Nhậ
 
 Job 15 được ghi trong hồ sơ của bộ Data-VF tự chia trước khi nhóm chuyển sang gói chính thức. Mẫu cũ gồm 12 box trên năm frame `s01f54`, `s03f07`, `s04f16`, `s05f03` và `s05f44`. Các frame này không trùng với mẫu QC lo4 hiện tại. Đã đối chiếu lại đủ 11 định danh và mã băm hiện hành với `data/lo4/prelabel.json`. Nếu P1 yêu cầu quay lại bản ở job 15, cần xác nhận tệp cuối và mẫu tương ứng trước khi chấm.
 
+## Task kiểm cục bộ
+
+Theo kết quả nhập do P3 cung cấp, CVAT cục bộ đã tạo task 59 (lo1, 220 cuboid), task 60 (lo2, 145 cuboid) và task 61 (lo3, 183 cuboid). Số lượng khớp với tệp gốc, mỗi lô có sáu frame. Đây là ID task của bản gốc trên máy P3. Phiên kiểm API vẫn trả HTTP 401, nên chưa có lượt audit mới từ các task này.
+
+Trên task 61, ưu tiên `s03f45/p2` (`pp_id=277`) và `s05f12/p4` (`pp_id=739`). Trên task 59, ưu tiên `s03f21/p9` (`pp_id=766`) và `s05f39/p21` (`pp_id=901`). Các box lo2 không có `pp_id`; tìm `s01f05/p2` theo tâm x/y ≈ −28,444/12,576 m và `s01f44/p7` theo tâm x/y ≈ 22,587/3,089 m.
+
 ## Exit ticket
+
 
 1. **Lỗi cả lô và lỗi từng box.** Lỗi từng box có bằng chứng ở một đối tượng. Dấu hiệu L-SIZE ở lo4 lặp trên sáu frame, với 0/135 box Car đạt cả ba khoảng kích thước trong Bảng 4.3. Một ca tôi đã mở là `s02f06/p6`, có kích thước 3,423 × 1,547 × 1,333 m.
 2. **Giữ hay hoàn tác phép sửa.** Phép thử của P5 ở job 22 giảm số cờ E3 từ 49 xuống 2 và tăng tỷ lệ Car đạt Bảng 4.3 từ 0% lên 57%. Tôi chưa xác minh bản thử. Trước khi giữ phép sửa, cần so job 19 với job 22, kiểm biên và đáy trên LiDAR/Side/Front của ít nhất hai box khác ở hai frame. Nếu box ôm vật kém hơn sau sửa, cần hoàn tác và ghi lý do. [Báo cáo nhóm](group_report.md)
