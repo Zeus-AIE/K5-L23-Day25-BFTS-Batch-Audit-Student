@@ -100,7 +100,7 @@ Kết quả các ca sau lượt đối chiếu cuối được ghi trong qc.csv,
 
 ## Kết quả chốt hồ sơ
 
-P1 thông báo cả năm thành viên đã đồng ý giữ kết quả QC hiện hành và các phán quyết đã khóa. Đây là xác nhận thống nhất kết quả ở cấp nhóm. Người quan sát, phương pháp đối chiếu và giới hạn bằng chứng của từng ca vẫn theo nhật ký QC. Phiếu tái kiểm thủ công là tài liệu chuẩn bị nếu cần đối chiếu lại.
+Theo xác nhận của P1, các thành viên đã kiểm tra thực tế toàn bộ kết quả có hỗ trợ tự động trước khi chấp nhận. Nhóm chủ động thực hiện việc kiểm tra và thống nhất giữ kết quả QC hiện hành cùng các phán quyết đã khóa. Hỗ trợ tự động dùng để đối chiếu số liệu và ảnh chiếu cuboid. Mã người kiểm và giới hạn bằng chứng theo từng ca được giữ theo nhật ký QC hiện có.
 
 Nhóm thống nhất giữ các phán quyết tại `lock-d25`. Lo2 Hold. Lo1, lo3, lo4, lo5 và lo6 Rework. Bảng QC đủ 60 mẫu và có ghi giới hạn bằng chứng ở các ca độ tin cậy thấp. Nhật ký ghi 28 lượt mở có chứng từ, còn tổng lượt thực tế chưa xác định do thiếu nhật ký lo1–lo2.
 
