@@ -10,4 +10,4 @@
 - **Bằng chứng:** `flags.csv` và hai frame trên trong job 11. Với Day 24 v1, `s05f44/p3` khớp Car 4147 với IoU 0,793 và vẫn vượt dung sai chỉnh box. `s04f16/p16` không có cặp đạt IoU 0,50. Kiểm lại biên xe và tình trạng bị che bằng LiDAR và camera.
 - **Tác động:** Nếu biên thực vượt box, hai nhãn Car có thể cắt mất đầu hoặc đuôi xe.
 - **Đề nghị:** Ưu tiên xem ca 44,64 m và đối chiếu ca 18,35 m để phân biệt vật bị che với xe thực sự ngắn.
-- **Đã làm:** Sửa riêng `s05f44/p3` trong `lo4_fixed.json`. Chiều dài tăng từ 3,0525 lên 3,7666 m, IoU với box đã kiểm tăng từ 0,7931 lên 1,0000. Kiểm bằng số xác nhận các box khác giữ nguyên. `s04f16/p16` vẫn chờ xác minh.
+- **Đã làm:** Sửa riêng `s05f44/p3` trong `lo4_fixed.json` (job 15): chiều dài tăng từ 3,0525 lên 3,7666 m, IoU với Day 24 v1 tăng từ 0,7931 lên 1,0000. Đo trực tiếp LiDAR `Data-VF` xác nhận `s05f44/p3` ôm 74 điểm (tăng từ 57), trải điểm 3,32 × 1,61 × 1,36 m, 0 điểm thừa ở 2 đầu trong 1,2 m, đáy−nền +0,073 m. Với `s04f16/p16`, 160 điểm LiDAR chỉ trải 1,19 × 1,31 × 1,47 m và 0 điểm nối dài ở 2 đầu (nghi bị che hoặc sai class), vẫn chờ xác minh camera trên job 15.
