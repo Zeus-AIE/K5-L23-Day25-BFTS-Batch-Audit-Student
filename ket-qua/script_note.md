@@ -1,6 +1,9 @@
-# Ghi chú script · BFTS
+# Ghi chú script · BFTS (gói chính thức `d25-lots.enc`)
 
-- Cờ L-Z dùng trung vị đáy trừ nền, L-SIZE dùng tỷ số trung vị từng chiều, L-XY dùng vectơ lệch tâm cụm điểm, L-YAW dùng Cyclist đối chiếu Car. Ngưỡng và cỡ mẫu ghi trong kế hoạch. JSON giữ thống kê cả lô có và chưa có cờ.
-- Chạy trên sáu lô Data-VF được 86 cờ box. Hai cờ L-Z cấp lô ở Cyclist của lo3 và lo6 đang chờ xác minh trong CVAT. Ở Day 24 vòng 1, E7 khớp 0/207 cờ vì LiDAR có thể quét dày một mặt xe. Nền E2 có thể rơi trên bó vỉa hoặc tán cây. Xác minh bằng BEV, Side/Front và nhiều frame.
-- Day 24 vòng 1, E3 khớp 1/20 lỗi có thể đối chiếu. Bảng 4.3 có thể bỏ sót sai kích thước của từng vật. Camera cần để kiểm đầu–đuôi, vật bị che, class và vật chưa có box.
-- Trung vị lô đối chiếu có thể bỏ sót vấn đề chung của model. Dùng chỉ số tuyệt đối và bằng chứng CVAT để đối chiếu trước khi kết luận.
+- `src/batch_checks.py` cài đặt 3 luật box (`rule_base` E2 > 0,30 m, `rule_size` E3 ngoài ±15% Bảng 4.3, `rule_points` E6 < 5 điểm) và 4 luật cấp lô (`batch_rule_base` L-Z, `batch_rule_size` L-SIZE, `batch_rule_xy` L-XY, `batch_rule_yaw` L-YAW) theo ngưỡng trong `audit_plan.md`.
+- **Cập nhật bởi P4 sau khi chạy trên `d25-lots.enc`:** bổ sung điều kiện phát hiện sụp đổ Bảng 4.3 vào `batch_rule_size` (`E3 ≥ 25%`, `within_table_4_3 ≤ 10%` và thấp hơn các lô đối chiếu ≥ 30 điểm phần trăm) vì bản cũ bỏ sót `lo4:L-SIZE` (tỷ số `0,877 / 0,856 / 0,852` chỉ thiếu ngưỡng 15% đúng `0,0019` dù `0/135` Car nằm trong Bảng 4.3).
+- **Kết quả chạy trên 6 lô chính thức (1.060 box ≤ 50 m):** bản gốc có **516 cờ box** và 5 cờ lô (`lo2:L-SIZE`, `lo2:L-XY`, `lo4:L-SIZE`, `lo5:L-Z`, `lo6:L-Z`). Sau khi áp 3 phép sửa đã xác minh (`lo4_fixed.json`, `lo3_fixed.json`, `lo6_fixed.json`), số cờ box giảm từ **516 xuống 403 (−113 cờ)**; cờ `lo4:L-SIZE` biến mất hoàn toàn, và cờ `lo6:L-Z` biến mất trên Car/Cyclist (chỉ còn lại trên 5 box Pedestrian).
+- **Giới hạn đã phát hiện qua đối chiếu LiDAR + camera (không được tin mù script):**
+  - **Bỏ sót `lo3:L-YAW`:** `batch_rule_yaw` đặt ngưỡng `opposite_yaw_fraction ≥ 60%`, trong khi xe đạp đi hai chiều trên làn xe đạp khiến chỉ số gốc chỉ đạt `41,2%` (`7/17`). Kiểm tra trực quan camera xác nhận 5/5 Cyclist `lo3` ngược 180°; sau `--dyaw +pi`, chỉ số giảm còn `17,6%` (`3/17`).
+  - **Bỏ sót `lo1:L-XY`:** `batch_rule_xy` chỉ tính tâm các điểm **bên trong box**, nên khi box bị dịch lệch `(+0,40; −0,30) m`, phần điểm nằm ngoài box không được tính làm lệch tâm đo được (`0,277 m`) dưới ngưỡng `0,30 m`. Quét dịch `(−0,40; +0,30) m` làm tổng điểm trong box của `lo1` tăng `30.406 → 45.594 (+50%)` (bàn giao `P1`/`P2` xác minh và chốt `lo1_fixed.json`).
+  - **Cờ nhầm ở `lo2` và `lo5`:** `lo2` dùng nguồn nhãn khác (không có `pp_score`, có Truck & Bus, Car chuẩn `4,39 × 1,83 × 1,56 m`) nên so với các lô PointPillars gây cờ nhầm `L-SIZE`/`L-XY`; `lo5:L-Z` trên 10 Pedestrian là do box ma `E6` nhận nhầm thân cây trên dải phân cách cao.
