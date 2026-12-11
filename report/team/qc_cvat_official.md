@@ -2,8 +2,6 @@
 
 60 box được ghép duy nhất theo frame, class và hình học. Đây là bảng định vị, kết quả kiểm cần ghi vào qc.csv. Với lo2 thiếu pp_id, dùng ID shape ở bảng.
 
-Lo4/job 19 của nhóm hiện được truy cập trong CVAT qua task nội bộ 58/job 61 (`http://localhost:8080/tasks/58/jobs/61`). ID shape có thể khác giữa các lần nhập/tạo task; ưu tiên tìm theo frame + box index và đối chiếu `pp_id`, không dựa riêng vào ID shape.
-
 | Lô | Job | Frame | Box | ID shape |
 | --- | ---: | --- | --- | ---: |
 | lo1 | 16 | s01f29 | p28 | 1077 |
