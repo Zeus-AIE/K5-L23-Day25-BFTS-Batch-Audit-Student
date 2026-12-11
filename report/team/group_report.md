@@ -52,6 +52,8 @@ T5 đã có ba phiếu chờ xác minh về đáy Cyclist lo3, chiều dài Car 
 
 T6 có [mẫu QC 60 box](../../ket-qua/qc.csv) với seed BFTS và mã băm của pre-label hiện tại. Chỉ điền kết quả sau khi kiểm box. Nếu chốt bất kỳ tệp đã sửa nào, rút lại mẫu từ tệp cuối trước khi chấm.
 
+[Kiểm tự động trên CVAT](qc_cvat_automated.md) đã ghép đủ 60/60 box mẫu với cuboid thật trên máy chủ. Có 18 box cần ưu tiên kiểm, gồm 17 cờ E2 và một cờ E3. Bảng có ID shape CVAT, số điểm LiDAR và độ lệch đáy–nền theo từng box.
+
 ### Đối chiếu nhãn Day 24 v1
 
 So pre-label của sáu lô với năm snapshot `r2_L1_K2.csv` đến `r2_L5_K2.csv` của Day 24 trên đúng 30 frame, trong bán kính 50 m. Dùng cách ghép một–một theo BEV IoU ≥ 0,50 và ngưỡng tính công sửa của `prelabel.py`. Day 24 v1 là mốc đối chiếu đã qua hai vòng kiểm và vẫn có lỗi ghi nhận ở QC5.
