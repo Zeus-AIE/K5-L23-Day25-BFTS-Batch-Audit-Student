@@ -62,8 +62,8 @@ Kiểm mỗi bản thử trên ít nhất hai box khác trước khi chọn tệ
 
 ## Việc đang chờ
 
-- P3 đã mở ba box ưu tiên trên bản sao cục bộ task 58/job 61 (không phải job chính thức 19): s02f06/p6 = 3,423 × 1,547 × 1,333 m; s04f07/p13 = 3,580 × 1,478 × 1,313 m; s05f09/p20 = 3,657 × 1,459 × 1,534 m. Cả ba ngoài Bảng 4.3 Car; đã ghi 3 lượt vào `audit_log.csv`, không sửa hình học. Cần xác minh lại trên job 19 trước khi chốt phép sửa.
-- P3 đã điền 11 dòng QC lo4 trên fingerprint hiện hành `6b63f749…e58f0e1` từ bản sao cục bộ: 9 E3, 1 E2, 1 OK. Đây chưa phải xác nhận trên job chính thức. Nếu nhóm chốt thay đổi hình học, P1 cần thống nhất tệp cuối và rút lại mẫu trước khi dùng kết quả QC.
+- P3 đã mở ba box ưu tiên trên job lo4 số 19 của nhóm (CVAT nội bộ hiển thị task 58/job 61): s02f06/p6 = 3,423 × 1,547 × 1,333 m; s04f07/p13 = 3,580 × 1,478 × 1,313 m; s05f09/p20 = 3,657 × 1,459 × 1,534 m. Cả ba ngoài Bảng 4.3 Car; đã ghi 3 lượt vào `audit_log.csv`, không sửa hình học.
+- P3 đã điền 11 dòng QC lo4 trên job nhóm 19 (CVAT task 58/job 61), fingerprint `6b63f749…e58f0e1`: 9 E3, 1 E2, 1 OK. Nếu nhóm chốt thay đổi hình học, P1 cần thống nhất tệp cuối và rút lại mẫu trước khi dùng kết quả QC.
 - Chấm các lô còn lại trên phiên bản nhóm chốt. Nếu chọn bản đã sửa, rút mẫu lại từ tệp cuối với seed BFTS.
 - Các nhánh day25/P2-review đến P5-review được giữ nguyên. P5 đã có phân tích định lượng trên gói chính thức. Khi cập nhật báo cáo cá nhân, thay bằng chứng còn phụ thuộc bộ cũ bằng quan sát trên các job 16–21 hoặc 22–23 theo phạm vi kiểm.
 - Chốt diagnosis, báo cáo cá nhân và slide sau khi có kết quả kiểm và phản biện.
