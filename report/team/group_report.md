@@ -52,6 +52,24 @@ T5 đã có ba phiếu chờ xác minh về đáy Cyclist lo3, chiều dài Car 
 
 T6 có [mẫu QC 60 box](../../ket-qua/qc.csv) với seed BFTS và mã băm của pre-label hiện tại. Chỉ điền kết quả sau khi kiểm box. Nếu chốt bất kỳ tệp đã sửa nào, rút lại mẫu từ tệp cuối trước khi chấm.
 
+### Đối chiếu nhãn Day 24 v1
+
+So pre-label của sáu lô với năm snapshot `r2_L1_K2.csv` đến `r2_L5_K2.csv` của Day 24 trên đúng 30 frame, trong bán kính 50 m. Dùng cách ghép một–một theo BEV IoU ≥ 0,50 và ngưỡng tính công sửa của `prelabel.py`. Day 24 v1 là mốc đối chiếu đã qua hai vòng kiểm và vẫn có lỗi ghi nhận ở QC5.
+
+| Lô | Giữ | Sửa | Xóa | Thêm | Công sửa | Công sau phép dịch thử |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| lo1 | 21 | 21 | 18 | 7 | 22,9 | — |
+| lo2 | 27 | 10 | 15 | 12 | 21,5 | — |
+| lo3 | 33 | 15 | 19 | 14 | 27,2 | 27,2 |
+| lo4 | 31 | 35 | 14 | 14 | 35,7 | — |
+| lo5 | 31 | 24 | 14 | 8 | 24,2 | — |
+| lo6 | 24 | 9 | 14 | 14 | 22,7 | 22,7 |
+| **Tổng** | **167** | **114** | **94** | **69** | **154,2** | |
+
+Hai phép dịch thử giữ nguyên công sửa theo Day 24 v1. Kết hợp với số đo từng box xấu đi, nhóm giữ pre-label gốc làm phiên bản đang kiểm và không đưa hai bản thử vào bài nộp.
+
+Trong 60 box QC, 28 box ghép được và trong dung sai, 19 box ghép được nhưng vượt ít nhất một ngưỡng sửa, 13 box không có cặp đạt ngưỡng IoU. [Đối chiếu theo từng box](qc_day24_reference.csv) dùng để ưu tiên kiểm và giữ nguyên phần chấm trong `qc.csv` cho người xem CVAT điền.
+
 ## Bàn giao cho nhóm
 
 | Vai | Việc có thể tiếp tục |
