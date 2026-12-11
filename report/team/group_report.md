@@ -68,7 +68,7 @@ So pre-label của sáu lô với năm snapshot `r2_L1_K2.csv` đến `r2_L5_K2.
 
 Hai phép dịch thử giữ nguyên công sửa theo Day 24 v1. Kết hợp với số đo từng box xấu đi, nhóm giữ pre-label gốc làm phiên bản đang kiểm và không đưa hai bản thử vào bài nộp.
 
-Trong 60 box QC, 28 box ghép được và trong dung sai, 19 box ghép được nhưng vượt ít nhất một ngưỡng sửa, 13 box không có cặp đạt ngưỡng IoU. [Đối chiếu theo từng box](qc_day24_reference.csv) dùng để ưu tiên kiểm và giữ nguyên phần chấm trong `qc.csv` cho người xem CVAT điền.
+Trong 60 box QC, 28 box ghép được và trong dung sai, 19 box ghép được nhưng vượt ít nhất một ngưỡng sửa, 13 box không có cặp đạt ngưỡng IoU. [Đối chiếu theo từng box](qc_day24_reference.md) dùng để ưu tiên kiểm và giữ nguyên phần chấm trong `qc.csv` cho người xem CVAT điền.
 
 ## Bàn giao cho nhóm
 
