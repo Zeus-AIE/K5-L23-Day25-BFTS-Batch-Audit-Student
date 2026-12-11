@@ -44,6 +44,20 @@ Các job dưới đây ở http://127.0.0.1:8088 trên máy đang giữ đủ s�
 
 Kiểm mỗi bản thử trên ít nhất hai box khác trước khi chọn tệp cuối. Chỉ rút lại QC khi nhóm chốt bản nào được giữ.
 
+### So sánh theo frame để chốt phép sửa
+
+**Lo4.** Phép co giãn của P5 đưa số Car nằm trong Bảng 4.3 từ 0 lên lần lượt 12/25, 11/20, 13/30, 14/22, 11/16 và 16/22 ở sáu frame theo thứ tự. Trung vị đáy trừ nền thay đổi nhiều nhất 0,025 m. Ưu tiên so biên xe giữa job 19 và job 22 ở ít nhất hai frame khác nhau.
+
+**Lo6.** Đã thêm job 24 với bản thử chỉ dịch 128 Car xuống 0,45 m và giữ nguyên 64 box thuộc hai class khác. Đối chiếu ba phương án trên cùng frame:
+
+| Phiên bản | Job | Cờ E2 toàn lo6 | Trung vị đáy − nền Car theo sáu frame |
+| --- | ---: | ---: | --- |
+| Gốc | 21 | 135 | +0,471 đến +0,633 m |
+| Dịch toàn lô | 23 | 73 | +0,021 đến +0,183 m |
+| Chỉ dịch Car | 24 | 79 | +0,021 đến +0,183 m |
+
+Điểm phân biệt là các class còn lại. Bản dịch toàn lô hạ Cyclist ở `s03f57` từ +0,952 xuống +0,502 m, nhưng đẩy Pedestrian ở `s04f47/p10` từ −0,032 xuống −0,482 m. Kiểm trực quan ca này và ít nhất hai box Cyclist ở các frame khác nhau trước khi chọn phạm vi sửa. Bản gốc vẫn là phiên bản của mẫu QC hiện hành.
+
 [Script và cờ](../../ket-qua/script_note.md) · [Báo cáo lỗi và ticket](../../ket-qua/model_defect_report.md) · [Bảng quyết định nháp](../../ket-qua/decision.md)
 
 ## Việc đang chờ
