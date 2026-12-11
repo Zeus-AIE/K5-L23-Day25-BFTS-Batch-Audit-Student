@@ -30,7 +30,27 @@ Cả ba lượt đều được ghi với `reviewer=P3` và `opened=Y`. Tôi gi�
 
 Tôi chấm đủ 11 dòng có mã băm khớp với bản lo4 gốc của gói chính thức. Kết quả gồm **9 E3** (8 Car và 1 Cyclist), **1 E2** (Pedestrian) và **1 OK** (Cyclist). Với box chỉ có 0–1 điểm LiDAR, tôi giữ ghi chú về mật độ điểm và để ngỏ khả năng E6. [Mẫu QC](../../ket-qua/qc.csv)
 
-Kết quả QC của bản gốc lo4 được lưu trong lịch sử nhánh P3. `main` tại `adfe905` đã có cả 5 lượt audit của tôi và 31/60 kết quả QC của nhóm. Mẫu lo4 hiện hành gồm 11 box trên bản sửa job 22, cả 11 dòng còn trống. Tôi đã đối chiếu mã băm của tất cả 11 dòng với tệp dùng để nhập vào task 62 cục bộ. Nhật ký nhập ghi đủ 170 cuboid. API task 62 vẫn yêu cầu đăng nhập trong phiên kiểm tra này. Box đầu tiên cần xem là `s02f27/p15`, `pp_id=143` trên task cục bộ hoặc shape 2189 trên job 22 của nhóm. [Bảng định vị mẫu hiện hành](qc_cvat_official.md)
+`main` tại `7f78faa` có 31/60 kết quả QC hợp lệ của nhóm và 0/11 ở lo4. Đã kiểm bằng `labkit/qc_contract.py`: 11/11 mẫu khớp frame, thứ tự box, class và mã băm chuẩn hóa của `ket-qua/lo4_fixed.json` (`ccf9e14f6bfa142a7d9995b43ac1dbf5d80381f47ada3ce7ee0cf4b9b34cf732`). Cả 11 nằm trong bán kính 50 m, thuộc quần thể 170 box đủ điều kiện. Job nhóm là 22 (mở từ danh sách Jobs trên máy chung ở cổng 8088). Bản sửa đã được nhập vào task 62 cục bộ theo nhật ký P3. Dùng `pp_id` dưới đây khi ID shape khác trên máy cục bộ. [Bảng định vị mẫu hiện hành](qc_cvat_official.md)
+
+### Đối chiếu 11 box trên tệp sửa
+
+| Frame / box | Class | Shape job 22 | `pp_id` | Dài × rộng × cao (m) | Chiều ngoài Bảng 4.3 |
+| --- | --- | ---: | ---: | --- | --- |
+| `s02f27/p15` | Car | 2189 | 143 | 3,8611 × 1,7387 × 1,4963 | — |
+| `s03f52/p16` | Cyclist | 2217 | 203 | 1,9694 × 0,7208 × 1,8401 | — |
+| `s03f52/p18` | Pedestrian | 2219 | 486 | 0,8408 × 0,8495 × 1,6988 | — |
+| `s03f52/p20` | Car | 2221 | 917 | 4,1637 × 1,7564 × 1,4803 | — |
+| `s03f52/p33` | Car | 2234 | 296 | 3,7303 × 1,6744 × 1,4636 | dài, rộng |
+| `s03f52/p36` | Cyclist | 2237 | 22 | 1,6476 × 0,4755 × 1,6579 | rộng |
+| `s03f52/p37` | Car | 2238 | 677 | 4,1291 × 1,7458 × 1,4881 | — |
+| `s04f07/p5` | Car | 2248 | 89 | 4,2274 × 1,7394 × 1,4285 | — |
+| `s04f07/p20` | Car | 2263 | 238 | 4,4367 × 1,8202 × 1,6050 | — |
+| `s05f09/p12` | Car | 2299 | 39 | 4,2200 × 1,7217 × 1,4481 | — |
+| `s05f09/p13` | Car | 2300 | 674 | 4,6336 × 1,7878 × 1,4301 | — |
+
+Bảy trong tám Car mẫu nằm trong cả ba khoảng của Bảng 4.3 sau co giãn. Xem trước `s03f52/p33` để kiểm biên đồng thời xác nhận có vật thật hay không. Bản gốc ghi 1 điểm trong box này và 0 điểm ở `s05f09/p12`, nên cần xem lại cả hai trên hình học mới. Ở `s03f52/p36`, rộng 0,4755 m vẫn dưới ngưỡng 0,50 m của Cyclist. Ở `s03f52/p18`, bản gốc ghi đáy thấp hơn nền ước lượng 0,379 m. Hai class này nằm ngoài phạm vi co giãn của bản sửa. Cần xem Side/Front ở vị trí đặt chân và xem LiDAR/camera để xác minh biên và vật thật. Theo báo cáo toàn lô, tỷ lệ Car đạt cả ba khoảng tăng từ 0/135 lên 77/135. [Báo cáo sau sửa](../../ket-qua/batch_report_sau_sua.json)
+
+Đây là phép đo và danh sách định vị trước khi chấm. Sau khi xem trực tiếp, ghi `reviewer=P3`, `code`, `level` và `note` vào 11 dòng hiện hành. Với `OK`, để trống `level`. P1 dùng kết quả vòng này để chốt lo4.
 
 ## Đối chiếu vòng 2 và vòng 3
 
@@ -47,13 +67,13 @@ Kết quả QC của bản gốc lo4 được lưu trong lịch sử nhánh P3. 
 - **Lo1, job 16.** Chọn `s03f21/p9` và `s05f39/p21` để kiểm riêng từng box Car. Đáy cao hơn nền ước lượng lần lượt 2,044 m và 1,719 m, với 0 và 55 điểm trong box. Cần xem Side/Front và bối cảnh trước khi chốt mã lỗi.
 - **Lo2, job 17.** Trung vị độ lệch theo trục x giữa điểm LiDAR trong box và tâm box Car là +0,658 m ở `s01f05` và −0,941 m ở `s01f44`. Chọn hai frame trái dấu để kiểm cờ L-XY trước khi cân nhắc dịch đồng loạt. Ca `s01f05/p5` là Cyclist có đáy cao hơn nền ước lượng 1,144 m và 12 điểm trong box, cần kiểm riêng.
 
-P1 xác nhận lo1–lo2 dùng bản gốc của gói chính thức, tương ứng job 16 và 17 trên máy chung. `origin/main` ghi 28/40 lượt audit. Trên commit `35a0c68` của P2, 10 dòng `opened=Y` ở lo3 có đúng cùng định danh với 10 dòng QC lo3. Báo cáo P2 mô tả lượt xem này là QC, vốn nằm ngoài ngân sách audit. P1/P2 cần xác nhận có lượt audit riêng cho các box đó hay chỉ có lượt QC trước khi tính ngân sách: còn 12 lượt theo `main`, hoặc còn 2 nếu xác nhận cả 10 là lượt audit riêng. Ưu tiên hai Car `s01f05/p2` và `s01f44/p7` ở lo2. Commit của P2 chưa ghi kết quả kiểm lo1–lo2.
+P1 xác nhận lo1–lo2 dùng bản gốc của gói chính thức, tương ứng job 16 và 17 trên máy chung. `origin/main` ghi 28/40 lượt audit. Trên commit `35a0c68` của P2, 10 dòng `opened=Y` ở lo3 có đúng cùng định danh với 10 dòng QC lo3. Báo cáo P2 mô tả lượt xem này là QC, vốn nằm ngoài ngân sách audit. P1/P2 cần xác nhận có lượt audit riêng cho các box đó hay chỉ có lượt QC trước khi tính ngân sách: còn 12 lượt theo `main`, hoặc còn 2 nếu xác nhận cả 10 là lượt audit riêng. Hai Car `s01f05/p2` và `s01f44/p7` ở lo2 là ca đối chiếu dự phòng. `day25/P2-review` tại `0f06d6e` chỉ có kết quả lo3, chưa có bàn giao kiểm lo1–lo2.
 
-CVAT dùng chung tại `127.0.0.1:8088/jobs` từ phiên này báo `ERR_CONNECTION_REFUSED`. CVAT cá nhân `localhost:8080` tải được trang task nhưng job 63 (task 60) chỉ hiện “Connecting...” và trả 503; task cục bộ 58 là bản lo4 gốc, chưa xác minh khớp `ket-qua/lo4_fixed.json`. Vì vậy chưa xem được box nào trên bản lo4 sửa hoặc lo1–lo2, và không ghi thêm lượt audit/QC. Khi CVAT hoạt động, bắt đầu QC job 22 tại `s02f27/p15` (shape 2189), rồi chỉ chấm sau khi xác nhận box trên đúng phiên bản sửa.
+CVAT dùng chung tại `127.0.0.1:8088/jobs` từ phiên này báo `ERR_CONNECTION_REFUSED`. Trong phiên kiểm trước, CVAT cá nhân `localhost:8080` tải được trang task nhưng job 63 (task 60) chỉ hiện “Connecting...” và trả 503; task cục bộ 58 là bản lo4 gốc, chưa xác minh khớp `ket-qua/lo4_fixed.json`. Vì vậy chưa xem được box nào trên bản lo4 sửa hoặc lo1–lo2, và không ghi thêm lượt audit/QC. Khi CVAT hoạt động, bắt đầu QC job 22 tại `s02f27/p15` (shape 2189), rồi chỉ chấm sau khi xác nhận box trên đúng phiên bản sửa.
 
-Bổ sung từ P1 ở commit `adfe905`: độ lệch chiếu theo hướng từ cảm biến đến Car lo2 có trung vị −1,084 m trên 53 box đủ điểm, cùng dấu ở cả sáu frame dù độ lệch theo trục x đổi dấu. Cần kiểm mặt xe hướng về cảm biến trước khi kết luận L-XY. P1 ưu tiên `s01f05/p6` và `s01f44/p29`. Tôi đối chiếu tệp gốc: hai box có tâm x/y lần lượt là −31,760/33,065 m và 8,479/2,766 m, chứa 21 và 958 điểm. Đây là thông tin để định vị, chưa có lượt mở hai box này.
+Bổ sung từ P1 ở commit `adfe905`: độ lệch chiếu theo hướng từ cảm biến đến Car lo2 có trung vị −1,084 m trên 53 box đủ điểm, cùng dấu ở cả sáu frame dù độ lệch theo trục x đổi dấu. Cần kiểm mặt xe hướng về cảm biến trước khi kết luận L-XY. Bản đối chiếu của P1 cũng lệch về cảm biến ở lo1 (−0,706 m) và lo3 (−0,908 m). Ưu tiên hai box P1 nêu cho lượt kiểm L-XY `s01f05/p6` và `s01f44/p29`. Số đo từ tệp gốc trong báo cáo P3 cho thấy hai box có tâm x/y lần lượt là −31,760/33,065 m và 8,479/2,766 m, chứa 21 và 958 điểm. Đây là thông tin để định vị. Khi có bàn giao vòng 2 và đủ hai lượt audit, xem hai ca này trước để phân biệt dịch tâm thật với LiDAR chủ yếu thu mặt gần cảm biến. Nếu ngân sách nhóm chỉ còn hai lượt, dùng cả hai ở lo2 và ghi lo1 chờ thêm bằng chứng.
 
-Job 15 được ghi trong hồ sơ của bộ Data-VF tự chia trước khi nhóm chuyển sang gói chính thức. Mẫu cũ gồm 12 box trên năm frame `s01f54`, `s03f07`, `s04f16`, `s05f03` và `s05f44`. Các frame này không trùng với mẫu QC lo4 hiện tại. Đã đối chiếu lại đủ 11 định danh và mã băm hiện hành với `data/lo4/prelabel.json`. Nếu P1 yêu cầu quay lại bản ở job 15, cần xác nhận tệp cuối và mẫu tương ứng trước khi chấm.
+Job 15 được ghi trong hồ sơ của bộ Data-VF tự chia trước khi nhóm chuyển sang gói chính thức. Mẫu cũ gồm 12 box trên năm frame `s01f54`, `s03f07`, `s04f16`, `s05f03` và `s05f44`. Các frame này không trùng với mẫu QC lo4 hiện tại. Mười một định danh xuất hiện ở cả hai mẫu của gói chính thức, nhưng mã băm của bản gốc và bản sửa khác nhau. Nếu P1 yêu cầu quay lại bản ở job 15, cần xác nhận tệp cuối và mẫu tương ứng trước khi chấm.
 
 ## Task kiểm cục bộ
 
