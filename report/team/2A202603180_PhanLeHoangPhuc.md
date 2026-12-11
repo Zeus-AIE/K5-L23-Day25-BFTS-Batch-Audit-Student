@@ -31,7 +31,7 @@ Thu hồi kết luận “10 OK” và “5 E6 + 5 E2 đã QC final” trước 
 
 - E6 (5): s01f33/p23 (pp_id802: bụi cây), s03f45/p19 (203), s03f45/p31 (361), s03f45/p33 (405), s05f24/p1 (871). Các box này được P2 xác nhận là box ảo.
 - OK (4): s03f45/p41 (752: xe thật; lún khoảng 0.10m), s04f59/p5 (792), s04f59/p14 (817), s05f24/p22 (461).
-- Chờ đo (1): s03f14/p11 (264). P2 xác nhận xe thật, khoảng 10 điểm, gần mốc 50m, box ôm xe và đúng hướng nhưng đáy cao khoảng 0.30m. Ước lượng sát ngưỡng chưa đủ chốt E2 hoặc OK; cần đo bán kính và đáy-nền chính xác.
+- Thiếu bằng chứng nền (1): s03f14/p11 (264). P2 xác nhận xe thật, box ôm xe và đúng hướng; đáy lơ lửng ước lượng khoảng 0.30m. Đã tính từ bản final: tâm XY cách gốc 49.936614m (trong 50m), baseZ=-1.930050m, 8 điểm LiDAR trong box. Vành quanh footprint mở rộng 4m chỉ có 7 điểm, dưới ngưỡng tối thiểu 12 của LotContext.ground_z trong src/batch_checks.py nên ground_z=None; chưa có độ lệch đáy–nền đáng tin để chốt E2 hoặc OK. P1 cần xác minh nền trực tiếp trước khi chốt.
 
 Đã xem 10/10 mẫu, mới chốt 9/10; không báo QC hoàn tất khi dòng còn lại chưa có kết luận. Đây là QC T6 ngân sách riêng, không thêm vào audit_log 40 lượt. Bản 85 box không dùng chấm các mẫu này.
 
@@ -39,10 +39,10 @@ Thu hồi kết luận “10 OK” và “5 E6 + 5 E2 đã QC final” trước 
 
 1. Lỗi cả lô cần bằng chứng lặp trong class ở nhiều frame và so với lô đối chiếu; thay đổi một Truck lo2 chưa đủ kết luận lỗi cả lô.
 2. Giữ phép sửa cần số đo trước–sau và P3 kiểm ít nhất hai box khác. Chỉnh Truck đã có số đo nhưng đang chờ xác minh, chưa tự quyết giữ bản final cho nhóm.
-3. Nếu chỉ xem được 7 box QC, ghi thiếu mẫu và Hold theo hướng dẫn; không suy ra OK cho mẫu chưa kiểm. Với lo3 đã đối chiếu đúng phiên bản 183 box nhưng còn một mẫu sát ngưỡng cần đo; chưa thể đóng QC.
+3. Nếu chỉ xem được 7 box QC, ghi thiếu mẫu và Hold theo hướng dẫn; không suy ra OK cho mẫu chưa kiểm. Với lo3 đã đối chiếu đúng phiên bản 183 box nhưng còn một mẫu không đủ điểm nền để đo; chưa thể đóng QC.
 
 ## Việc còn chờ người khác
 
 - P3 xác minh vòng 3 lo1–lo2, đặc biệt Truck s01f05/p8 và ít nhất hai box đối chứng; đối soát nhật ký và ngân sách.
-- P2/P1 đo lại lo3 s03f14/p11 (pp_id264) để chốt dòng QC còn trống; P1 nhận kết quả 5 E6 / 4 OK / 1 chờ đo. QC lo1–lo2 vẫn do P1 phụ trách.
+- P1 xác minh nền trực tiếp ở lo3 s03f14/p11 (pp_id264) để chốt dòng QC còn trống; P1 nhận kết quả 5 E6 / 4 OK / 1 thiếu bằng chứng nền. P2 đã hoàn tất kiểm 10 mẫu và bổ sung các số đo tính được; không tự điền OK khi chưa có nền. QC lo1–lo2 vẫn do P1 phụ trách.
 - P1 cập nhật báo cáo nhóm, quyết định, lock-d25 và submit-d25 sau khi đủ bằng chứng; P2 không tự tạo lock/submit.

@@ -22,3 +22,7 @@ Task 46/job 45 là bản đề xuất chỉnh tay 85 box, vẫn được giữ n
 ## Trạng thái
 
 Đã xác minh phiên bản và ánh xạ mẫu bằng API. P2 đã kiểm lại 10/10 mẫu trên task mới qua các xác nhận trong chat: 5 E6, 4 OK, 1 chờ đo (s03f14/p11, pp_id264, đáy-nền khoảng +0.30m và tâm gần 50m). Chưa chốt đủ 10/10. P2 kiểm trực tiếp LiDAR/Side/Front và camera khi cần, ghi OK hoặc lỗi thực tế; không sửa hình học trong khi chấm mẫu đã chốt. Nếu cần sửa, chuyển thành đề xuất cho P1 chốt và rút lại mẫu. Chỉ điền code/level sau khi có bằng chứng; thay đổi Z không tự chứng minh E2.
+
+## Số đo bổ sung pp_id264
+
+Bản final s03f14/p11: rXY=49.936614m (trong 50m); baseZ=-1.930050m; 8 điểm trong box. Vành quanh footprint mở rộng 4m chỉ có 7 điểm (<12 tối thiểu), nên hàm ground_z trả None. Không sử dụng một percentile từ 7 điểm làm nền thật và không chốt E2/OK từ kết quả này. P1 cần xác minh nền; kết quả tổng hiện là 5 E6, 4 OK, 1 thiếu bằng chứng nền. Không sửa hoặc xoá box trong đợt QC này.
