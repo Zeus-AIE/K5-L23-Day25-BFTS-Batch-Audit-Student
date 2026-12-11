@@ -4,7 +4,7 @@
 
 Đã nhập 28 lượt audit từ P3, P4 và P5, còn 12 lượt. Dùng ba phép sửa P4 đã có lượt kiểm trước–sau và đã tái kiểm thay đổi trên tệp: lo3 xoay 38 Cyclist 180°, lo4 co giãn 135 Car giữ đáy và lo6 hạ 192 box 0,45 m. Báo cáo chạy lại cho 403 cờ box, giảm từ 516.
 
-Mẫu hiện hành ghi 9/60 lượt QC hợp lệ, đều của P4 cho lo5. P3 đã chấm 11 box lo4 trên bản gốc; cần xem lại trên bản sửa lo4 vì mã băm đã đổi. Lượt sửa và xóa thủ công của P5 được ghi trong nhật ký như bằng chứng từ bản thử riêng. Các tệp sửa được chọn hiện giữ nguyên số lượng box.
+Mẫu hiện hành có 21/60 lượt QC hợp lệ, gồm 9 box lo5 của P4 và 12 box lo6 của P5. Lo5 có 5 box E6 mức nặng. Lo6 có 1 box E2 mức nặng và 5 box E2 mức chính. P3 đã chấm 11 box lo4 trên bản gốc; cần xem lại trên bản sửa lo4 vì mã băm đã đổi. Lượt sửa và xóa thủ công của P5 được ghi trong nhật ký như bằng chứng từ bản thử riêng. Các tệp sửa được chọn hiện giữ nguyên số lượng box.
 
 Để QC bản sửa, trên máy chung dùng job 25 (lo3), 22 (lo4) và 23 (lo6). Trên máy P4, các job tương ứng là 33, 34 và 35. Đã đối chiếu mẫu hiện hành với cuboid trên máy chung.
 
