@@ -11,7 +11,7 @@ Tôi phụ trách CVAT, nhật ký audit và nhật ký sửa, đồng thời th
 | Vòng 1 · lo4     | Đã đọc báo cáo sàng lọc, mở 3 box ưu tiên và cập nhật TK-2.                                                                                  |
 | Vòng 2 · lo3     | Đã mở 2 box trên task P3 cục bộ và đối chiếu số liệu bản sửa P4. Ảnh camera ở task P3 chưa đủ rõ để tự xác nhận hướng; P3 chưa sửa hình học. |
 | Vòng 3 · lo1–lo2 | P1 đã xác nhận dùng bản gốc job 16–17. Chưa mở box vì CVAT dùng chung không kết nối, CVAT cục bộ trả 503 ở trang job. |
-| QC · lo4         | Đã chấm 11/11 box trên bản gốc job 19. Mẫu hiện hành trên bản sửa job 22 còn 0/11 dòng được chấm; chưa xác minh được bản cục bộ tương ứng. |
+| QC · lo4         | Đã chấm 11/11 box trên bản gốc job 19. Đã nhập bản sửa vào task 62 cục bộ. Mẫu hiện hành còn 0/11 dòng được chấm. |
 | Nhật ký và sửa   | Đã ghi 5 lượt audit: 3 lo4 và 2 lo3. P3 chưa thay đổi hình học.                                                                              |
 
 ## Audit lo4 và cập nhật TK-2
@@ -30,7 +30,7 @@ Cả ba lượt đều được ghi với `reviewer=P3` và `opened=Y`. Tôi gi�
 
 Tôi chấm đủ 11 dòng có mã băm khớp với bản lo4 gốc của gói chính thức. Kết quả gồm **9 E3** (8 Car và 1 Cyclist), **1 E2** (Pedestrian) và **1 OK** (Cyclist). Với box chỉ có 0–1 điểm LiDAR, tôi giữ ghi chú về mật độ điểm và để ngỏ khả năng E6. [Mẫu QC](../../ket-qua/qc.csv)
 
-Kết quả QC của bản gốc lo4 được lưu trong lịch sử nhánh P3. Trên `origin/main` hiện tại (`172b1ac`), P1 đã tích hợp cả 5 lượt audit của tôi và rút lại mẫu QC theo tệp cuối. Job 22 chứa bản lo4 đã sửa. Mẫu hiện hành vẫn có 11 box lo4 nhưng mã băm hình học đã đổi và cả 11 dòng còn trống. Cần xem từng box trên job 22 trước khi điền kết quả. [Bảng định vị mẫu hiện hành](qc_cvat_official.md)
+Kết quả QC của bản gốc lo4 được lưu trong lịch sử nhánh P3. `main` tại `adfe905` đã có cả 5 lượt audit của tôi và 31/60 kết quả QC của nhóm. Mẫu lo4 hiện hành gồm 11 box trên bản sửa job 22, cả 11 dòng còn trống. Tôi đã đối chiếu mã băm của tất cả 11 dòng với tệp dùng để nhập vào task 62 cục bộ. Nhật ký nhập ghi đủ 170 cuboid. API task 62 vẫn yêu cầu đăng nhập trong phiên kiểm tra này. Box đầu tiên cần xem là `s02f27/p15`, `pp_id=143` trên task cục bộ hoặc shape 2189 trên job 22 của nhóm. [Bảng định vị mẫu hiện hành](qc_cvat_official.md)
 
 ## Đối chiếu vòng 2 và vòng 3
 
@@ -51,7 +51,7 @@ P1 xác nhận lo1–lo2 dùng bản gốc của gói chính thức, tương ứ
 
 CVAT dùng chung tại `127.0.0.1:8088/jobs` từ phiên này báo `ERR_CONNECTION_REFUSED`. CVAT cá nhân `localhost:8080` tải được trang task nhưng job 63 (task 60) chỉ hiện “Connecting...” và trả 503; task cục bộ 58 là bản lo4 gốc, chưa xác minh khớp `ket-qua/lo4_fixed.json`. Vì vậy chưa xem được box nào trên bản lo4 sửa hoặc lo1–lo2, và không ghi thêm lượt audit/QC. Khi CVAT hoạt động, bắt đầu QC job 22 tại `s02f27/p15` (shape 2189), rồi chỉ chấm sau khi xác nhận box trên đúng phiên bản sửa.
 
-Nhánh P5 ở commit `3aca39c` còn có một bản lo4 khác từ job 37. Nhật ký P5 ghi đã chỉnh 3 box và xóa 16 box ở `s02f06` sau bước co giãn. Kết quả QC 11 box của tôi gắn với bản gốc job 19. Nếu nhóm chọn bản job 22 hoặc job 37, cần lấy lại mẫu trên đúng tệp được chốt.
+Bổ sung từ P1 ở commit `adfe905`: độ lệch chiếu theo hướng từ cảm biến đến Car lo2 có trung vị −1,084 m trên 53 box đủ điểm, cùng dấu ở cả sáu frame dù độ lệch theo trục x đổi dấu. Cần kiểm mặt xe hướng về cảm biến trước khi kết luận L-XY. P1 ưu tiên `s01f05/p6` và `s01f44/p29`. Tôi đối chiếu tệp gốc: hai box có tâm x/y lần lượt là −31,760/33,065 m và 8,479/2,766 m, chứa 21 và 958 điểm. Đây là thông tin để định vị, chưa có lượt mở hai box này.
 
 Job 15 được ghi trong hồ sơ của bộ Data-VF tự chia trước khi nhóm chuyển sang gói chính thức. Mẫu cũ gồm 12 box trên năm frame `s01f54`, `s03f07`, `s04f16`, `s05f03` và `s05f44`. Các frame này không trùng với mẫu QC lo4 hiện tại. Đã đối chiếu lại đủ 11 định danh và mã băm hiện hành với `data/lo4/prelabel.json`. Nếu P1 yêu cầu quay lại bản ở job 15, cần xác nhận tệp cuối và mẫu tương ứng trước khi chấm.
 
