@@ -13,4 +13,17 @@ Seed QC BFTS. Mẫu dùng các bản sửa lo3, lo4, lo6 của P4 và pre-label 
 
 Chốt bảng quyết định và nguyên nhân gốc sau khi nhập nốt kết quả QC. Các chỉnh lẻ và lượt xóa của P5 trên lo4/lo6 được giữ để tham khảo trong nhánh P5, chờ đối chiếu độc lập phạm vi xóa.
 
+## Đề xuất của P1 trước khi khóa bài
+
+| Lô | Tệp đang chọn | Đề xuất | Căn cứ và điều kiện chốt |
+| --- | --- | --- | --- |
+| lo1 | Pre-label gốc, job 16 | Hold | Chờ 10 lượt QC và kết quả vòng 3. Chưa có cờ cấp lô từ script. |
+| lo2 | Pre-label gốc, job 17 | Hold | Chờ 8 lượt QC. Lệch tâm Car theo x đổi dấu, còn hướng lệch về cảm biến lặp trên sáu frame. Kiểm biên vật trước khi quy nguyên nhân cho dịch tâm. |
+| lo3 | lo3_fixed.json, job 25 | Rework | P2 ghi 5 E6 nặng trong 9 lượt hợp lệ sau sửa L-YAW, nguyên nhân sơ bộ là model. Còn s03f14/p11 thiếu bằng chứng nền. |
+| lo4 | lo4_fixed.json, job 22 | Hold | Đã sửa L-SIZE, 5 mẫu hiện có 2 OK, 2 E3 nhẹ và 1 E2 chính. Chờ 6 lượt QC do P1 tiếp quản. |
+| lo5 | Pre-label gốc, job 20 | Rework | 5/9 box là E6 nặng, gồm xe ego và vật tĩnh. Nguyên nhân sơ bộ là model, theo TK-4. |
+| lo6 | lo6_fixed.json, job 23 | Rework | 6/12 box vẫn có E2 mức chính hoặc nặng sau dịch. Lỗi cao độ còn lặp. Nguồn độ lệch cần phân xử trước khi ghi nguyên nhân gốc. |
+
+Hold ở đây là trạng thái tạm trong khi bổ sung bằng chứng. Đối chiếu các lỗi lẻ với những lô cùng model trước khi chốt đề xuất Rework lo3 và lo5 theo quy tắc của README.
+
 Task 46/job 45 của P2 có chỉnh tay và xóa box. Chưa có bản xuất để xác minh và chọn làm tệp chung. Job 25 trên máy chung là bản dùng để chấm 10 mẫu lo3 hiện hành. P2 báo đã kiểm 333 box trong phạm vi ở lo1–lo2 nhưng chưa có số lượt mở riêng, nên 28/40 chỉ là số đã ghi trong nhật ký.
