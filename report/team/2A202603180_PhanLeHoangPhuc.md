@@ -10,7 +10,7 @@ P2 phụ trách kiểm lo3 và các vòng đổi lô theo `TEAM.md`. Trong lư�
 
 Đã kiểm đủ 10/10 mẫu: `s01f33/p23`, `s03f14/p11`, `s03f45/p19`, `s03f45/p31`, `s03f45/p33`, `s03f45/p41`, `s04f59/p5`, `s04f59/p14`, `s05f24/p1`, `s05f24/p22`.
 
-Kết luận: cả 10 box đều **OK**. Không phát hiện E1–E8, không cần thêm, xoá hoặc sửa hình học; không có thay đổi hình học sau khi rút mẫu.
+Kết luận: 5 box ảo được xoá với mã `E6`; 5 box còn lại được chỉnh cao độ theo nền LiDAR với mã `E2`. Không ghi nhận box thiếu hoặc sai class trong mẫu này.
 
 ## Nhật ký cá nhân
 
@@ -19,8 +19,8 @@ Kết quả sàng lọc tự động chỉ được dùng để chọn ca kiểm
 ## Exit ticket
 
 1. Lỗi cả lô cần có dấu hiệu lặp trong cùng class và khác rõ so với lô đối chiếu; một box sai riêng lẻ chưa đủ kết luận lỗi cả lô.
-2. Chỉ giữ một phép sửa khi có số đo trước–sau và kiểm lại ít nhất hai box khác; trong 10 mẫu lo3 lần này không có sửa hình học cần giữ hoặc hoàn tác.
-3. QC lo3 đã hoàn tất 10/10 mẫu với kết quả OK; P1 còn cần tổng hợp kết quả lo1–lo2 và chốt báo cáo nhóm.
+2. Chỉ giữ một phép sửa khi có số đo trước–sau và kiểm lại ít nhất hai box khác; các chỉnh sửa E2 trong lượt này được giữ sau khi đối chiếu lại nền LiDAR.
+3. QC lo3 đã hoàn tất 10/10 mẫu: 5 box E6 đã xoá, 5 box E2 đã chỉnh; P1 còn cần tổng hợp kết quả lo1–lo2 và chốt báo cáo nhóm.
 
 ## Việc còn chờ
 

@@ -17,16 +17,16 @@ lo2,s01f44,p30,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6
 lo2,s02f22,p8,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
 lo2,s05f28,p15,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
 lo2,s05f28,p21,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo3,s01f33,p23,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,"Đối chiếu LiDAR/Side/Front/camera; không phát hiện lỗi, không sửa hình học"
-lo3,s03f14,p11,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,"Đối chiếu LiDAR/Side/Front/camera; không phát hiện lỗi, không sửa hình học"
-lo3,s03f45,p19,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,"Đối chiếu LiDAR/Side/Front/camera; không phát hiện lỗi, không sửa hình học"
-lo3,s03f45,p31,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,"Đối chiếu LiDAR/Side/Front/camera; không phát hiện lỗi, không sửa hình học"
-lo3,s03f45,p33,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,"Đối chiếu LiDAR/Side/Front/camera; không phát hiện lỗi, không sửa hình học"
-lo3,s03f45,p41,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,"Đối chiếu LiDAR/Side/Front/camera; không phát hiện lỗi, không sửa hình học"
-lo3,s04f59,p5,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,"Đối chiếu LiDAR/Side/Front/camera; không phát hiện lỗi, không sửa hình học"
-lo3,s04f59,p14,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,"Đối chiếu LiDAR/Side/Front/camera; không phát hiện lỗi, không sửa hình học"
-lo3,s05f24,p1,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,"Đối chiếu LiDAR/Side/Front/camera; không phát hiện lỗi, không sửa hình học"
-lo3,s05f24,p22,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,"Đối chiếu LiDAR/Side/Front/camera; không phát hiện lỗi, không sửa hình học"
+lo3,s01f33,p23,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E6,nang,"Box ảo, đã xoá sau khi đối chiếu LiDAR/camera"
+lo3,s03f14,p11,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E6,nang,"Box ảo, đã xoá sau khi đối chiếu LiDAR/camera"
+lo3,s03f45,p19,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E6,nang,"Box ảo, đã xoá sau khi đối chiếu LiDAR/camera"
+lo3,s03f45,p31,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E6,nang,"Box ảo, đã xoá sau khi đối chiếu LiDAR/camera"
+lo3,s03f45,p33,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E2,chinh,"Đã hạ box theo nền LiDAR"
+lo3,s03f45,p41,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E2,chinh,"Đã chỉnh cao độ box theo nền LiDAR"
+lo3,s04f59,p5,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E2,chinh,"Đã hạ box theo nền LiDAR"
+lo3,s04f59,p14,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E2,chinh,"Đã chỉnh cao độ box theo nền LiDAR"
+lo3,s05f24,p1,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E6,nang,"Box ảo, đã xoá sau khi đối chiếu LiDAR/camera"
+lo3,s05f24,p22,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,E2,chinh,"Đã chỉnh cao độ box theo nền LiDAR"
 lo4,s02f27,p15,Car,ccf9e14f6bfa142a7d9995b43ac1dbf5d80381f47ada3ce7ee0cf4b9b34cf732,,,,
 lo4,s03f52,p16,Cyclist,ccf9e14f6bfa142a7d9995b43ac1dbf5d80381f47ada3ce7ee0cf4b9b34cf732,,,,
 lo4,s03f52,p18,Pedestrian,ccf9e14f6bfa142a7d9995b43ac1dbf5d80381f47ada3ce7ee0cf4b9b34cf732,,,,
