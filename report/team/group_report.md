@@ -70,6 +70,23 @@ Kiểm mỗi bản thử trên ít nhất hai box khác trước khi chọn tệ
 
 ## Việc đang chờ
 
+### P1 tiếp quản phần P3
+
+P1 tiếp quản 6 mẫu QC còn lại của lo4 trên bản sửa job 22 và vòng 3 lo1–lo2. Giữ 5 lượt chấm đã được P3 xác nhận. Lo2 dùng hình học gốc, nên không còn bước duyệt bản chỉnh Truck trên máy P2.
+
+Kiểm độ nhạy của ước lượng nền trên 6 mẫu lo4 chưa chấm. Bảng dùng trung vị thấp của vùng lân cận theo quy tắc phân vị 5% của script, với vành mở rộng 1, 2 và 4 m. Dấu “—” nghĩa là không đủ điểm hỗ trợ nền. Số đo dùng để chọn góc kiểm trong CVAT.
+
+| Frame / box | Điểm trong box | Đáy − nền ở 1 m | 2 m | 4 m | Cần xác minh |
+| --- | ---: | ---: | ---: | ---: | --- |
+| s02f27/p15 | 44 | — | — | −0,080 | Xe bị che hay box ma |
+| s03f52/p16 | 93 | −0,257 | −0,098 | +0,077 | Class, hướng và biên Cyclist |
+| s03f52/p20 | 189 | −0,175 | −0,173 | −0,169 | Vật thật và biên xe |
+| s03f52/p37 | 91 | −0,132 | −0,133 | −0,132 | Thân xe và điểm ở hai đầu box |
+| s04f07/p5 | 67 | — | — | +0,088 | Chọn lại đúng box và kiểm biên xe |
+| s05f09/p12 | 26 | — | +0,290 | +0,323 | Mặt đường thật vì số đo nằm hai phía ngưỡng E2 |
+
+P1 sẽ dùng các kết quả kiểm trực quan để hoàn tất QC. Cột mã lỗi và mức độ vẫn để trống cho các ca chưa xác minh.
+
 - Ghi kết quả mở audit và lý do giữ hoặc loại phép sửa. Ngân sách hiện hành 40 lượt.
 - Chấm 60 box trên phiên bản nhóm chốt. Nếu chọn bản đã sửa, rút mẫu lại từ tệp cuối với seed BFTS.
 - Các nhánh day25/P2-review đến P5-review được giữ nguyên. P5 đã có phân tích định lượng trên gói chính thức. Khi cập nhật báo cáo cá nhân, thay bằng chứng còn phụ thuộc bộ cũ bằng quan sát trên các job 16–21 hoặc 22–23 theo phạm vi kiểm.
