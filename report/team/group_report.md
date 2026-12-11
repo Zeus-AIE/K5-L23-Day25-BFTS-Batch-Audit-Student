@@ -100,6 +100,8 @@ Kết quả các ca sau lượt đối chiếu cuối được ghi trong qc.csv,
 
 ## Kết quả chốt hồ sơ
 
+P1 thông báo cả năm thành viên đã đồng ý giữ kết quả QC hiện hành và các phán quyết đã khóa. Đây là xác nhận thống nhất kết quả ở cấp nhóm. Người quan sát, phương pháp đối chiếu và giới hạn bằng chứng của từng ca vẫn theo nhật ký QC. Phiếu tái kiểm thủ công là tài liệu chuẩn bị nếu cần đối chiếu lại.
+
 Nhóm thống nhất giữ các phán quyết tại `lock-d25`. Lo2 Hold. Lo1, lo3, lo4, lo5 và lo6 Rework. Bảng QC đủ 60 mẫu và có ghi giới hạn bằng chứng ở các ca độ tin cậy thấp. Nhật ký ghi 28 lượt mở có chứng từ, còn tổng lượt thực tế chưa xác định do thiếu nhật ký lo1–lo2.
 
 Điểm nhóm từng bỏ sót là Car lo4 cùng nhỏ ở nhiều chiều dù độ lệch từng chiều chưa chạm ngưỡng 15%. Nhóm kiểm lại bằng Bảng 4.3 trên sáu frame và đối chiếu ảnh chiếu trước–sau trên các box khác. Phép co giãn làm tỷ lệ đạt kích thước tăng từ 0% lên 57%, nhưng QC vẫn phát hiện 4/11 box ma. [Slide tổng kết](../../ket-qua/present.pdf)
