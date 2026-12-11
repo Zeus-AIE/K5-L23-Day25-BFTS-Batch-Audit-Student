@@ -9,8 +9,8 @@ Tôi phụ trách CVAT, nhật ký audit và nhật ký sửa, đồng thời th
 | Phần việc | Trạng thái |
 | --- | --- |
 | Vòng 1 · lo4 | Đã đọc báo cáo sàng lọc, mở 3 box ưu tiên và cập nhật TK-2. |
-| Vòng 2 · lo3 | Chưa có lượt mở box hoặc kết quả xác minh của P3 trong nhật ký. |
-| Vòng 3 · lo1–lo2 | Chưa có kết quả xác minh sau sửa của P3 trong nhật ký. |
+| Vòng 2 · lo3 | Đã đối chiếu bản sửa của P4 với 183 box gốc. Còn chờ P3 mở box trực tiếp. |
+| Vòng 3 · lo1–lo2 | Đã sàng lọc từ LiDAR cục bộ để chọn ca. Chưa có bản sửa lo1–lo2 trong các nhánh đã kiểm, và P3 chưa xác minh trực tiếp. |
 | QC · lo4 | Đã chấm 11/11 box trên bản pre-label chính thức ở job 19. Kết quả có trên nhánh P3 và đang chờ P1 tổng hợp vào `main`. |
 | Nhật ký và sửa | Đã ghi 3 lượt audit. P3 chưa thay đổi hình học. |
 
@@ -31,6 +31,16 @@ Cả ba lượt đều được ghi với `reviewer=P3` và `opened=Y`. Tôi gi�
 Tôi chấm đủ 11 dòng có mã băm khớp với bản lo4 gốc của gói chính thức. Kết quả gồm **9 E3** (8 Car và 1 Cyclist), **1 E2** (Pedestrian) và **1 OK** (Cyclist). Với box chỉ có 0–1 điểm LiDAR, tôi giữ ghi chú về mật độ điểm và để ngỏ khả năng E6. [Mẫu QC](../../ket-qua/qc.csv)
 
 Nhánh P3 đã ghi kết quả audit và QC tại commit `1598fe7`. Tại thời điểm đối chiếu với `origin/main` ở commit `0a4de1b`, nhật ký audit trên `main` còn trống và 11 dòng lo4 vẫn chưa có kết quả chấm. Nếu P1 chốt bản sửa ở job 22, cần xác nhận tệp cuối, rút lại mẫu và chấm theo phiên bản mới. Trước vòng kiểm tiếp theo, cần đối chiếu tổng lượt đã mở sau khi nhóm hợp nhất nhật ký.
+
+## Đối chiếu vòng 2 và vòng 3
+
+- **Lo3, job gốc 18.** Bản sàng lọc trên `main` không có cờ cấp lô. Nhật ký P4 ở commit `63952ce` ghi nhận hai ca Cyclist ngược hướng ở `s03f45/p2` và `s05f12/p4`, cùng hai ca kiểm sau sửa `s05f24/p9` và `s05f24/p30`. Tôi đối chiếu bản xuất của P4 với pre-label gốc theo frame và vị trí box. Cả hai bản có 183 box. Đúng 38 Cyclist trên 6 frame đổi yaw 180°, tâm và kích thước giữ nguyên, 145 box còn lại giữ nguyên. Đây là căn cứ để ưu tiên kiểm L-YAW dù script ban đầu không gắn cờ. Các quan sát camera trong nhật ký thuộc P4.
+- **Lo1, job 16.** Chọn `s03f21/p9` và `s05f39/p21` để kiểm riêng từng box Car. Đáy cao hơn nền ước lượng lần lượt 2,044 m và 1,719 m, với 0 và 55 điểm trong box. Cần xem Side/Front và bối cảnh trước khi chốt mã lỗi.
+- **Lo2, job 17.** Trung vị độ lệch theo trục x giữa điểm LiDAR trong box và tâm box Car là +0,658 m ở `s01f05` và −0,941 m ở `s01f44`. Chọn hai frame trái dấu để kiểm cờ L-XY trước khi cân nhắc dịch đồng loạt. Ca `s01f05/p5` là Cyclist có đáy cao hơn nền ước lượng 1,144 m và 12 điểm trong box, cần kiểm riêng.
+
+CVAT trên máy này từ chối kết nối ở cả cổng 8080 và 8088 trong lần kiểm tra này. Tôi chưa thêm lượt mở audit cho ba lô trên. Sau khi fetch, các nhật ký trên nhánh P3, P4 và P5 lần lượt ghi 3, 15 và 8 lượt. Tổng 26 lượt đã thấy trên ba nhánh là số đối chiếu tạm thời trước khi P1 gom toàn bộ nhật ký.
+
+Nhánh P5 ở commit `3aca39c` còn có một bản lo4 khác từ job 37. Nhật ký P5 ghi đã chỉnh 3 box và xóa 16 box ở `s02f06` sau bước co giãn. Kết quả QC 11 box của tôi gắn với bản gốc job 19. Nếu nhóm chọn bản job 22 hoặc job 37, cần lấy lại mẫu trên đúng tệp được chốt.
 
 ## Exit ticket
 
