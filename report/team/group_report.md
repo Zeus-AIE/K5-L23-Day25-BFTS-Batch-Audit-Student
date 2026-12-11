@@ -5,7 +5,7 @@ Nhóm BFTS · lớp 23A. [Phân công và lịch đổi vòng](../../TEAM.md)
 
 ## Chuẩn bị
 
-- T1 chọn frame `s02f15`. So với Day 24 v1, pre-label có 7 box giữ, 5 box sửa, 6 box xóa, công sửa 4,30. [Số đo và việc còn lại của T1](../../ket-qua/prelabel_report.md)
+- T1 xử lý tự động mười box đầu trên frame `s02f15` theo bản v1 đã qua kiểm ở Day 24 và xuất lại từ CVAT job 14. Công sửa cho lượt T1 là 1,50. Chênh lệch với v1 giảm từ 4,30 xuống 2,80. [Số đo T1](../../ket-qua/prelabel_report.md)
 - T2 dành 18 lượt điều tra, 12 lượt xác minh và 10 lượt dự phòng. [Kế hoạch kiểm định](../../ket-qua/audit_plan.md)
 - T3 dùng 375 box PointPillars của Day 24 trên 30 frame Data-VF, chia xen kẽ sáu lô theo tên frame, mỗi lô năm frame. Nhóm dùng bộ tự chọn này cho Day 25. Kết quả ban đầu có 86 cờ box, gồm 83 E2, 2 E3 và 1 E6. [Báo cáo ban đầu](../../ket-qua/batch_report.json)
 
@@ -42,7 +42,7 @@ Lo6 hoàn tác phép dịch thử vì trung vị độ lệch tuyệt đối tă
 | lo1 | 8 | 8 | 5 | 60 |
 | lo2 | 9 | 9 | 5 | 52 |
 | lo3 | 10 | 10 | 5 | 67 |
-| lo4 | 11 | 11 | 5 | 80 |
+| lo4, bản đã sửa | 15 | 15 | 5 | 80 |
 | lo5 | 12 | 12 | 5 | 69 |
 | lo6 | 13 | 13 | 5 | 47 |
 
@@ -72,13 +72,13 @@ Hai phép dịch thử giữ nguyên công sửa theo Day 24 v1. Kết hợp v�
 
 Trong 60 box QC, 28 box ghép được và trong dung sai, 19 box ghép được nhưng vượt ít nhất một ngưỡng sửa, 13 box không có cặp đạt ngưỡng IoU. [Đối chiếu theo từng box](qc_day24_reference.md) dùng để ưu tiên kiểm và giữ nguyên phần chấm trong `qc.csv` cho người xem CVAT điền.
 
-Đã xác nhận và sửa riêng `lo4/s05f44/p3` bằng đối chiếu với nhãn Day 24 v1. Box Car ngắn hơn 0,714 m trước sửa; BEV IoU với box đã kiểm tăng từ 0,7931 lên 1,0000. Các box khác giữ nguyên. [Báo cáo chạy lại](../../ket-qua/batch_report_sau_sua.json) còn 85 cờ box và giữ hai cờ cấp lô ở lo3, lo6. Mẫu mới dùng `lo4_fixed.json`; job 11 vẫn là bản gốc. Nhật ký ghi 0 lượt mở và còn 40 lượt. [Bảng quyết định nháp](../../ket-qua/decision.md) chờ chẩn đoán và kết quả QC thực tế.
+Đã xác nhận và sửa riêng `lo4/s05f44/p3` bằng đối chiếu với nhãn Day 24 v1. Box Car ngắn hơn 0,714 m trước sửa; BEV IoU với box đã kiểm tăng từ 0,7931 lên 1,0000. Các box khác giữ nguyên. [Báo cáo chạy lại](../../ket-qua/batch_report_sau_sua.json) còn 85 cờ box và giữ hai cờ cấp lô ở lo3, lo6. Mẫu mới dùng `lo4_fixed.json` từ job 15, còn job 11 lưu bản gốc. Đã xác minh 60/60 box trong mẫu mới khớp duy nhất với cuboid CVAT ở các job hiện hành. Nhật ký ghi 0 lượt mở và còn 40 lượt. [Bảng quyết định nháp](../../ket-qua/decision.md) chờ chẩn đoán và kết quả QC thực tế.
 
 ## Bàn giao cho nhóm
 
 | Vai | Việc có thể tiếp tục |
 | --- | --- |
-| P1 | T1 trên s02f15. Sau khi các lô chốt tệp cuối, rút lại QC bằng seed BFTS và chia người chấm. |
+| P1 | Kiểm phần vật có thể bị bỏ sót trên T1 s02f15. Phân công người chấm mẫu QC seed BFTS. |
 | P2 | Đọc báo cáo theo vòng trong TEAM.md, kiểm giả thuyết và ghi số liệu cho từng lô. |
 | P3 | Điều phối task trên máy giữ lô và gom `audit_log.csv` cùng `fix_log.csv`. |
 | P4 | Kiểm lo3/lo6, chỉ đưa phép sửa đã xác minh vào bài nộp, rồi chạy lại báo cáo trên sáu lô. |

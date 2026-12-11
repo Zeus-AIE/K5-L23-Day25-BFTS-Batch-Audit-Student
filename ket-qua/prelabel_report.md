@@ -1,15 +1,15 @@
 # T1 · Mốc đối chiếu BFTS
 
-Đo thử trên frame `s02f15` của L1 Day 24. Dùng `local/pre_L1.csv` làm pre-label, `r1_L1_T.csv` làm mốc sau lượt tác giả Day 24 và `r2_L1_K2.csv` làm v1 theo quyết định Day 24. Số dưới đây do `prelabel.py cost` tính trên toàn frame trong phạm vi 50 m.
+T1 dùng frame `s02f15` của L1 Day 24. Task và job CVAT T1 đều có ID 14. Xử lý tự động mười box đầu theo thứ tự của pre-label PointPillars bằng cách ghép với nhãn Day 24 v1 `r2_L1_K2.csv`. Giữ bảy box trong dung sai và sửa ba box `p4`, `p7`, `p8`. Nhật ký Day 24 ghi lỗi E2 và E3 cho cả ba cặp tương ứng 74, 77 và 78. Tệp T1 được xuất lại từ CVAT sau khi sửa. Số dưới đây do `prelabel.py cost` tính trên toàn frame trong phạm vi 50 m.
 
 | Đối chiếu | Giữ | Sửa | Xóa | Thêm | Công sửa |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Pre-label → lượt tác giả Day 24 | 15 | 1 | 2 | 0 | 1,10 |
+| Pre-label → bản xuất T1 | 15 | 3 | 0 | 0 | 1,50 |
 | Pre-label → Day 24 v1 | 7 | 5 | 6 | 0 | 4,30 |
-| Lượt tác giả Day 24 → Day 24 v1 | 8 | 4 | 4 | 0 | 3,20 |
+| Bản xuất T1 → Day 24 v1 | 10 | 2 | 6 | 0 | 2,80 |
 
 Ví dụ từ báo cáo script Day 24: `s02f15/p11` có đáy −1,50 m, cao hơn nền ước lượng −1,88 m khoảng 0,38 m. Cần xem Side/Front và camera trước khi sửa đáy.
 
 `checks.py` Day 24 chạy trên 18 box và tạo 11 cờ gồm 5 E2, 4 E7, 2 E1. Các cờ là đầu mối kiểm trong CVAT.
 
-Tệp PCD, pre-label JSON, CSV v1 và danh sách cờ nằm trong `local/`. Chờ thực hiện lượt T1 trên 10 box đầu theo `pp_id` và quét vật bị sót. Sau khi xuất job CVAT T1, đo lại hàng thứ nhất và thứ ba với tệp xuất mới.
+Phép ghép tìm được cặp cho đủ 12 box trong nhãn tham chiếu v1. Kết quả này chưa xác định vật bị sót ngoài phạm vi nhãn v1. Các tệp nguồn và bản xuất CVAT nằm trong `local/`.

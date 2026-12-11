@@ -7,7 +7,7 @@ Seed QC `BFTS`. Lệnh rút mẫu là `python scripts/qc_sample.py draw data --g
 | lo1 | Không có cờ cấp lô | 9 / 0 | Chờ audit và QC |
 | lo2 | Không có cờ cấp lô | 10 / 0 | Chờ audit và QC |
 | lo3 | L-Z, Cyclist; trung vị đáy trừ nền −0,317 m, n=9 | 9 / 0 | Chờ kiểm mặt đường và QC |
-| lo4 | Không có cờ cấp lô; đã sửa một box E3 và còn một cờ E3 | 12 / 0 | Chờ kiểm bản sửa trong CVAT và QC |
+| lo4 | Không có cờ cấp lô; đã sửa một box E3 và còn một cờ E3 | 12 / 0 | Bản sửa ở CVAT job 15; chờ QC |
 | lo5 | Không có cờ cấp lô | 10 / 0 | Chờ audit và QC |
 | lo6 | L-Z, Cyclist; trung vị đáy trừ nền +0,267 m, n=5 | 10 / 0 | Chờ kiểm mặt đường và QC |
 
