@@ -44,7 +44,7 @@
         "n_ground": 67,
         "median_base_minus_ground_m": 0.20891248397827145,
         "n_point_centers": 58,
-        "median_point_distance_m": 0.36643230202153587,
+        "median_point_distance_m": 0.3664323020215359,
         "median_point_xy_offset_m": [
           -0.17281239318847774,
           0.2166875762939462
@@ -710,9 +710,9 @@
         "median_base_m": -1.33985,
         "reference_base_m": -1.56,
         "n_ground": 56,
-        "median_base_minus_ground_m": 0.10466868381500238,
+        "median_base_minus_ground_m": 0.10466862421035761,
         "n_point_centers": 55,
-        "median_point_distance_m": 0.1365038750871655,
+        "median_point_distance_m": 0.13650387508716552,
         "median_point_xy_offset_m": [
           -0.004944260096549996,
           -0.0002395782470703267

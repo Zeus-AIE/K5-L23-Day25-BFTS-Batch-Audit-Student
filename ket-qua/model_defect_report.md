@@ -2,7 +2,7 @@
 
 ## 1. Tóm tắt
 
-Script đo 1060 box trong 50 m và ghi 516 cờ box. Cờ cấp lô ở lo2, lo4, lo5 và lo6 đang chờ xác minh. Hai phép sửa thử lo4/lo6 nằm cục bộ.
+Script đo 1.060 box trong 50 m và ghi 516 cờ box. P4 xác minh L-YAW ở lo3, L-SIZE ở lo4 và L-Z ở lo6. Ba phép sửa đã được tích hợp và báo cáo chạy lại còn 403 cờ. P4 bác bỏ L-Z ở lo5 khi đối chiếu ba ca Pedestrian được gắn trên thân cây.
 
 ## 2. Cờ theo lô, class và khoảng cách
 
@@ -79,4 +79,4 @@ Day 24 cho thấy ước lượng nền có thể dính bó vỉa hoặc tán c�
 
 ## 5. Chưa xem
 
-Chờ kiểm trực quan để phân biệt lỗi model, lỗi lặp cả lô và cảnh báo nhầm. Xem [TK-1](tickets/TK-1.md), [TK-2](tickets/TK-2.md) và [TK-3](tickets/TK-3.md).
+Còn chờ xác minh các tín hiệu ở lo2 và chấm đủ mẫu trên tệp cuối. Xem [TK-1 · độ cao lo6](tickets/TK-1.md), [TK-2 · kích thước lo4](tickets/TK-2.md), [TK-3 · hướng Cyclist lo3](tickets/TK-3.md) và [TK-4 · box ma lo5](tickets/TK-4.md).

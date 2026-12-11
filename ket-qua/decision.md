@@ -1,14 +1,14 @@
 # Quyết định BFTS · Bản nháp gói chính thức
 
-Seed QC BFTS. Mẫu được rút trên pre-label gốc của sáu lô chính thức. Nếu chọn tệp sửa, rút lại mẫu với tùy chọn --fixed ket-qua trước khi chấm.
+Seed QC BFTS. Mẫu được rút lại trên các bản sửa lo3, lo4, lo6 của P4 và pre-label gốc lo1, lo2, lo5. Đã đối chiếu mã băm và giữ 9 lượt chấm lo5 của P4. Lượt chấm lo4 của P3 thuộc bản gốc nên cần kiểm lại sau sửa.
 
 | Lô | Tín hiệu sàng lọc | Mẫu đã rút / đã chấm | Phán quyết |
 | --- | --- | ---: | --- |
-| lo1 | Không có cờ cấp lô | 10 / 0 | Chờ audit và QC |
+| lo1 | Không có cờ cấp lô | 10 / 0 | Chờ QC |
 | lo2 | L-SIZE và L-XY cần xác minh | 8 / 0 | Chờ audit và QC |
-| lo3 | Không có cờ cấp lô | 10 / 0 | Chờ audit và QC |
-| lo4 | L-SIZE Car cần xác minh | 11 / 0 | Chờ audit và QC |
-| lo5 | L-Z Pedestrian cần xác minh | 9 / 0 | Chờ audit và QC |
-| lo6 | L-Z nhiều class cần xác minh | 12 / 0 | Chờ audit và QC |
+| lo3 | P4 xác nhận L-YAW Cyclist và kiểm lại sau xoay 180° | 10 / 0 | Chờ QC bản sửa |
+| lo4 | P3/P4 xác nhận L-SIZE Car; P4 đã kiểm biên sau co giãn | 11 / 0 | Chờ QC bản sửa |
+| lo5 | P4 bác bỏ L-Z qua ba ca Pedestrian là cây. QC có 5/9 box ma E6 mức nặng | 9 / 9 | Đề xuất Rework (model), xem TK-4 |
+| lo6 | P4 xác nhận L-Z và kiểm sau dịch −0,45 m. Script vẫn còn cờ L-Z | 12 / 0 | Chờ QC bản sửa |
 
-Chốt căn cứ và nguyên nhân gốc sau khi có kết quả xem. Script chưa đủ bằng chứng để quyết định Release, Hold hoặc Rework.
+Chốt bảng quyết định và nguyên nhân gốc sau khi nhập nốt kết quả QC. Các chỉnh lẻ và lượt xóa của P5 trên lo4/lo6 được giữ để tham khảo trong nhánh P5, chờ đối chiếu độc lập phạm vi xóa.
