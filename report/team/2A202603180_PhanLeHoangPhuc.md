@@ -17,6 +17,8 @@ Tổng 333 box trong phạm vi được P2 xác nhận đã kiểm và đạt. 1
 
 Truck lo2 `s01f05/p8` thay đổi xyz từ (-18.0897, 12.4222, -0.3010) m thành (-17.603105, 12.552480, -0.427880) m; dài 5.6913 → 6.085652 m. P2 xác nhận chủ động chỉnh tay. Chưa gán E1/E2/E3/E7 từ riêng độ thay đổi.
 
+**Rút đề xuất Truck:** P2 rút đề xuất chỉnh Truck s01f05/p8; đề nghị P1 dùng hình học gốc cho box này. Không yêu cầu P3 sửa tiếp hoặc xác minh để duyệt phép chỉnh đã rút. Đây là thay đổi đề xuất bàn giao, chưa hoàn tác box trên CVAT hoặc tệp final; P1 cần bảo đảm bản cuối dùng hình học gốc. Lịch sử và số đo chỉnh tay được giữ để đối soát.
+
 Không có nhật ký từng lần mở hoặc tổng lượt mở thực tế cho 333 box. Vì vậy chưa thể xác nhận tuân thủ ngân sách chung 40 lượt; P1/P3 cần đối soát và báo trung thực phần vượt/thiếu nhật ký. Không quy đổi kiểm toàn bộ thành 6 lượt giả định.
 
 ## Đính chính QC lo3
@@ -38,11 +40,11 @@ Thu hồi kết luận “10 OK” và “5 E6 + 5 E2 đã QC final” trước 
 ## Exit ticket
 
 1. Lỗi cả lô cần bằng chứng lặp trong class ở nhiều frame và so với lô đối chiếu; thay đổi một Truck lo2 chưa đủ kết luận lỗi cả lô.
-2. Giữ phép sửa cần số đo trước–sau và P3 kiểm ít nhất hai box khác. Chỉnh Truck đã có số đo nhưng đang chờ xác minh, chưa tự quyết giữ bản final cho nhóm.
+2. Giữ phép sửa cần số đo trước–sau và kiểm lại ít nhất hai box khác. P2 đã rút đề xuất chỉnh Truck; đề nghị dùng hình học gốc thay vì duyệt phép chỉnh tay chưa được xác minh.
 3. Nếu chỉ xem được 7 box QC, ghi thiếu mẫu và Hold theo hướng dẫn; không suy ra OK cho mẫu chưa kiểm. Với lo3 đã đối chiếu đúng phiên bản 183 box nhưng còn một mẫu không đủ điểm nền để đo; chưa thể đóng QC.
 
 ## Việc còn chờ người khác
 
-- P3 xác minh vòng 3 lo1–lo2, đặc biệt Truck s01f05/p8 và ít nhất hai box đối chứng; đối soát nhật ký và ngân sách.
+- P1 xác nhận bản cuối dùng hình học gốc của Truck s01f05/p8. Không còn yêu cầu P3 sửa tiếp để duyệt đề xuất Truck của P2; phân công xác minh vòng 3 lo1–lo2 vẫn theo leader. P1/P3 đối soát nhật ký và ngân sách.
 - P1 xác minh nền trực tiếp ở lo3 s03f14/p11 (pp_id264) để chốt dòng QC còn trống; P1 nhận kết quả 5 E6 / 4 OK / 1 thiếu bằng chứng nền. P2 đã hoàn tất kiểm 10 mẫu và bổ sung các số đo tính được; không tự điền OK khi chưa có nền. QC lo1–lo2 vẫn do P1 phụ trách.
 - P1 cập nhật báo cáo nhóm, quyết định, lock-d25 và submit-d25 sau khi đủ bằng chứng; P2 không tự tạo lock/submit.
