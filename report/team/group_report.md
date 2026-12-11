@@ -6,7 +6,7 @@
 
 Mẫu hiện hành ghi 9/60 lượt QC hợp lệ, đều của P4 cho lo5. P3 đã chấm 11 box lo4 trên bản gốc; cần xem lại trên bản sửa lo4 vì mã băm đã đổi. Lượt sửa và xóa thủ công của P5 được ghi trong nhật ký như bằng chứng từ bản thử riêng. Các tệp sửa được chọn hiện giữ nguyên số lượng box.
 
-Để QC bản sửa, trên máy P4 dùng job 33 (lo3), 34 (lo4), 35 (lo6). Khi Docker trên máy chung hoạt động, dùng job phù hợp với bản đã sửa; bảng định vị bên dưới thuộc bản gốc và dùng để tra các lô còn giữ nguyên.
+Để QC bản sửa, trên máy chung dùng job 25 (lo3), 22 (lo4) và 23 (lo6). Trên máy P4, các job tương ứng là 33, 34 và 35. Đã đối chiếu mẫu hiện hành với cuboid trên máy chung.
 
 ## Bộ dữ liệu đang dùng
 
@@ -16,19 +16,19 @@ T1 vẫn dùng frame s02f15 của Day 24 và CVAT job 14. Công sửa lượt T1
 
 ## CVAT và phân công QC
 
-Các job dưới đây ở http://127.0.0.1:8088 trên máy đang giữ đủ sáu lô. Dùng đúng task có tên D25-BFTS-official-loN.
+Các job dưới đây ở http://127.0.0.1:8088 trên máy đang giữ đủ sáu lô. Dùng job trong bảng để xem đúng hình học của mẫu hiện hành.
 
 | Lô | Task / job | Frame | Cuboid nhập | Box trong 50 m | QC | Người giữ |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | lo1 | 16 | 6 | 220 | 219 | 10 | P1 |
 | lo2 | 17 | 6 | 145 | 114 | 8 | P1 |
-| lo3 | 18 | 6 | 183 | 183 | 10 | P2 |
-| lo4 | 19 | 6 | 170 | 170 | 11 | P3 |
+| lo3 | 25 | 6 | 183 | 183 | 10 | P2 |
+| lo4 | 22 | 6 | 170 | 170 | 11 | P3 |
 | lo5 | 20 | 6 | 182 | 182 | 9 | P4 |
-| lo6 | 21 | 6 | 192 | 192 | 12 | P5 |
+| lo6 | 23 | 6 | 192 | 192 | 12 | P5 |
 | Tổng | | 36 | 1.092 | 1.060 | 60 | |
 
-Đã ghép 60/60 dòng mẫu ban đầu với ID cuboid duy nhất trên CVAT. [Bảng định vị bản gốc](qc_cvat_official.md) · [Mẫu chấm hiện hành](../../ket-qua/qc.csv) · [Phân công ba vòng](../../TEAM.md)
+Đã ghép 60/60 dòng mẫu hiện hành với ID cuboid duy nhất trên CVAT. [Bảng định vị hiện hành](qc_cvat_official.md) · [Mẫu chấm hiện hành](../../ket-qua/qc.csv) · [Phân công ba vòng](../../TEAM.md)
 
 ## Sàng lọc và phép sửa thử
 
