@@ -44,6 +44,8 @@ Kiểm riêng box đã sửa `s05f44/p3` ngoài mẫu QC: khớp nhãn 4147 vớ
 
 ### Cần tiếp tục khi có quyền truy cập máy CVAT
 
+Đã mở gói phát hành Day 25 vào thư mục cục bộ. Lo4 trong gói có sáu frame `s02f06`, `s02f27`, `s03f52`, `s04f07`, `s04f27`, `s05f09`. Không frame nào trùng năm frame lo4 của BFTS (`s01f54`, `s03f07`, `s04f16`, `s05f03`, `s05f44`). Do đó 12 box QC vẫn cần bộ BFTS trên job 15, hoặc đúng dữ liệu 5 frame để dựng lại task với `lo4_fixed.json`.
+
 Mở job 15 trên máy chạy CVAT và đối chiếu trực quan 12 box QC lo4, cùng các box audit ở các vòng được phân công. Với mỗi box audit thực sự mở, ghi đúng một dòng `reviewer=P3`, `opened=Y` trong `audit_log.csv`. Chỉ ghi lỗi hoặc OK sau khi xem bằng chứng. Nếu có thay đổi hình học, ghi phép sửa và số đo trước–sau vào `fix_log.csv`, kiểm lại ít nhất hai box khác, rồi báo P1 để thống nhất phiên bản và rút lại QC nếu cần.
 
 ## Exit ticket
