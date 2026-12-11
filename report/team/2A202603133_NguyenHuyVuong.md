@@ -20,7 +20,7 @@ Theo [TEAM.md](../../TEAM.md), vai `P5` phụ trách:
    - `ket-qua/lo4_fixed.json`: `fix_lot.py --class Car --scale-l 1.15 --scale-w 1.17 --scale-h 1.17 --keep-base` + chỉnh tay xác minh trên CVAT Job 37 (`s02f06`: sửa 3 box, xóa 16 box lỗi → 154 box, `L-NONE`), đưa Car đạt Bảng 4.3 từ `0% → 60%`, Pedestrian `60% → 80%`.
    - Chạy lại `batch_checks.py --fixed ket-qua` → `ket-qua/batch_report_sau_sua.json` (tổng cờ giảm **`516 → 403 → 383`**), ghi 8 lượt mở xác minh thực tế của `P5` vào `ket-qua/audit_log.csv` (còn 32/40 ngân sách) và 4 dòng sửa vào `ket-qua/fix_log.csv`.
 4. Hoàn thiện lại [model_defect_report.md](../../ket-qua/model_defect_report.md) (đủ 5 mục chuẩn với bảng 55 dòng `Lô × Class × Khoảng cách`), 3 phiếu [TK-1](../../ket-qua/tickets/TK-1.md), [TK-2](../../ket-qua/tickets/TK-2.md), [TK-3](../../ket-qua/tickets/TK-3.md) và bản nháp 5 slide [present.pdf](../../ket-qua/present.pdf) theo đúng số liệu gói chính thức.
-5. Chưa chấm `ket-qua/qc.csv` vì chờ `P1` thống nhất các tệp `_fixed.json` cuối cùng trên bộ chính thức rồi rút lại mẫu QC 60 box bằng `seed("BFTS")`.
+5. **Hoàn thành chấm 12/12 box QC của `lo6`** trong [ket-qua/qc.csv](../../ket-qua/qc.csv) trên đúng bản nhóm chọn (`lo6_fixed.json`, 192 box, `dz = −0,45 m`, `lot_sha256 = 62f74989...`, CVAT Job 38 `D25-BFTS-lo6-QC-main`): **4 `OK`** (`s01f43/p3`, `s02f34/p23`, `s04f47/p9`, `s05f41/p7` — 4/6 Car đạt), **7 `E2`** (1 `nang` `s05f41/p3` `+1,08 m`, 5 `chinh`, 1 `nhe`, lệch trái dấu cục bộ 3 dương / 4 âm), và **1 `E3`** (`nhe` `s03f57/p36` Car xa 39,5 m). Cập nhật lại 5 slide [ket-qua/present.pdf](../../ket-qua/present.pdf) theo tiến độ và phán quyết mới nhất của nhóm (`lo3` L-YAW, `lo4` L-SIZE, `lo5` đề xuất Rework, `lo6` L-Z đã sửa).
 
 ## 2. Phân tích số liệu 3 lô phụ trách trên gói chính thức `d25-lots.enc`
 
@@ -42,10 +42,10 @@ Theo [TEAM.md](../../TEAM.md), vai `P5` phụ trách:
 | **Box đổi ý sau khi xem** | `lo4/s02f06/p2` (Car, `pp_id=963`) và `lo6/s01f43/p1` (Pedestrian, `pp_id=578`). | Sau phép sửa cả lô tưởng đã ổn nhưng mở CVAT thấy `p2` vẫn cao bất thường (`z=+0,18 m`) và `p1` vẫn cao (`z=−0,40 m`) → hạ xuống `−0,63 m` và `−0,70 m`. | Đã ghi nhận vào `audit_log.csv` và `fix_log.csv`. |
 | **Điều còn phân vân** | 10 Pedestrian ở `lo5` là lỗi thật hay nhiễu vỉa hè; `lo2` (`L-XY` & `L-SIZE`, có Bus/Truck) có sửa được bằng phép dịch/scale đơn giản không. | Chưa xem Side/Front và ảnh camera trên CVAT. | Cần xác minh trực quan trên CVAT cùng nhóm trước 17:25. |
 
-## 4. Phần còn thiếu bằng chứng và việc cần làm tiếp
+## 4. Trạng thái hoàn thành và phần còn chờ nhóm tổng hợp
 
-1. **Chưa bật CVAT cục bộ (`http://localhost:8080` không phản hồi):** Máy đã có đủ 6 lô chính thức trong `data/`, nhưng cần bật Docker/CVAT rồi chạy `python scripts/prelabel.py create --group BFTS --lot 6 --lot 5 --lot 4 --host http://localhost:8080 --user <tài-khoản>` (và đẩy `lo6_fixed.json`, `lo4_fixed.json` vào task xác minh) để mở trực quan, ghi `opened=Y` vào `ket-qua/audit_log.csv` và xác nhận camera cho `TK-1/2/3`.
-2. **Chưa chấm QC trên bộ chính thức:** Nhóm cần thống nhất chuyển `main` sang bộ chính thức `d25-lots.enc` (cùng các bản `_fixed.json` của `lo2`, `lo4`, `lo6`), sau đó `P1` rút lại `ket-qua/qc.csv` bằng `seed("BFTS")` để `P5` chấm phần `lo6` trên đúng `lot_sha256`.
+1. **Đã hoàn thành toàn bộ phần việc `P5`:** 8 lượt audit (`audit_log.csv`), bản sửa thử `lo4`/`lo6` (trong nhánh `day25/P5-review`), **12/12 dòng QC `lo6`** trong `ket-qua/qc.csv` (trên bản `62f74989...`, Job 38), báo cáo lỗi model, 3 phiếu lỗi và 5 slide `ket-qua/present.pdf`.
+2. **Đang chờ nhóm hoàn tất để chốt slide 4 cuối cùng:** kết quả QC còn lại của `P1` (18 box `lo1`–`lo2`), `P2` (10 box `lo3`), `P3` (11 box `lo4` sau sửa) và mục *"điều nhóm bỏ sót"* sau khi Coach công bố đáp án ở T7.
 
 ## 5. Exit ticket
 
