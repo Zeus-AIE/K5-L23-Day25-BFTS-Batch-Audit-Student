@@ -10,8 +10,8 @@ Tôi phụ trách CVAT, nhật ký audit và nhật ký sửa, đồng thời th
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Vòng 1 · lo4     | Đã đọc báo cáo sàng lọc, mở 3 box ưu tiên và cập nhật TK-2.                                                                                  |
 | Vòng 2 · lo3     | Đã mở 2 box trên task P3 cục bộ và đối chiếu số liệu bản sửa P4. Ảnh camera ở task P3 chưa đủ rõ để tự xác nhận hướng; P3 chưa sửa hình học. |
-| Vòng 3 · lo1–lo2 | Đã chọn ca từ dữ liệu LiDAR. Chưa mở box; đang chờ P1/P2 xác nhận phiên bản bàn giao.                                                        |
-| QC · lo4         | Đã chấm 11/11 box trên bản gốc job 19. Mẫu hiện hành trên bản sửa job 22 còn 0/11 dòng được chấm. |
+| Vòng 3 · lo1–lo2 | P1 đã xác nhận dùng bản gốc job 16–17. Chưa mở box vì CVAT dùng chung không kết nối, CVAT cục bộ trả 503 ở trang job. |
+| QC · lo4         | Đã chấm 11/11 box trên bản gốc job 19. Mẫu hiện hành trên bản sửa job 22 còn 0/11 dòng được chấm; chưa xác minh được bản cục bộ tương ứng. |
 | Nhật ký và sửa   | Đã ghi 5 lượt audit: 3 lo4 và 2 lo3. P3 chưa thay đổi hình học.                                                                              |
 
 ## Audit lo4 và cập nhật TK-2
@@ -30,7 +30,7 @@ Cả ba lượt đều được ghi với `reviewer=P3` và `opened=Y`. Tôi gi�
 
 Tôi chấm đủ 11 dòng có mã băm khớp với bản lo4 gốc của gói chính thức. Kết quả gồm **9 E3** (8 Car và 1 Cyclist), **1 E2** (Pedestrian) và **1 OK** (Cyclist). Với box chỉ có 0–1 điểm LiDAR, tôi giữ ghi chú về mật độ điểm và để ngỏ khả năng E6. [Mẫu QC](../../ket-qua/qc.csv)
 
-Kết quả QC của bản gốc lo4 được lưu trong lịch sử nhánh P3. Tại `origin/main` commit `ab98de7`, P1 đã tích hợp cả 5 lượt audit của tôi và rút lại mẫu QC theo tệp cuối. Job 22 chứa bản lo4 đã sửa. Mẫu hiện hành vẫn có 11 box lo4 nhưng mã băm hình học đã đổi và cả 11 dòng còn trống. Cần xem từng box trên job 22 trước khi điền kết quả. [Bảng định vị mẫu hiện hành](qc_cvat_official.md)
+Kết quả QC của bản gốc lo4 được lưu trong lịch sử nhánh P3. Trên `origin/main` hiện tại (`172b1ac`), P1 đã tích hợp cả 5 lượt audit của tôi và rút lại mẫu QC theo tệp cuối. Job 22 chứa bản lo4 đã sửa. Mẫu hiện hành vẫn có 11 box lo4 nhưng mã băm hình học đã đổi và cả 11 dòng còn trống. Cần xem từng box trên job 22 trước khi điền kết quả. [Bảng định vị mẫu hiện hành](qc_cvat_official.md)
 
 ## Đối chiếu vòng 2 và vòng 3
 
@@ -47,7 +47,9 @@ Kết quả QC của bản gốc lo4 được lưu trong lịch sử nhánh P3. 
 - **Lo1, job 16.** Chọn `s03f21/p9` và `s05f39/p21` để kiểm riêng từng box Car. Đáy cao hơn nền ước lượng lần lượt 2,044 m và 1,719 m, với 0 và 55 điểm trong box. Cần xem Side/Front và bối cảnh trước khi chốt mã lỗi.
 - **Lo2, job 17.** Trung vị độ lệch theo trục x giữa điểm LiDAR trong box và tâm box Car là +0,658 m ở `s01f05` và −0,941 m ở `s01f44`. Chọn hai frame trái dấu để kiểm cờ L-XY trước khi cân nhắc dịch đồng loạt. Ca `s01f05/p5` là Cyclist có đáy cao hơn nền ước lượng 1,144 m và 12 điểm trong box, cần kiểm riêng.
 
-P1 xác nhận lo1–lo2 dùng bản gốc của gói chính thức, tương ứng job 16 và 17 trên máy chung. Nhật ký hợp nhất trên `main` ghi 28/40 lượt, còn 12 lượt trước khi tính các lượt mở chưa push. P1 đề nghị ưu tiên lo2 vì L-XY và L-SIZE còn chờ xác minh. Ngoài hai ca Car đã nêu, có thể kiểm nhanh Cyclist `s01f44/p26`: dài 0,843 m, rộng 0,628 m, cao 1,623 m và có 45 điểm trong box. Các số đo này dùng để chọn ca kiểm.
+P1 xác nhận lo1–lo2 dùng bản gốc của gói chính thức, tương ứng job 16 và 17 trên máy chung. `origin/main` ghi 28 lượt mở; sau khi fetch, `origin/day25/P2-review` có commit `35a0c68` với thêm 10 lượt mở thực tế của P2 trên lo3 và 10 dòng QC lo3 tương ứng. Nếu P1 tích hợp nhánh P2, ngân sách là 38/40, còn 2 lượt. `audit_log.csv` trên nhánh P3 chưa có lượt mới ngoài 5 lượt cũ; cần xác nhận rằng không có lượt nào khác vừa mở ngoài các nhánh đã fetch trước khi tiếp tục. Theo thứ tự ưu tiên, hai lượt còn lại dành cho `s01f05/p2` và `s01f44/p7` lo2; `s01f44/p26` và hai ca lo1 cần P1 xác nhận ngân sách bổ sung/điều chỉnh.
+
+CVAT dùng chung tại `127.0.0.1:8088/jobs` từ phiên này báo `ERR_CONNECTION_REFUSED`. CVAT cá nhân `localhost:8080` tải được trang task nhưng job 63 (task 60) chỉ hiện “Connecting...” và trả 503; task cục bộ 58 là bản lo4 gốc, chưa xác minh khớp `ket-qua/lo4_fixed.json`. Vì vậy chưa xem được box nào trên bản lo4 sửa hoặc lo1–lo2, và không ghi thêm lượt audit/QC. Khi CVAT hoạt động, bắt đầu QC job 22 tại `s02f27/p15` (shape 2189), rồi chỉ chấm sau khi xác nhận box trên đúng phiên bản sửa.
 
 Nhánh P5 ở commit `3aca39c` còn có một bản lo4 khác từ job 37. Nhật ký P5 ghi đã chỉnh 3 box và xóa 16 box ở `s02f06` sau bước co giãn. Kết quả QC 11 box của tôi gắn với bản gốc job 19. Nếu nhóm chọn bản job 22 hoặc job 37, cần lấy lại mẫu trên đúng tệp được chốt.
 
@@ -68,6 +70,6 @@ Theo kết quả nhập do P3 cung cấp, CVAT cục bộ có task 59 (lo1, 220 
 ## Việc còn chờ trước khi bàn giao
 
 - **Lo3:** Giữ hai lượt đã mở trong nhật ký. Chỉ bổ sung mã lỗi khi có góc nhìn đủ rõ để xác định hướng xe. Nếu P1 cần tôi xác minh bản sửa, cần đúng job hoặc tệp cuối nhóm đã chốt.
-- **Lo1–lo2:** Đã có xác nhận phiên bản của P1. Còn chờ phiên đăng nhập có quyền xem job 16–17 hoặc task cục bộ tương ứng. Từ phiên hiện tại, cổng 8080 trả HTTP 401 khi truy cập task 59–60, còn cổng 8088 không kết nối được. Chưa mở thêm lượt audit.
-- **QC lo4:** Chấm 11 dòng hiện hành trên CVAT job 22 sau khi có quyền truy cập.
+- **Lo1–lo2:** Đã có xác nhận phiên bản của P1 nhưng chưa mở box. Cần xác nhận không có lượt ngoài các nhánh đã fetch và khôi phục CVAT; nếu P1 tích hợp thêm 10 lượt P2 thì chỉ còn 2 lượt audit.
+- **QC lo4:** Chấm 11 dòng hiện hành trên CVAT job 22 sau khi truy cập được đúng bản sửa; bắt đầu ở `s02f27/p15`, shape 2189. Không dùng lại kết quả job 19.
 - **Slide 4:** Sau hai lượt ở lo3, vẫn để trống kết luận về hướng xe vì ảnh chưa đủ rõ. Chưa có ví dụ cá nhân về một quyết định đã thay đổi sau khi mở box để gửi P5.
