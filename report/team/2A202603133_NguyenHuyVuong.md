@@ -15,12 +15,12 @@ Theo [TEAM.md](../../TEAM.md), vai `P5` phụ trách:
 ### Đã thực hiện trên gói chính thức `d25-lots.enc`
 1. Giải mã gói chính thức `d25-lots.enc` (`163.952.712` byte) vào `data/` (6 lô × 6 frame = 36 frame, tổng **1.092 box**; Git bỏ qua `data/` và `*.enc`).
 2. Chạy `src/batch_checks.py` trên 6 lô chính thức (`ket-qua/batch_report.json`, `ket-qua/flags.csv` — 516 cờ box ban đầu) và phát hiện `src/batch_checks.py` đang bỏ sót cờ cấp lô `lo4:L-SIZE` dù 0/135 Car đạt Bảng 4.3.
-3. Tạo và kiểm định định lượng 2 bản sửa bằng `scripts/fix_lot.py`:
-   - `ket-qua/lo6_fixed.json` (`--dz -0.45`, 192 box) cho lỗi `L-Z` toàn lô `lo6`.
-   - `ket-qua/lo4_fixed.json` (`--class Car --scale-l 1.15 --scale-w 1.17 --scale-h 1.17 --keep-base`, 135 box) cho lỗi `L-SIZE` Car `lo4`.
-   - Chạy lại `batch_checks.py --fixed ket-qua` → `ket-qua/batch_report_sau_sua.json` (tổng cờ giảm **`516 → 403`**) và ghi đầy đủ vào `ket-qua/fix_log.csv`.
+3. Tạo, xác minh trực quan trên CVAT cục bộ (`http://localhost:8080`, Jobs 33–37) và hoàn thiện 2 bản sửa:
+   - `ket-qua/lo6_fixed.json`: `fix_lot.py --dz -0.45` + chỉnh tay xác minh trên CVAT Job 36 (`s01f43`: sửa 10 box, xóa 15 box lỗi → 177 box), **xóa sạch cờ `lo6:L-Z` (`L-NONE`)**, Pedestrian `base` xuống `−1,73 m`, Car đạt Bảng 4.3 tăng lên `55%`.
+   - `ket-qua/lo4_fixed.json`: `fix_lot.py --class Car --scale-l 1.15 --scale-w 1.17 --scale-h 1.17 --keep-base` + chỉnh tay xác minh trên CVAT Job 37 (`s02f06`: sửa 3 box, xóa 16 box lỗi → 154 box, `L-NONE`), đưa Car đạt Bảng 4.3 từ `0% → 60%`, Pedestrian `60% → 80%`.
+   - Chạy lại `batch_checks.py --fixed ket-qua` → `ket-qua/batch_report_sau_sua.json` (tổng cờ giảm **`516 → 403 → 383`**), ghi 8 lượt mở xác minh thực tế của `P5` vào `ket-qua/audit_log.csv` (còn 32/40 ngân sách) và 4 dòng sửa vào `ket-qua/fix_log.csv`.
 4. Hoàn thiện lại [model_defect_report.md](../../ket-qua/model_defect_report.md) (đủ 5 mục chuẩn với bảng 55 dòng `Lô × Class × Khoảng cách`), 3 phiếu [TK-1](../../ket-qua/tickets/TK-1.md), [TK-2](../../ket-qua/tickets/TK-2.md), [TK-3](../../ket-qua/tickets/TK-3.md) và bản nháp 5 slide [present.pdf](../../ket-qua/present.pdf) theo đúng số liệu gói chính thức.
-5. Giữ nguyên `ket-qua/audit_log.csv` (`0` lượt mở, còn `40` lượt) và không chấm khống `ket-qua/qc.csv` vì chưa bật CVAT cục bộ để xem trực quan.
+5. Chưa chấm `ket-qua/qc.csv` vì chờ `P1` thống nhất các tệp `_fixed.json` cuối cùng trên bộ chính thức rồi rút lại mẫu QC 60 box bằng `seed("BFTS")`.
 
 ## 2. Phân tích số liệu 3 lô phụ trách trên gói chính thức `d25-lots.enc`
 
@@ -39,7 +39,7 @@ Theo [TEAM.md](../../TEAM.md), vai `P5` phụ trách:
 | **Vòng 2 · `lo5`** | Nghi **`L-NONE`** (cờ `L-Z` chỉ trên 10 Pedestrian, 2 class chính bình thường). | Car (`+0,143 m`) và Cyclist (`+0,026 m`) đều sạch; Pedestrian chỉ có `n=10` (mẫu nhỏ dễ nhiễu nền). | **Đang chờ bật CVAT** mở 2–3 Pedestrian (`s01f18/p21`, `s01f40/p29`) và Car E6 (`s01f18/p9`) để chốt `Release` hay `Hold`. |
 | **Vòng 3 · `lo4`** | Xác nhận dấu hiệu **lỗi cả lô `L-SIZE` trên Car** (~`0,85×`); đã tạo `lo4_fixed.json`. | 0/135 Car đạt Bảng 4.3, 48 cờ E3; sau scale `1,15/1,17/1,17` + `--keep-base`, đạt Bảng 4.3 nhảy lên `57,0%` và E3 giảm còn `0,7%`. | **Đang chờ bật CVAT** mở kiểm biên xe ≥ 2 box khác trên `lo4_fixed.json` và ghi `audit_log.csv`. |
 | **Cờ script bỏ sót / có thể nhầm** | **Bỏ sót:** `lo4:L-SIZE` (Car 0% đạt Bảng 4.3 nhưng script không gắn cờ). **Nghi nhầm:** `lo5:L-Z` trên Pedestrian (`n=10`). | `batch_rule_size` yêu cầu lệch ≥ 15% nên bỏ qua `lo4` (`l` lệch 12,4%); `batch_rule_base` gắn cờ `lo5` chỉ vì 10 Pedestrian. | Báo `P4` cập nhật `src/batch_checks.py` để bắt `lo4:L-SIZE`, và mở CVAT xác minh `lo5`. |
-| **Box đổi ý sau khi xem** | Chưa mở trực tiếp trên CVAT. | — | Cập nhật sau khi mở CVAT. |
+| **Box đổi ý sau khi xem** | `lo4/s02f06/p2` (Car, `pp_id=963`) và `lo6/s01f43/p1` (Pedestrian, `pp_id=578`). | Sau phép sửa cả lô tưởng đã ổn nhưng mở CVAT thấy `p2` vẫn cao bất thường (`z=+0,18 m`) và `p1` vẫn cao (`z=−0,40 m`) → hạ xuống `−0,63 m` và `−0,70 m`. | Đã ghi nhận vào `audit_log.csv` và `fix_log.csv`. |
 | **Điều còn phân vân** | 10 Pedestrian ở `lo5` là lỗi thật hay nhiễu vỉa hè; `lo2` (`L-XY` & `L-SIZE`, có Bus/Truck) có sửa được bằng phép dịch/scale đơn giản không. | Chưa xem Side/Front và ảnh camera trên CVAT. | Cần xác minh trực quan trên CVAT cùng nhóm trước 17:25. |
 
 ## 4. Phần còn thiếu bằng chứng và việc cần làm tiếp

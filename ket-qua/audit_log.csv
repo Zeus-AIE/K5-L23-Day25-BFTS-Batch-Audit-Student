@@ -1,1 +1,9 @@
 lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo6,s01f43,p1,Pedestrian,3,P5,Y,E2,chinh,box,Y,"Job 36: hạ z -0.40->-0.70, chỉnh cao 1.57->2.07 để sát nền"
+lo6,s01f43,p3,Car,3,P5,Y,E3,nhe,box,Y,"Job 36: xác minh sau dz -0.45, chỉnh biên xe lwh 4.32/1.77/1.55->4.03/1.85/1.52"
+lo6,s01f43,p7,Cyclist,3,P5,Y,E2,chinh,box,Y,"Job 36: hạ z -0.40->-0.68, chỉnh lwh 1.67/0.66/1.67->1.80/0.78/2.08"
+lo6,s01f43,p9,Car,3,P5,Y,E6,chinh,box,Y,"Job 36: xóa box ma/lỗi trên s01f43 (cùng 14 box lỗi lẻ khác trong frame)"
+lo4,s02f06,p1,Car,3,P5,Y,E3,chinh,box,Y,"Job 37: xóa box Car lỗi ở rìa xa 44.7m trên s02f06 (cùng 15 box lỗi lẻ khác)"
+lo4,s02f06,p2,Car,3,P5,Y,E2,nang,box,Y,"Job 37: hạ z +0.18->-0.63 và chỉnh lwh 4.50/1.78/1.52->4.60/1.90/1.66"
+lo4,s02f06,p14,Cyclist,3,P5,Y,E3,nhe,box,Y,"Job 37: chỉnh gọn biên Cyclist lwh 2.00/0.70/1.83->1.62/0.70/1.49"
+lo4,s02f06,p30,Pedestrian,3,P5,Y,E2,chinh,box,Y,"Job 37: hạ z -0.21->-0.81 và chỉnh lwh 0.93/0.69/1.74->0.75/0.72/1.64"
