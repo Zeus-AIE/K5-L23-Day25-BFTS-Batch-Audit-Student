@@ -189,19 +189,12 @@ def batch_rule_size(lot, ctx):
             continue
         reference = [statistics.median(p["median_size_m"][i] for p in peers) for i in range(3)]
         ratios = [value / ref for value, ref in zip(row["median_size_m"], reference)]
-        peer_in43 = statistics.median(p["within_table_4_3"] for p in peers)
-        collapsed_table_4_3 = (
-            row["box_flag_rates"]["E3"] >= 0.25
-            and row["within_table_4_3"] <= 0.10
-            and peer_in43 - row["within_table_4_3"] >= 0.30
-        )
-        if any(abs(ratio - 1) >= 0.15 for ratio in ratios) or collapsed_table_4_3:
-            evidence[cls] = {
-                "peer_median_size_m": reference,
-                "size_ratios": ratios,
-                "within_table_4_3": row["within_table_4_3"],
-                "e3_rate": row["box_flag_rates"]["E3"],
-            }
+        peer_coverage = statistics.median(p["within_table_4_3"] for p in peers)
+        coherent_scale = sum(ratio <= 0.9 for ratio in ratios) >= 2 or sum(ratio >= 1.1 for ratio in ratios) >= 2
+        out_of_range = row["within_table_4_3"] <= 0.1 and peer_coverage >= 0.5
+        if any(abs(ratio - 1) >= 0.15 for ratio in ratios) or (coherent_scale and out_of_range):
+            evidence[cls] = {"peer_median_size_m": reference, "size_ratios": ratios,
+                             "peer_within_table_4_3": peer_coverage}
     return {"flag": bool(evidence), "type": "L-SIZE", "evidence": evidence}
 
 

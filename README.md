@@ -48,6 +48,8 @@ Lỗi lẻ xuất hiện ở model nào cũng có. Ghi vào phiếu lỗi, đừ
 
 **Máy BFTS:** dùng CVAT 2.84.0 tại `http://127.0.0.1:8088`. Khi chạy các lệnh Day 25 trên máy này, thay URL mặc định `http://localhost:8080` bằng địa chỉ trên.
 
+BFTS dùng gói chính thức `d25-lots-v1` với dữ liệu đã giải nén trong `data/`. Các task đang kiểm trên máy BFTS có tên `D25-BFTS-official-lo1` đến `D25-BFTS-official-lo6`. Xem [job và phân công hiện hành](report/team/group_report.md).
+
 1. **Fork và clone.** Một bạn tạo fork public theo [quy ước tên repo](SUBMISSION.md) và mời cả nhóm làm collaborator. Mỗi người clone fork, mở terminal ở thư mục repo, tạo venv bằng `python -m venv .venv`, kích hoạt (`.venv\Scripts\Activate.ps1` với PowerShell, `source .venv/bin/activate` với Bash), rồi chạy:
 
    ```sh
