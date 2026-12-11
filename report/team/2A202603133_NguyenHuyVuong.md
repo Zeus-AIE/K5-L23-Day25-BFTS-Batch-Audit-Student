@@ -15,7 +15,7 @@ Theo [TEAM.md](../../TEAM.md) và [group_report.md](group_report.md), vai `P5` p
 ### Đã thực hiện trên máy cá nhân (từ số liệu hiện có trong repo)
 1. Đồng bộ repo nhóm mới nhất (`origin/main`), kiểm tra thiết lập môi trường (`.venv`, `requirements.txt`, `check_setup.py`).
 2. Rà soát số liệu sàng lọc tự động ([batch_report_sau_sua.json](../../ket-qua/batch_report_sau_sua.json), [flags.csv](../../ket-qua/flags.csv)) và đối chiếu mốc Day 24 v1 ([qc_cvat_automated.md](qc_cvat_automated.md), [qc_day24_reference.md](qc_day24_reference.md)) cho các lô phụ trách (`lo6`, `lo5`, `lo4`).
-3. Bổ sung phần **đối chiếu 2 điểm yếu Day 24** và **bảng nguyên nhân gốc sơ bộ** (tách rõ phần có số liệu và phần chờ kiểm CVAT) trong [model_defect_report.md](../../ket-qua/model_defect_report.md).
+3. Hoàn thiện cấu trúc 5 mục chuẩn theo [templates/model_defect_report.md](../../templates/model_defect_report.md) cho [model_defect_report.md](../../ket-qua/model_defect_report.md): tóm tắt, bảng class × khoảng cách × lô, bảng nguyên nhân gốc theo từng lô, đối chiếu 2 điểm yếu Day 24, và mục chưa xem.
 4. Giữ nguyên [audit_log.csv](../../ket-qua/audit_log.csv) (0 lượt mở, còn nguyên ngân sách 40 lượt), [fix_log.csv](../../ket-qua/fix_log.csv) và 10 dòng `lo6` trong [qc.csv](../../ket-qua/qc.csv) (không ghi khống kết quả khi chưa xem trực tiếp CVAT).
 
 ## 2. Phân tích số liệu các lô phụ trách
