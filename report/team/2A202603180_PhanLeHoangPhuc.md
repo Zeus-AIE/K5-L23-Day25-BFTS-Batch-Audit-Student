@@ -23,16 +23,26 @@ Không có nhật ký từng lần mở hoặc tổng lượt mở thực tế c
 
 P2 xác nhận đã kiểm 10 mẫu trên task46/job45 và xoá box ảo. API trước đó ghi nhận mất pp_id ở 5 vị trí, và 5 vị trí có chỉnh Z khoảng -0.117, +0.106, -0.069, +0.051, +0.097 m. Mất pp_id riêng lẻ chưa chứng minh xoá; xác nhận xoá box ảo đến từ P2. Chỉnh Z chưa đủ chứng minh đáy lệch nền trên ngưỡng E2.
 
-Thu hồi kết luận “10 OK” và “5 E6 + 5 E2 đã QC final” trước đây. 10 dòng lo3 giữ nguyên định danh và lot_sha256, reviewer=P2, để trống code/level và ghi rõ chờ xác minh phiên bản. Nếu chọn bản job45, P1 phải chốt tệp cuối, tính SHA và rút lại mẫu trước khi chấm. Không đánh dấu đã xác minh lại hai box khi chưa có bằng chứng. Đã bỏ 10 dòng lo3 vốn ghi trùng QC vào audit_log ngân sách 40; QC có ngân sách riêng.
+Thu hồi kết luận “10 OK” và “5 E6 + 5 E2 đã QC final” trước đây. 10 dòng lo3 giữ nguyên định danh và lot_sha256. Các mã cũ được thu hồi; kết quả kiểm lại đúng bản được ghi trong mục bên dưới. Nếu chọn bản job45, P1 phải chốt tệp cuối, tính SHA và rút lại mẫu trước khi chấm. Không đánh dấu đã xác minh lại hai box khi chưa có bằng chứng. Đã bỏ 10 dòng lo3 vốn ghi trùng QC vào audit_log ngân sách 40; QC có ngân sách riêng.
+
+## QC lại trên bản final 183 box
+
+Đã nhập bản lo3_fixed.json có SHA khớp qc.csv vào task49/job48 và đối chiếu 183/183 cuboid bằng số. P2 lần lượt kiểm đủ 10 mẫu và báo kết quả trực tiếp qua chat; trợ lý ghi vào qc.csv, không tự nhận đã xem camera.
+
+- E6 (5): s01f33/p23 (pp_id802: bụi cây), s03f45/p19 (203), s03f45/p31 (361), s03f45/p33 (405), s05f24/p1 (871). Các box này được P2 xác nhận là box ảo.
+- OK (4): s03f45/p41 (752: xe thật; lún khoảng 0.10m), s04f59/p5 (792), s04f59/p14 (817), s05f24/p22 (461).
+- Chờ đo (1): s03f14/p11 (264). P2 xác nhận xe thật, khoảng 10 điểm, gần mốc 50m, box ôm xe và đúng hướng nhưng đáy cao khoảng 0.30m. Ước lượng sát ngưỡng chưa đủ chốt E2 hoặc OK; cần đo bán kính và đáy-nền chính xác.
+
+Đã xem 10/10 mẫu, mới chốt 9/10; không báo QC hoàn tất khi dòng còn lại chưa có kết luận. Đây là QC T6 ngân sách riêng, không thêm vào audit_log 40 lượt. Bản 85 box không dùng chấm các mẫu này.
 
 ## Exit ticket
 
 1. Lỗi cả lô cần bằng chứng lặp trong class ở nhiều frame và so với lô đối chiếu; thay đổi một Truck lo2 chưa đủ kết luận lỗi cả lô.
 2. Giữ phép sửa cần số đo trước–sau và P3 kiểm ít nhất hai box khác. Chỉnh Truck đã có số đo nhưng đang chờ xác minh, chưa tự quyết giữ bản final cho nhóm.
-3. Nếu chỉ xem được 7 box QC, ghi thiếu mẫu và Hold theo hướng dẫn; không suy ra OK cho mẫu chưa kiểm. Với lo3 hiện cần chốt lại phiên bản sau thay đổi hình học.
+3. Nếu chỉ xem được 7 box QC, ghi thiếu mẫu và Hold theo hướng dẫn; không suy ra OK cho mẫu chưa kiểm. Với lo3 đã đối chiếu đúng phiên bản 183 box nhưng còn một mẫu sát ngưỡng cần đo; chưa thể đóng QC.
 
 ## Việc còn chờ người khác
 
 - P3 xác minh vòng 3 lo1–lo2, đặc biệt Truck s01f05/p8 và ít nhất hai box đối chứng; đối soát nhật ký và ngân sách.
-- P1 nhận bàn giao, thống nhất bản cuối lo1–lo3, rút lại mẫu khi cần; QC lo1–lo2 vẫn do P1 phụ trách.
+- P2/P1 đo lại lo3 s03f14/p11 (pp_id264) để chốt dòng QC còn trống; P1 nhận kết quả 5 E6 / 4 OK / 1 chờ đo. QC lo1–lo2 vẫn do P1 phụ trách.
 - P1 cập nhật báo cáo nhóm, quyết định, lock-d25 và submit-d25 sau khi đủ bằng chứng; P2 không tự tạo lock/submit.

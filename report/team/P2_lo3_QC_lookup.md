@@ -21,4 +21,4 @@ Task 46/job 45 là bản đề xuất chỉnh tay 85 box, vẫn được giữ n
 
 ## Trạng thái
 
-Đã xác minh phiên bản và ánh xạ mẫu bằng API. Chưa chấm lại 10 mẫu trên task mới. P2 kiểm trực tiếp LiDAR/Side/Front và camera khi cần, ghi OK hoặc lỗi thực tế; không sửa hình học trong khi chấm mẫu đã chốt. Nếu cần sửa, chuyển thành đề xuất cho P1 chốt và rút lại mẫu. Chỉ điền code/level sau khi có bằng chứng; thay đổi Z không tự chứng minh E2.
+Đã xác minh phiên bản và ánh xạ mẫu bằng API. P2 đã kiểm lại 10/10 mẫu trên task mới qua các xác nhận trong chat: 5 E6, 4 OK, 1 chờ đo (s03f14/p11, pp_id264, đáy-nền khoảng +0.30m và tâm gần 50m). Chưa chốt đủ 10/10. P2 kiểm trực tiếp LiDAR/Side/Front và camera khi cần, ghi OK hoặc lỗi thực tế; không sửa hình học trong khi chấm mẫu đã chốt. Nếu cần sửa, chuyển thành đề xuất cho P1 chốt và rút lại mẫu. Chỉ điền code/level sau khi có bằng chứng; thay đổi Z không tự chứng minh E2.
