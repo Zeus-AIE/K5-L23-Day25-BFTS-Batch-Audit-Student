@@ -48,6 +48,10 @@ Lo6 hoàn tác phép dịch thử vì trung vị độ lệch tuyệt đối tă
 
 Tiếp theo xác minh trong CVAT, lập phiếu lỗi theo frame/box, chấm QC trên tệp cuối, ghi quyết định và chuẩn bị phần phản biện.
 
+T5 đã có ba phiếu chờ xác minh về đáy Cyclist lo3, chiều dài Car lo4 và Car ít điểm lo6. [Báo cáo lỗi model và phiếu](../../ket-qua/model_defect_report.md)
+
+T6 có [mẫu QC 60 box](../../ket-qua/qc.csv) với seed BFTS và mã băm của pre-label hiện tại. Chỉ điền kết quả sau khi kiểm box. Nếu chốt bất kỳ tệp đã sửa nào, rút lại mẫu từ tệp cuối trước khi chấm.
+
 ## Bàn giao cho nhóm
 
 | Vai | Việc có thể tiếp tục |
