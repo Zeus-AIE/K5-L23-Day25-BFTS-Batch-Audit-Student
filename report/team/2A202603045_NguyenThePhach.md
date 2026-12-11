@@ -38,9 +38,11 @@ Nhánh P3 đã ghi kết quả audit và QC tại commit `1598fe7`. Tại thời
 - **Lo1, job 16.** Chọn `s03f21/p9` và `s05f39/p21` để kiểm riêng từng box Car. Đáy cao hơn nền ước lượng lần lượt 2,044 m và 1,719 m, với 0 và 55 điểm trong box. Cần xem Side/Front và bối cảnh trước khi chốt mã lỗi.
 - **Lo2, job 17.** Trung vị độ lệch theo trục x giữa điểm LiDAR trong box và tâm box Car là +0,658 m ở `s01f05` và −0,941 m ở `s01f44`. Chọn hai frame trái dấu để kiểm cờ L-XY trước khi cân nhắc dịch đồng loạt. Ca `s01f05/p5` là Cyclist có đáy cao hơn nền ước lượng 1,144 m và 12 điểm trong box, cần kiểm riêng.
 
-CVAT trên máy này từ chối kết nối ở cả cổng 8080 và 8088 trong lần kiểm tra này. Tôi chưa thêm lượt mở audit cho ba lô trên. Sau khi fetch, các nhật ký trên nhánh P3, P4 và P5 lần lượt ghi 3, 15 và 8 lượt. Tổng 26 lượt đã thấy trên ba nhánh là số đối chiếu tạm thời trước khi P1 gom toàn bộ nhật ký.
+Kiểm tra lại kết nối ngày 11/12/2026: CVAT tại `http://localhost:8080` đã phản hồi, nhưng API các job 15–19, 22, 37 và 61 trả HTTP 401 khi chưa đăng nhập. Cổng 8088 vẫn từ chối kết nối. Cần phiên có quyền xem job 18 để kiểm lo3 và job 16–17 để xác minh lo1–lo2. Tôi chưa thêm lượt mở audit cho ba lô trên. Sau khi fetch, các nhật ký trên nhánh P3, P4 và P5 lần lượt ghi 3, 15 và 8 lượt. Tổng 26 lượt đã thấy trên ba nhánh là số đối chiếu tạm thời trước khi P1 gom toàn bộ nhật ký.
 
 Nhánh P5 ở commit `3aca39c` còn có một bản lo4 khác từ job 37. Nhật ký P5 ghi đã chỉnh 3 box và xóa 16 box ở `s02f06` sau bước co giãn. Kết quả QC 11 box của tôi gắn với bản gốc job 19. Nếu nhóm chọn bản job 22 hoặc job 37, cần lấy lại mẫu trên đúng tệp được chốt.
+
+Job 15 được ghi trong hồ sơ của bộ Data-VF tự chia trước khi nhóm chuyển sang gói chính thức. Mẫu cũ gồm 12 box trên năm frame `s01f54`, `s03f07`, `s04f16`, `s05f03` và `s05f44`. Các frame này không trùng với mẫu QC lo4 hiện tại. Đã đối chiếu lại đủ 11 định danh và mã băm hiện hành với `data/lo4/prelabel.json`. Nếu P1 yêu cầu quay lại bản ở job 15, cần xác nhận tệp cuối và mẫu tương ứng trước khi chấm.
 
 ## Exit ticket
 
