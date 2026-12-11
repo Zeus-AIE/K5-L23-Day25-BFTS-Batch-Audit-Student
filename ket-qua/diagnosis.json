@@ -1,0 +1,53 @@
+{
+  "group": "BFTS",
+  "lots": {
+    "lo1": {
+      "flag": false,
+      "type": "L-NONE",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "evidence": "8/10 E6 (6 nang, 2 chinh). Box thua tren cay, lan can va vung bi che; hai E6 la nhan dinh do tin cay thap.",
+      "final_file": ""
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "verdict": "Hold",
+      "root_cause": "quy trình",
+      "evidence": "2/8 E6, 1 E4 va 2 E3 nhe. Lech x Car doi dau giua frame; chua co bang chung giu phep sua cap lo.",
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "evidence": "Da xoay 38 Cyclist. QC con 5/10 E6 nang. p11 OK theo nen vanh rong, do tin cay thap.",
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "evidence": "Da co gian 135 Car; QC con 4/11 E6, gom 3 nang. Can loai box thua.",
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "evidence": "5/9 E6 nang. Ba Pedestrian co E2 la than cay, bac co L-Z.",
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "verdict": "Rework",
+      "root_cause": "nhãn",
+      "evidence": "Da ha dz -0.45 m. QC con 6/12 E2 nang/chinh, loi do cao con lap tren ban nhan.",
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}

@@ -2,11 +2,11 @@
 
 ## Trạng thái tích hợp
 
-Lượt xem bổ sung dùng ảnh camera chiếu cuboid từ tệp lô qua calibration, có AI hỗ trợ theo yêu cầu P1. Đã ghi 10 ca E6 có vật tĩnh rõ trong vùng box: 6 ở lo1, 1 ở lo2 và 3 ở lo4. Mẫu hiện có 54/60 lượt chấm, còn 3 lo1, 1 lo2, 1 lo3 và 1 lo4. Các ca còn lại cần góc rõ hơn để phân biệt vật bị che, sai biên và sai nền. Đây là lượt QC, không cộng vào nhật ký audit. Ảnh đối chiếu lưu cục bộ.
+Lượt xem bổ sung dùng ảnh camera chiếu cuboid từ tệp lô qua calibration, có AI hỗ trợ theo yêu cầu P1. Đã ghi 10 ca E6 có vật tĩnh rõ trong vùng box: 6 ở lo1, 1 ở lo2 và 3 ở lo4. Mẫu hiện có 60/60 lượt chấm. Sáu ca cuối dùng nhận định có ghi giới hạn bằng chứng ngay trong qc.csv. Đây là lượt QC, không cộng vào nhật ký audit. Ảnh đối chiếu lưu cục bộ.
 
 Đã nhập 28 lượt audit từ P3, P4 và P5, 12 lượt chưa được ghi trong mức 40. Số lượt thực tế chưa xác minh vì P2 thiếu nhật ký lo1–lo2. Dùng ba phép sửa P4 đã có lượt kiểm trước–sau và đã tái kiểm thay đổi trên tệp: lo3 xoay 38 Cyclist 180°, lo4 co giãn 135 Car giữ đáy và lo6 hạ 192 box 0,45 m. Báo cáo chạy lại cho 403 cờ box, giảm từ 516.
 
-Mẫu hiện hành có 35/60 lượt QC hợp lệ, gồm 9 lo3, 5 lo4, 9 lo5 và 12 lo6. Lo3 còn s03f14/p11: P1 tính lại khoảng cách 49,937 m, đáy −1,930 m, 8 điểm trong box, 7 điểm vòng nền và chưa có nền tin cậy để kết luận E2/OK. Lo5 có 5 box E6 mức nặng. Lo6 có 1 box E2 mức nặng và 5 box E2 mức chính. P3 đã chấm 11 box lo4 trên bản gốc; cần xem lại trên bản sửa lo4 vì mã băm đã đổi. Lượt sửa và xóa thủ công của P5 được ghi trong nhật ký như bằng chứng từ bản thử riêng. Các tệp sửa được chọn hiện giữ nguyên số lượng box.
+Mẫu cuối có 60/60 lượt QC đúng phiên bản. Có 21 lỗi nặng và 12 lỗi chính. P1 hoàn tất các dòng còn thiếu bằng đối chiếu ảnh chiếu và LiDAR. Sáu ca cuối có ghi độ tin cậy hoặc giới hạn quan sát. [Phán quyết ban đầu](../../ket-qua/decision.md)
 
 Để QC bản sửa, trên máy chung dùng job 25 (lo3), 22 (lo4) và 23 (lo6). Trên máy P4, các job tương ứng là 33, 34 và 35. Đã đối chiếu mẫu hiện hành với cuboid trên máy chung.
 
@@ -96,9 +96,9 @@ Kiểm độ nhạy của ước lượng nền trên 6 mẫu lo4 chưa chấm. 
 | s04f07/p5 | 67 | — | — | +0,088 | Chọn lại đúng box và kiểm biên xe |
 | s05f09/p12 | 26 | — | +0,290 | +0,323 | Mặt đường thật vì số đo nằm hai phía ngưỡng E2 |
 
-P1 sẽ dùng các kết quả kiểm trực quan để hoàn tất QC. Cột mã lỗi và mức độ vẫn để trống cho các ca chưa xác minh.
+Kết quả các ca sau lượt đối chiếu cuối được ghi trong qc.csv, kèm căn cứ và giới hạn quan sát.
 
 - Ghi kết quả mở audit và lý do giữ hoặc loại phép sửa. Ngân sách hiện hành 40 lượt.
-- Chấm 60 box trên phiên bản nhóm chốt. Nếu chọn bản đã sửa, rút mẫu lại từ tệp cuối với seed BFTS.
+- Đã chấm 60 box trên phiên bản nhóm chốt với seed BFTS.
 - Các nhánh day25/P2-review đến P5-review được giữ nguyên. P5 đã có phân tích định lượng trên gói chính thức. Khi cập nhật báo cáo cá nhân, thay bằng chứng còn phụ thuộc bộ cũ bằng quan sát trên các job 16–21 hoặc 22–23 theo phạm vi kiểm.
-- Chốt diagnosis, báo cáo cá nhân và slide sau khi có kết quả kiểm và phản biện.
+- Đã ghi diagnosis ban đầu. Cập nhật slide bằng số liệu cuối và bổ sung kết quả phản biện khi có.
