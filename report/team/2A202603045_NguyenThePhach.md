@@ -8,16 +8,16 @@ P3 phụ trách CVAT/máy chung, nhật ký audit và sửa, theo dõi ngân sá
 
 Đã cập nhật nhánh `main` fast-forward từ `origin/main` trước khi làm. Đã đọc TEAM.md, README.md, RULES.md, SUBMISSION.md và báo cáo nhóm. Repo cho biết lo4 đã sửa riêng `s05f44/p3`; bản dùng để kiểm là `lo4_fixed.json` trên job 15, còn job 11 giữ bản gốc. TK-2 vẫn ghi `s04f16/p16` cần xác minh.
 
-Trong phiên làm việc này, thư mục `data/` và `local/` không có trên máy. Kết nối `http://127.0.0.1:8088` bị từ chối cả qua HTTP lẫn trình duyệt; vì vậy không truy cập được CVAT/job 15, LiDAR, Side/Front hoặc camera. Đây là giới hạn kết nối tới máy CVAT, chưa thể xác định vấn đề quyền đăng nhập. Không có lượt audit nào được mở hoặc xác nhận trực quan.
+Kiểm tra lại ngày 11/12/2026: nhánh P3 đã chứa commit mới nhất của `origin/main` sau khi fetch. Workspace thiếu `data/` và `local/`. CVAT tại `http://localhost:8080` trả về phiên bản 2.82.1, trong khi báo cáo nhóm ghi máy giữ sáu lô chạy 2.84.0. API job 15 trả HTTP 401 khi chưa đăng nhập. Chưa xác định được job trên máy này có phải task BFTS hay tài khoản P3 có quyền xem. Cần một phiên đã đăng nhập trên đúng máy giữ task để mở LiDAR, Side/Front và camera. Nhật ký nhóm hiện có 0 lượt mở, còn 40 lượt theo các dòng đã ghi. P3 chưa mở box hoặc xác nhận trực quan.
 
 Đã kiểm tra 12 dòng QC của lo4: tất cả còn trống kết quả review. Fingerprint hình học trong các dòng (`e8456ddeb7d49c9d3cc182320417e344730c3d6f9c415bd97592ee5fea6c7cbb`) khớp với `lo4_fixed.json` theo `labkit.qc_contract`; tuy nhiên fingerprint chỉ xác nhận phiên bản hình học, không thay thế việc xem box trong CVAT. Chưa điền reviewer/code/level/note vì chưa kiểm tra được các box.
 
 | Phần | Công việc thực tế / trạng thái |
 | --- | --- |
 | T1 | Chưa có lượt kiểm T1 cá nhân trong phiên này; xem số liệu nhóm trong `ket-qua/prelabel_report.md`. |
-| T4 vòng 1 · lo4 | Chưa mở job 15. Ưu tiên ticket TK-2, nhất là `s04f16/p16`; không xem lại `s05f44/p3` như lỗi chưa sửa vì repo ghi box này đã được sửa. |
-| T4 vòng 2 · lo3 | Chưa mở CVAT. Các box nhóm đề nghị ưu tiên là `s01f32/p7` và `s05f00/p15`; số đo trong báo cáo chỉ là sàng lọc, chưa phải xác nhận trực quan. |
-| T4 vòng 3 · lo1–lo2 | Chưa mở CVAT; chưa có box nào được P3 xác minh. |
+| T4 vòng 1 · lo4 | Đọc TK-2 và đối chiếu với nhật ký sửa. Bản sàng lọc ban đầu có 9 cờ E2 và 2 cờ E3. `s04f16/p16` dài 3,224 m, có 160 điểm trong box và còn chờ kiểm biên xe ở job 15. Dùng `s05f44/p3` để xác minh bản sửa đã ghi trong repo: chiều dài 3,0525 → 3,7666 m, BEV IoU với Day 24 v1 tăng 0,7931 → 1,0000. |
+| T4 vòng 2 · lo3 | Job 10, ưu tiên TK-1. Số đo sàng lọc cho `s01f32/p7` là −0,945 m và `s05f00/p15` là +0,688 m so với nền ước lượng. Kiểm nền tại hai ca trái dấu và dùng `s04f05/p14` (−0,455 m) làm ca bổ sung. Phép dịch +0,354 m còn ở bản thử vì làm 3/9 box xấu đi. |
+| T4 vòng 3 · lo1–lo2 | Job 8 và 9. Báo cáo nhóm ghi cả hai lô chưa có cờ cấp lô hay bản sửa hiện hành. Nếu cần kiểm đối chứng, chọn `lo1/s01f03/p2` và `lo2/s01f29/p8` trong `flags.csv`. Hai lô có lần lượt 17 và 13 cờ E2 tự động. |
 | QC · lo4 | Chưa chấm 12 dòng: `s01f54/p8`, `s03f07/p7`, `s04f16/p7`, `s04f16/p8`, `s04f16/p9`, `s04f16/p16`, `s05f03/p2`, `s05f03/p6`, `s05f03/p7`, `s05f03/p17`, `s05f44/p5`, `s05f44/p7`. Cần kiểm đúng bản job 15; không dùng kết quả ghép tự động để ghi `OK`. |
 | Nhật ký | Không thêm dòng audit/fix vì không có thao tác mở hoặc sửa nào do P3 thực hiện. `fix_log.csv` hiện có bản ghi sửa `lo4/s05f44/p3` đã tồn tại trong repo, không phải thao tác của P3 trong phiên này. |
 
